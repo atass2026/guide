@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng dẫn tạo tài khoản Apple Developer để đăng ứng dụng iOS</title>
+<meta name="description" content="Hướng dẫn từng bước tạo Apple Account và đăng ký Apple Developer Program để đăng ứng dụng iOS lên App Store — dành cho người mới bắt đầu.">
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#fff; --ink:#1d1d1f; --muted:#5f6368; --line:#e3e5e8;
+    --blue:#0a66d8; --blue-soft:#e8f1fd; --green:#1a7f37; --green-soft:#e6f4ea;
+    --amber:#9a6700; --amber-soft:#fff6db; --red:#c62828; --red-soft:#fdecea;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.65;font-size:17px}
+  a{color:var(--blue)}
+  code,.kbd{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#eef0f3;border-radius:6px;padding:1px 6px;font-size:.92em}
+
+  /* Layout */
+  .layout{display:grid;grid-template-columns:280px 1fr;max-width:1240px;margin:0 auto;gap:32px;padding:0 20px}
+  nav.toc{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:24px 0}
+  nav.toc h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 10px}
+  nav.toc ol{list-style:none;margin:0;padding:0}
+  nav.toc li a{display:flex;gap:10px;align-items:center;padding:7px 10px;border-radius:9px;text-decoration:none;color:var(--ink);font-size:15px}
+  nav.toc li a:hover{background:#eceef1}
+  nav.toc li a .dot{width:22px;height:22px;flex:none;border-radius:50%;border:2px solid #c9ccd1;display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--muted)}
+  nav.toc li a.done .dot{background:var(--green);border-color:var(--green);color:#fff}
+  nav.toc li a.pay .dot{border-color:var(--amber);color:var(--amber)}
+  .progress{margin:14px 0 18px;background:#e3e5e8;border-radius:99px;height:8px;overflow:hidden}
+  .progress > div{height:100%;width:0;background:var(--green);transition:width .3s}
+  .progress-label{font-size:13px;color:var(--muted)}
+  main{padding:24px 0 80px;min-width:0}
+
+  /* Hero */
+  .hero{background:linear-gradient(135deg,#0b1f3a,#16437e);color:#fff;border-radius:22px;padding:36px 34px;margin-bottom:28px}
+  .hero h1{margin:0 0 10px;font-size:32px;line-height:1.25}
+  .hero p{margin:0;color:#d6e4ff;max-width:760px}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
+  .fact{background:rgba(255,255,255,.1);border-radius:12px;padding:12px 14px}
+  .fact b{display:block;font-size:20px}
+  .fact span{font-size:13px;color:#c8d8f5}
+
+  /* Sections */
+  section.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px 30px;margin-bottom:22px;scroll-margin-top:16px}
+  .step-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:6px}
+  .num{flex:none;width:44px;height:44px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:19px}
+  .step.pay-step .num{background:var(--amber)}
+  .step h2{margin:2px 0 2px;font-size:24px;line-height:1.3}
+  .step .sub{color:var(--muted);margin:0;font-size:15px}
+  .step h3{font-size:18px;margin:24px 0 8px}
+  .step ol.do{padding-left:0;list-style:none;counter-reset:d;margin:10px 0}
+  .step ol.do > li{counter-increment:d;position:relative;padding:10px 0 10px 44px;border-top:1px dashed var(--line)}
+  .step ol.do > li:first-child{border-top:none}
+  .step ol.do > li::before{content:counter(d);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:var(--blue-soft);color:var(--blue);font-weight:700;display:grid;place-items:center;font-size:14px}
+  .btnlabel{display:inline-block;background:var(--blue);color:#fff;border-radius:7px;padding:0 8px;font-size:.9em;font-weight:600;white-space:nowrap}
+  .menulabel{display:inline-block;background:#eef0f3;border:1px solid #d9dce1;border-radius:7px;padding:0 7px;font-size:.92em;font-weight:600;white-space:nowrap}
+  .done-toggle{margin-top:18px;display:flex;align-items:center;gap:10px;background:var(--green-soft);border-radius:10px;padding:10px 14px;cursor:pointer;user-select:none;font-weight:600;color:var(--green)}
+  .done-toggle input{width:20px;height:20px;accent-color:var(--green)}
+
+  /* Callouts */
+  .note{border-radius:12px;padding:14px 16px;margin:14px 0;font-size:16px}
+  .note b.t{display:block;margin-bottom:2px}
+  .note.tip{background:var(--blue-soft);border-left:4px solid var(--blue)}
+  .note.warn{background:var(--amber-soft);border-left:4px solid #d4a72c}
+  .note.bad{background:var(--red-soft);border-left:4px solid var(--red)}
+  .note.ok{background:var(--green-soft);border-left:4px solid var(--green)}
+  .note ul{margin:6px 0 0;padding-left:20px}
+
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15.5px}
+  th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+  th{background:#f2f4f7}
+  .checklist{list-style:none;padding:0;margin:10px 0}
+  .checklist li{padding:8px 0 8px 34px;position:relative;border-top:1px dashed var(--line)}
+  .checklist li:first-child{border-top:none}
+  .checklist li::before{content:"✓";position:absolute;left:4px;top:8px;width:22px;height:22px;border-radius:6px;background:var(--green-soft);color:var(--green);font-weight:800;display:grid;place-items:center;font-size:13px}
+
+  /* ===== Illustrations (mockups) ===== */
+  .figs{display:flex;flex-wrap:wrap;gap:22px;margin:18px 0 6px;align-items:flex-start}
+  figure{margin:0;display:flex;flex-direction:column;align-items:center}
+  figcaption{font-size:13.5px;color:var(--muted);margin-top:8px;max-width:270px;text-align:center}
+  .phone{width:250px;border-radius:38px;background:#1c1c1e;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+  .screen{background:#f2f2f7;border-radius:30px;min-height:470px;overflow:hidden;position:relative;font-size:12.5px;color:#111}
+  .island{width:84px;height:22px;background:#1c1c1e;border-radius:20px;margin:8px auto 4px}
+  .status{display:flex;justify-content:space-between;padding:0 22px;font-size:11px;font-weight:600;margin-top:-22px;height:22px;align-items:center}
+  .scr-body{padding:14px 14px 18px}
+  .m-nav{display:flex;justify-content:space-between;align-items:center;color:#0a66d8;font-size:12.5px;margin-bottom:6px;min-height:18px}
+  .m-nav b{color:#111;font-size:13px}
+  .m-title{font-size:21px;font-weight:800;margin:4px 2px 10px;line-height:1.2}
+  .m-text{font-size:11.5px;color:#555;margin:0 2px 10px;line-height:1.45}
+  .m-group{background:#fff;border-radius:11px;overflow:hidden;margin-bottom:12px}
+  .m-row{display:flex;align-items:center;gap:9px;padding:9px 11px;border-top:1px solid #ececf0;font-size:12.5px}
+  .m-row:first-child{border-top:none}
+  .m-row .ic{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;color:#fff;font-size:12px;flex:none}
+  .m-row .chev{margin-left:auto;color:#b0b0b5}
+  .avatar{width:36px;height:36px;border-radius:50%;background:#c7c7cc;flex:none;display:grid;place-items:center;color:#fff;font-weight:700}
+  .m-field{background:#fff;border-radius:9px;padding:7px 10px;margin-bottom:7px;border:1px solid #e1e1e6}
+  .m-field small{display:block;color:#8a8a8e;font-size:10px}
+  .m-field span{font-size:12.5px}
+  .m-btn{display:block;text-align:center;background:#0a66d8;color:#fff;border-radius:11px;padding:9px;font-weight:700;margin-top:10px;font-size:13px}
+  .m-btn.ghost{background:transparent;color:#0a66d8}
+  .m-link{color:#0a66d8;text-align:center;font-size:12px;margin-top:8px}
+  .codebox{display:flex;gap:6px;justify-content:center;margin:12px 0}
+  .codebox i{font-style:normal;width:28px;height:36px;border-radius:7px;background:#fff;border:1px solid #d1d1d6;display:grid;place-items:center;font-weight:700;font-size:15px}
+  .m-seg{display:flex;background:#e3e3e8;border-radius:9px;padding:2px;margin-bottom:10px}
+  .m-seg div{flex:1;text-align:center;padding:5px;border-radius:7px;font-size:11.5px}
+  .m-seg div.on{background:#fff;font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+  .m-radio{display:flex;gap:8px;align-items:flex-start;background:#fff;border-radius:10px;padding:9px 10px;margin-bottom:7px;border:1px solid #e1e1e6}
+  .m-radio .r{width:15px;height:15px;border-radius:50%;border:2px solid #b0b0b5;flex:none;margin-top:2px}
+  .m-radio.sel{border-color:#0a66d8}
+  .m-radio.sel .r{border:5px solid #0a66d8}
+  .m-radio b{display:block;font-size:12.5px}
+  .m-radio small{color:#777;font-size:10.5px;line-height:1.35;display:block}
+  .tabbar{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#f9f9fb;border-top:1px solid #e1e1e6;padding:7px 0 12px;font-size:10px;color:#8a8a8e}
+  .tabbar div{text-align:center}
+  .tabbar div.on{color:#0a66d8;font-weight:700}
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:18px 18px 0 0;padding:14px;box-shadow:0 -6px 20px rgba(0,0,0,.15)}
+  .dim{position:absolute;inset:0;background:rgba(0,0,0,.35)}
+  .idcard{height:92px;border-radius:10px;border:2px dashed #0a66d8;margin:10px 4px;display:grid;place-items:center;color:#0a66d8;font-size:11.5px;background:#eef5ff}
+
+  .browser{width:470px;max-width:100%;border-radius:12px;background:#fff;border:1px solid #d6d9de;box-shadow:0 10px 30px rgba(0,0,0,.12);overflow:hidden;font-size:13px}
+  .b-bar{background:#eceef1;padding:8px 10px;display:flex;align-items:center;gap:8px}
+  .b-dots{display:flex;gap:5px}
+  .b-dots i{width:10px;height:10px;border-radius:50%;background:#ff5f57;display:block}
+  .b-dots i:nth-child(2){background:#febc2e}.b-dots i:nth-child(3){background:#28c840}
+  .b-url{flex:1;background:#fff;border-radius:7px;padding:3px 10px;font-size:12px;color:#444;font-family:ui-monospace,Consolas,monospace}
+  .b-page{padding:18px 22px 22px;min-height:250px}
+  .b-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#555;border-bottom:1px solid #eee;padding-bottom:8px;margin:-4px 0 14px}
+  .b-h{font-size:20px;font-weight:800;margin:0 0 6px}
+  .b-p{color:#555;font-size:12.5px;margin:0 0 12px}
+  .b-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .b-field{border:1px solid #d6d9de;border-radius:8px;padding:6px 9px}
+  .b-field small{display:block;color:#888;font-size:10.5px}
+  .b-btn{display:inline-block;background:#0a66d8;color:#fff;border-radius:99px;padding:7px 16px;font-weight:700;font-size:12.5px;margin-top:12px}
+  .b-check{display:flex;gap:8px;align-items:flex-start;font-size:12px;margin-top:10px;color:#333}
+  .b-check i{width:14px;height:14px;border:2px solid #0a66d8;border-radius:3px;flex:none;margin-top:2px;background:#0a66d8;position:relative}
+  .b-check i::after{content:"✓";color:#fff;font-size:10px;position:absolute;top:-3px;left:1px;font-style:normal}
+  .b-box{border:1px solid #e3e5e8;border-radius:10px;padding:10px 12px;margin-top:8px;font-size:12.5px}
+  .b-summary{display:flex;justify-content:space-between;border-top:1px solid #eee;padding:7px 0;font-size:12.5px}
+
+  /* Highlight "bấm vào đây" */
+  .hl{position:relative;outline:3px solid #ff3b30;outline-offset:2px;border-radius:9px;animation:pulse 1.6s infinite}
+  .hl[data-tap]::after{content:attr(data-tap);position:absolute;right:-6px;top:-24px;background:#ff3b30;color:#fff;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;white-space:nowrap;z-index:2}
+  @keyframes pulse{0%,100%{outline-color:#ff3b30}50%{outline-color:#ff9f97}}
+
+  .disclaimer{font-size:13px;color:var(--muted);text-align:center;margin:6px 0 14px}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+  .flow span{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:14px}
+  .flow em{font-style:normal;color:var(--muted)}
+  details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;background:#fff}
+  details summary{cursor:pointer;font-weight:600}
+  footer{color:var(--muted);font-size:14px;text-align:center;padding:30px 0}
+
+  @media (max-width: 900px){
+    .layout{grid-template-columns:1fr;padding:0 12px}
+    nav.toc{position:static;max-height:none;padding-bottom:0}
+    .facts{grid-template-columns:repeat(2,1fr)}
+    section.step{padding:22px 18px}
+    .hero{padding:26px 20px}.hero h1{font-size:25px}
+  }
+  @media print{nav.toc,.done-toggle{display:none}.layout{display:block}.hl{animation:none}}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<nav class="toc" aria-label="Mục lục">
+  <h2>Các bước</h2>
+  <div class="progress"><div id="bar"></div></div>
+  <div class="progress-label" id="barLabel">Đã xong 0/10 bước</div>
+  <ol id="toc">
+    <li><a href="#tong-quan"><span class="dot">i</span>Tổng quan &amp; chi phí</a></li>
+    <li><a href="#b0" data-step="b0"><span class="dot">0</span>Chuẩn bị giấy tờ</a></li>
+    <li><a href="#b1" data-step="b1"><span class="dot">1</span>Tạo Apple Account</a></li>
+    <li><a href="#b2" data-step="b2"><span class="dot">2</span>Xác minh email &amp; SĐT</a></li>
+    <li><a href="#b3" data-step="b3"><span class="dot">3</span>Bật xác thực 2 yếu tố</a></li>
+    <li><a href="#b4" data-step="b4"><span class="dot">4</span>Đăng nhập trang Developer</a></li>
+    <li><a href="#b5" data-step="b5"><span class="dot">5</span>Chọn Cá nhân / Tổ chức</a></li>
+    <li><a href="#b6" data-step="b6"><span class="dot">6</span>(Tổ chức) Lấy số D-U-N-S</a></li>
+    <li><a href="#b7" data-step="b7"><span class="dot">7</span>Điền hồ sơ đăng ký</a></li>
+    <li><a href="#b8" data-step="b8"><span class="dot">8</span>Kiểm tra trước khi trả tiền</a></li>
+    <li><a href="#b9" data-step="b9" class="pay"><span class="dot">9</span>Thanh toán &amp; chờ duyệt</a></li>
+    <li><a href="#sau-khi-duyet"><span class="dot">★</span>Sau khi được duyệt</a></li>
+    <li><a href="#loi"><span class="dot">?</span>Lỗi thường gặp</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<header class="hero">
+  <h1>Hướng dẫn tạo tài khoản Apple Developer để đăng ứng dụng iOS lên App Store</h1>
+  <p>Hướng dẫn từng bước, viết cho người chưa từng làm: từ tạo Apple Account (trước đây gọi là Apple ID) đến khi tài khoản Apple Developer Program được kích hoạt. Bước <b>trả tiền nằm ở cuối cùng</b>: bạn làm xong và kiểm tra hết mọi thứ rồi mới thanh toán.</p>
+  <div class="facts">
+    <div class="fact"><b>99 USD / năm</b><span>Phí Apple Developer Program, tự gia hạn hằng năm</span></div>
+    <div class="fact"><b>30–60 phút</b><span>Thời gian tự làm (cá nhân)</span></div>
+    <div class="fact"><b>1–2 ngày</b><span>Apple duyệt thường mất khoảng 48 giờ</span></div>
+    <div class="fact"><b>iPhone / Mac</b><span>Nên có một thiết bị Apple để làm nhanh hơn</span></div>
+  </div>
+</header>
+
+<p class="disclaimer">📌 Các hình trong trang là <b>hình minh họa mô phỏng</b> để bạn dễ hình dung. Giao diện thật của Apple có thể khác một chút tùy phiên bản iOS / ngôn ngữ, nhưng tên nút và thứ tự bước tương tự. Ô viền đỏ nhấp nháy là chỗ cần bấm.</p>
+
+<!-- ================= TỔNG QUAN ================= -->
+<section class="step" id="tong-quan">
+  <div class="step-head"><div class="num">i</div><div>
+    <h2>Tổng quan: bạn sẽ làm gì?</h2>
+    <p class="sub">Đọc phần này trước 2 phút để biết đường đi.</p></div></div>
+
+  <p>Để đưa một ứng dụng iOS lên App Store, bạn cần <b>2 thứ</b>:</p>
+  <ol>
+    <li><b>Apple Account</b> (tên cũ: Apple ID): tài khoản Apple miễn phí, giống tài khoản bạn dùng để tải app trên iPhone.</li>
+    <li><b>Apple Developer Program</b>: gói thành viên trả phí <b>99 USD/năm</b> gắn vào Apple Account đó. Có gói này mới được đăng app lên App Store và TestFlight.</li>
+  </ol>
+
+  <div class="flow">
+    <span>Chuẩn bị giấy tờ</span><em>→</em><span>Tạo Apple Account</span><em>→</em><span>Bật bảo mật 2 lớp</span><em>→</em>
+    <span>Đăng nhập Developer</span><em>→</em><span>Điền hồ sơ</span><em>→</em><span>Kiểm tra</span><em>→</em><span><b>💳 Thanh toán</b></span><em>→</em><span>Apple duyệt ✅</span>
+  </div>
+
+  <h3>Có 2 cách đăng ký, nên chọn cách nào?</h3>
+  <table>
+    <tr><th></th><th>📱 Ứng dụng <b>Apple Developer</b> trên iPhone/iPad/Mac (khuyên dùng)</th><th>🌐 Trang web developer.apple.com</th></tr>
+    <tr><td>Độ dễ</td><td>Dễ nhất, từng màn hình rõ ràng</td><td>Được, nhưng nhiều trang hơn</td></tr>
+    <tr><td>Xác minh danh tính</td><td>Chụp giấy tờ tùy thân ngay trong app (nếu Apple hỗ trợ ở nước bạn)</td><td>Apple có thể liên hệ / yêu cầu gửi giấy tờ sau</td></tr>
+    <tr><td>Thanh toán</td><td>Trả như mua gói đăng ký trong App Store (dùng thẻ đã gắn vào Apple Account)</td><td>Trả bằng thẻ Visa / Mastercard trên trang thanh toán của Apple</td></tr>
+    <tr><td>Phù hợp</td><td>Cá nhân, và tổ chức đã có số D-U-N-S</td><td>Khi không có thiết bị Apple</td></tr>
+  </table>
+  <div class="note tip"><b class="t">💡 Lời khuyên</b>Nếu bạn có iPhone, hãy dùng <b>ứng dụng Apple Developer</b>. Trang này hướng dẫn cách đó là chính, và có ghi chú riêng cho cách dùng web.</div>
+</section>
+
+<!-- ================= BƯỚC 0 ================= -->
+<section class="step" id="b0">
+  <div class="step-head"><div class="num">0</div><div>
+    <h2>Chuẩn bị trước khi bắt đầu</h2>
+    <p class="sub">Có đủ những thứ dưới đây thì các bước sau sẽ trơn tru, không bị kẹt giữa chừng.</p></div></div>
+
+  <h3>Cần có cho mọi trường hợp</h3>
+  <ul class="checklist">
+    <li><b>Một địa chỉ email</b> bạn mở được ngay (Gmail, Outlook…). Nên dùng email riêng cho công việc, sau này Apple gửi mọi thông báo về đây.</li>
+    <li><b>Một số điện thoại</b> nhận được SMS (số Việt Nam được, nhập dạng <code>+84 9xx xxx xxx</code>).</li>
+    <li><b>Giấy tờ tùy thân còn hạn</b>: Căn cước công dân (CCCD) hoặc Hộ chiếu. Hộ chiếu tiện nhất vì có tên viết không dấu.</li>
+    <li><b>Đủ 18 tuổi trở lên</b>.</li>
+    <li><b>Thẻ thanh toán quốc tế</b> (Visa / Mastercard / JCB / AMEX), đã bật thanh toán online quốc tế và có đủ tiền (~99 USD). Thẻ ATM nội địa không dùng được.</li>
+    <li><b>iPhone, iPad hoặc Mac</b> (không bắt buộc nhưng rất nên có).</li>
+  </ul>
+
+  <h3>Cần thêm nếu đăng ký với tư cách <u>Tổ chức / Công ty</u></h3>
+  <ul class="checklist">
+    <li>Công ty là <b>pháp nhân</b> (Công ty TNHH, Cổ phần…). Hộ kinh doanh, tên thương mại (DBA), chi nhánh thường <b>không</b> được chấp nhận.</li>
+    <li><b>Số D-U-N-S</b> của công ty (miễn phí, xem <a href="#b6">Bước 6</a>). Việc này có thể mất 1–2 tuần nên hãy làm sớm.</li>
+    <li><b>Website</b> của công ty, có tên miền riêng, đang hoạt động.</li>
+    <li><b>Email theo tên miền công ty</b> (ví dụ <code>ten@congty.vn</code>), không phải Gmail.</li>
+    <li>Người đăng ký phải là người có <b>thẩm quyền ký kết pháp lý</b> thay công ty (giám đốc, hoặc người được ủy quyền).</li>
+  </ul>
+
+  <div class="note warn"><b class="t">⚠️ Quan trọng: tên phải khớp</b>Tên của bạn trên Apple Account, trên giấy tờ tùy thân và trên thẻ thanh toán nên <b>giống nhau</b>. Hãy viết <b>không dấu, đúng thứ tự như trên hộ chiếu</b>, ví dụ: Họ (Last name) <code>NGUYEN</code>, Tên (First name) <code>VAN AN</code>. Tên lệch nhau là lý do số 1 khiến hồ sơ bị treo.</div>
+  <div class="note tip"><b class="t">💡 Nếu bạn đã có Apple Account (Apple ID)</b>Bạn có thể dùng luôn tài khoản đó, bỏ qua Bước 1–2 và sang <a href="#b3">Bước 3</a>. Nhưng nếu tài khoản đang đứng tên người khác, tên sai, hoặc dùng chung cả gia đình, hãy <b>tạo tài khoản mới</b> dành riêng cho việc phát triển app.</div>
+
+  <label class="done-toggle"><input type="checkbox" data-done="b0"> Tôi đã chuẩn bị xong</label>
+</section>
+
+<!-- ================= BƯỚC 1 ================= -->
+<section class="step" id="b1">
+  <div class="step-head"><div class="num">1</div><div>
+    <h2>Tạo Apple Account (Apple ID)</h2>
+    <p class="sub">Miễn phí. Chọn <b>Cách A</b> (trên iPhone) hoặc <b>Cách B</b> (trên máy tính).</p></div></div>
+
+  <h3>Cách A: Tạo trên iPhone / iPad</h3>
+  <ol class="do">
+    <li>Mở ứng dụng <span class="menulabel">⚙️ Cài đặt</span> (Settings).</li>
+    <li>Bấm dòng trên cùng <span class="menulabel">Đăng nhập vào iPhone</span> (Sign in to your iPhone).<br>
+      <small>Nếu iPhone đang đăng nhập tài khoản khác: bấm vào tên ở trên cùng → kéo xuống dưới cùng → <span class="menulabel">Đăng xuất</span>. Hoặc dùng Cách B trên máy tính để khỏi phải đăng xuất.</small></li>
+    <li>Bấm <span class="menulabel">Bạn chưa có Tài khoản Apple?</span> (Don't have an Apple Account?) → <span class="menulabel">Tạo Tài khoản Apple</span>.</li>
+    <li>Nhập <b>Tên</b>, <b>Họ</b> (không dấu, như hộ chiếu) và <b>Ngày sinh</b> → bấm <span class="btnlabel">Tiếp tục</span>.</li>
+    <li>Nhập <b>địa chỉ email</b> của bạn → <span class="btnlabel">Tiếp tục</span>.</li>
+    <li>Tạo <b>mật khẩu</b>: ít nhất 8 ký tự, có chữ HOA, chữ thường và số. <b>Ghi lại mật khẩu ở nơi an toàn.</b></li>
+    <li>Nhập <b>số điện thoại</b>, chọn nhận mã bằng <b>Tin nhắn</b> → <span class="btnlabel">Tiếp tục</span>.</li>
+    <li>Đọc và bấm <span class="menulabel">Đồng ý</span> Điều khoản. Chuyển sang Bước 2 để nhập mã xác minh.</li>
+  </ol>
+
+  <div class="figs">
+    <figure>
+      <div class="phone"><div class="screen"><div class="island"></div><div class="status"><span>9:41</span><span>●●● 🔋</span></div>
+        <div class="scr-body">
+          <div class="m-title">Cài đặt</div>
+          <div class="m-group"><div class="m-row hl" data-tap="Bấm vào đây"><div class="avatar">👤</div><div><b>Đăng nhập vào iPhone</b><br><small style="color:#888">Truy cập iCloud, App Store…</small></div><span class="chev">›</span></div></div>
+          <div class="m-group">
+            <div class="m-row"><span class="ic" style="background:#ff9500">✈</span>Chế độ máy bay</div>
+            <div class="m-row"><span class="ic" style="background:#0a84ff">📶</span>Wi‑Fi<span class="chev">›</span></div>
+            <div class="m-row"><span class="ic" style="background:#0a84ff">ᛒ</span>Bluetooth<span class="chev">›</span></div>
+          </div>
+          <div class="m-group">
+            <div class="m-row"><span class="ic" style="background:#8e8e93">⚙</span>Cài đặt chung<span class="chev">›</span></div>
+            <div class="m-row"><span class="ic" style="background:#ff3b30">🔔</span>Thông báo<span class="chev">›</span></div>
+          </div>
+        </div></div></div>
+      <figcaption>① Mở Cài đặt, bấm “Đăng nhập vào iPhone”</figcaption>
+    </figure>
+
+    <figure>
+      <div class="phone"><div class="screen"><div class="island"></div><div class="status"><span>9:41</span><span>●●● 🔋</span></div>
+        <div class="scr-body">
+          <div class="m-nav"><span>‹ Quay lại</span><span></span></div>
+          <div class="m-title" style="text-align:center">Tài khoản Apple</div>
+          <div class="m-text" style="text-align:center">Đăng nhập để truy cập iCloud, App Store và các dịch vụ Apple.</div>
+          <div class="m-field"><small>Email hoặc số điện thoại</small><span style="color:#bbb">tên@email.com</span></div>
+          <div class="m-btn" style="background:#c7c7cc">Tiếp tục</div>
+          <div style="height:120px"></div>
+          <div class="m-link hl" data-tap="Bấm vào đây" style="padding:6px">Bạn chưa có Tài khoản Apple?</div>
+        </div></div></div>
+      <figcaption>② Bấm “Bạn chưa có Tài khoản Apple?” rồi chọn “Tạo Tài khoản Apple”</figcaption>
+    </figure>
+
+    <figure>
+      <div class="phone"><div class="screen"><div class="island"></div><div class="status"><span>9:41</span><span>●●● 🔋</span></div>
+        <div class="scr-body">
+          <div class="m-nav"><span>Hủy</span><b>Tạo tài khoản</b><span></span></div>
+          <div class="m-title" style="font-size:17px">Tên và ngày sinh</div>
+          <div class="m-field"><small>Tên (First name)</small><span>VAN AN</span></div>
+          <div class="m-field"><small>Họ (Last name)</small><span>NGUYEN</span></div>
+          <div class="m-field"><small>Ngày sinh</small><span>15/08/1995</span></div>
+          <div class="m-text" style="margin-top:8px">✏️ Viết <b>không dấu</b>, giống hộ chiếu / CCCD.</div>
+          <div class="m-btn hl" data-tap="Tiếp tục">Tiếp tục</div>
+        </div></div></div>
+      <figcaption>③ Điền tên đúng như giấy tờ tùy thân</figcaption>
+    </figure>
+
+    <figure>
+      <div class="phone"><div class="screen"><div class="island"></div><div class="status"><span>9:41</span><span>●●● 🔋</span></div>
+        <div class="scr-body">
+          <div class="m-nav"><span>‹</span><b>Tạo tài khoản</b><span></span></div>
+          <div class="m-title" style="font-size:17px">Email &amp; mật khẩu</div>
+          <div class="m-field"><small>Email</small><span>vanan.dev@gmail.com</span></div>
+          <div class="m-field"><small>Mật khẩu</small><span>••••••••••</span></div>
+          <div class="m-field"><small>Xác nhận mật khẩu</small><span>••••••••••</span></div>
+          <div class="m-title" style="font-size:15px;margin-top:12px">Số điện thoại</div>
+          <div class="m-field"><small>Việt Nam (+84)</small><span>912 345 678</span></div>
+          <div class="m-seg"><div class="on">Tin nhắn</div><div>Cuộc gọi</div></div>
+          <div class="m-btn hl" data-tap="Tiếp tục">Tiếp tục</div>
+        </div></div></div>
+      <figcaption>④ Nhập email, mật khẩu, số điện thoại</figcaption>
+    </figure>
+  </div>
+
+  <h3>Cách B: Tạo trên máy tính (trình duyệt)</h3>
+  <ol class="do">
+    <li>Mở trình duyệt (Chrome, Safari, Edge…) và vào <a href="https://account.apple.com" target="_blank" rel="noopener">https://account.apple.com</a>.</li>
+    <li>Bấm <span class="menulabel">Tạo Tài khoản Apple của bạn</span> (Create Your Apple Account) ở góc trên bên phải.</li>
+    <li>Điền form: <b>Tên, Họ</b> (không dấu), <b>Quốc gia/Vùng: Việt Nam</b>, <b>Ngày sinh</b>, <b>Email</b>, <b>Mật khẩu</b> (2 lần), <b>Số điện thoại</b> (chọn +84), cách nhận mã: <b>Tin nhắn văn bản</b>.</li>
+    <li>Gõ các ký tự trong ảnh (captcha) vào ô bên dưới, bấm <span class="btnlabel">Tiếp tục</span>.</li>
+  </ol>
+  <div class="figs">
+    <figure>
+      <div class="browser">
+        <div class="b-bar"><div class="b-dots"><i></i><i></i><i></i></div><div class="b-url">🔒 account.apple.com/account</div></div>
+        <div class="b-page">
+          <div class="b-top"><span>Tài khoản Apple</span><span><span class="hl" data-tap="Bấm vào đây" style="padding:2px 6px">Tạo Tài khoản Apple của bạn</span></span></div>
+          <div class="b-h">Tạo Tài khoản Apple</div>
+          <div class="b-p">Một Tài khoản Apple là tất cả những gì bạn cần để truy cập mọi dịch vụ của Apple.</div>
+          <div class="b-grid">
+            <div class="b-field"><small>Tên</small>VAN AN</div>
+            <div class="b-field"><small>Họ</small>NGUYEN</div>
+            <div class="b-field"><small>Quốc gia / Vùng</small>Việt Nam ▾</div>
+            <div class="b-field"><small>Ngày sinh</small>15/08/1995</div>
+            <div class="b-field" style="grid-column:1/3"><small>Email (sẽ là Tài khoản Apple mới)</small>vanan.dev@gmail.com</div>
+            <div class="b-field"><small>Mật khẩu</small>••••••••••</div>
+            <div class="b-field"><small>Xác nhận mật khẩu</small>••••••••••</div>
+            <div class="b-field"><small>+84 (Việt Nam)</small>912 345 678</div>
+            <div class="b-field"><small>Xác minh bằng</small>◉ Tin nhắn ○ Cuộc gọi</div>
+          </div>
+          <span class="b-btn hl" data-tap="Bấm Tiếp tục">Tiếp tục</span>
+        </div>
+      </div>
+      <figcaption style="max-width:460px">Form tạo Apple Account trên web. Điền đủ các ô rồi bấm Tiếp tục.</figcaption>
+    </figure>
+  </div>
+
+  <div class="note bad"><b class="t">🚫 Đừng làm</b><ul>
+    <li>Đừng dùng tên giả, biệt danh, hay tên có dấu khác với giấy tờ.</li>
+    <li>Đừng dùng email của người khác hoặc email sắp bỏ.</li>
+    <li>Đừng chọn quốc gia khác Việt Nam nếu bạn sống ở Việt Nam và dùng thẻ Việt Nam.</li>
+  </ul></div>
+
+  <label class="done-toggle"><input type="checkbox" data-done="b1"> Tôi đã điền xong form tạo tài khoản</label>
+</section>
+
+<!-- ================= BƯỚC 2 ================= -->
+<section class="step" id="b2">
+  <div class="step-head"><div class="num">2</div><div>
+    <h2>Xác minh email và số điện thoại</h2>
+    <p class="sub">Apple gửi 2 mã 6 số: một vào email, một qua SMS.</p></div></div>
+  <ol class="do">
+    <li>Mở hộp thư email. Tìm thư từ Apple (tiêu đề kiểu “Verify your email address” / “Xác minh địa chỉ email”). <b>Nếu không thấy, xem thư mục Spam / Quảng cáo.</b></li>
+    <li>Nhập <b>mã 6 số</b> trong email vào màn hình xác minh → <span class="btnlabel">Tiếp tục</span>.</li>
+    <li>Kiểm tra tin nhắn SMS trên điện thoại, nhập <b>mã 6 số</b> thứ hai → <span class="btnlabel">Tiếp tục</span>.</li>
+    <li>Thấy thông báo tài khoản đã được tạo là xong. 🎉</li>
+  </ol>
+  <div class="figs">
+    <figure>
+      <div class="phone"><div class="screen"><div class="island"></div><div class="status"><span>9:41</span><span>●●● 🔋</span></div>
+        <div class="scr-body">
+          <div class="m-title" style="text-align:center;font-size:18px;margin-top:30px">Xác minh địa chỉ email</div>
+          <div class="m-text" style="text-align:center">Nhập mã đã được gửi đến<br><b>vanan.dev@gmail.com</b></div>
+          <div class="codebox hl" data-tap="Nhập mã 6 số"><i>4</i><i>8</i><i>2</i><i>9</i><i>1</i><i>7</i></div>
+          <div class="m-link">Gửi lại mã</div>
+          <div class="m-btn" style="margin-top:40px">Tiếp tục</div>
+        </div></div></div>
+      <figcaption>Nhập mã từ email, sau đó làm tương tự với mã SMS</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><div class="screen" style="background:#fff"><div class="island"></div><div class="status"><span>9:41</span><span>●●● 🔋</span></div>
+        <div class="scr-body">
+          <div class="m-text" style="margin-top:6px">📧 Hộp thư đến</div>
+          <div class="m-group" style="border:1px solid #eee">
+            <div class="m-row hl" data-tap="Thư từ Apple" style="display:block"><b>Apple</b> <small style="float:right;color:#888">9:40</small><br><b style="font-weight:600">Xác minh địa chỉ email của bạn</b><br><small style="color:#666">Mã xác minh của bạn là: 482917…</small></div>
+          </div>
+          <div class="m-text" style="margin-top:18px">💬 Tin nhắn</div>
+          <div class="m-group" style="border:1px solid #eee">
+            <div class="m-row" style="display:block"><b>Apple</b><br><small style="color:#666">Mã Tài khoản Apple của bạn là: 305 612…</small></div>
+          </div>
+        </div></div></div>
+      <figcaption>Mã xác minh đến qua email và SMS</figcaption>
+    </figure>
+  </div>
+  <div class="note tip"><b class="t">💡 Không nhận được mã?</b><ul>
+    <li>Đợi 1–2 phút rồi bấm <b>Gửi lại mã</b>.</li>
+    <li>Kiểm tra thư mục Spam. Kiểm tra số điện thoại đã nhập đúng mã vùng +84 và bỏ số 0 đầu.</li>
+    <li>Thử chọn nhận mã bằng <b>Cuộc gọi</b> thay vì Tin nhắn.</li>
+  </ul></div>
+  <label class="done-toggle"><input type="checkbox" data-done="b2"> Tôi đã xác minh xong email và số điện thoại</label>
+</section>
+
+<!-- ================= BƯỚC 3 ================= -->
+<section class="step" id="b3">
+  <div class="step-head"><div class="num">3</div><div>
+    <h2>Bật (hoặc kiểm tra) xác thực hai yếu tố</h2>
+    <p class="sub">Apple <b>bắt buộc</b> bật bảo mật 2 lớp mới cho tham gia Developer Program.</p></div></div>
+  <p>Tài khoản mới tạo thường <b>đã tự bật sẵn</b>. Nhưng hãy kiểm tra cho chắc:</p>
+  <h3>Kiểm tra trên iPhone</h3>
+  <ol class="do">
+    <li>Vào <span class="menulabel">Cài đặt</span> → bấm <b>tên của bạn</b> ở trên cùng.</li>
+    <li>Bấm <span class="menulabel">Đăng nhập &amp; bảo mật</span> (Sign-In &amp; Security).</li>
+    <li>Xem dòng <b>Xác thực hai yếu tố</b>: phải ghi <b>Bật</b>. Nếu ghi Tắt, bấm vào và làm theo hướng dẫn để bật.</li>
+  </ol>
+  <h3>Kiểm tra trên máy tính</h3>
+  <ol class="do">
+    <li>Vào <a href="https://account.apple.com" target="_blank" rel="noopener">account.apple.com</a> → Đăng nhập.</li>
+    <li>Chọn mục <span class="menulabel">Đăng nhập và bảo mật</span> → <span class="menulabel">Bảo mật tài khoản</span>.</li>
+    <li>Xem mục <b>Xác thực hai yếu tố</b>: phải là <b>Bật</b>.</li>
+  </ol>
+  <div class="figs">
+    <figure>
+      <div class="phone"><div class="screen"><div class="island"></div><div class="status"><span>9:41</span><span>●●● 🔋</span></div>
+        <div class="scr-body">
+          <div class="m-nav"><span>‹ Tài khoản Apple</span><span></span></div>
+          <div class="m-title" style="font-size:18px">Đăng nhập &amp; bảo mật</div>
+          <div class="m-group">
+            <div class="m-row">Email &amp; số điện thoại<span class="chev">›</span></div>
+            <div class="m-row">Thay đổi mật khẩu<span class="chev">›</span></div>
+          </div>
+          <div class="m-group">
+            <div class="m-row hl" data-tap="Phải là “Bật”">Xác thực hai yếu tố<span class="chev" style="color:#1a7f37;font-weight:700">Bật</span></div>
+          </div>
+          <div class="m-text">Số điện thoại tin cậy dùng để xác minh danh tính khi đăng nhập trên thiết bị mới.</div>
+          <div class="m-group"><div class="m-row">+84 912 345 678</div></div>
+        </div></div></div>
+      <figcaption>Xác thực hai yếu tố phải ở trạng thái “Bật”</figcaption>
+    </figure>
+  </div>
+  <div class="note warn"><b class="t">⚠️ Lưu ý</b>Sau khi bật, mỗi lần đăng nhập ở máy mới Apple sẽ hỏi mã. Hãy giữ số điện thoại này lâu dài. Mất số là rất khó lấy lại tài khoản.</div>
+  <label class="done-toggle"><input type="checkbox" data-done="b3"> Xác thực hai yếu tố đã Bật</label>
+</section>
+
+<!-- ================= BƯỚC 4 ================= -->
+<section class="step" id="b4">
+  <div class="step-head"><div class="num">4</div><div>
+    <h2>Đăng nhập trang Apple Developer và đồng ý điều khoản</h2>
+    <p class="sub">Bước này vẫn <b>miễn phí</b>. Bạn sẽ có một tài khoản developer “thường” trước.</p></div></div>
+  <h3>Cách A (khuyên dùng): ứng dụng Apple Developer</h3>
+  <ol class="do">
+    <li>Mở <b>App Store</b> trên iPhone/iPad/Mac, tìm <b>“Apple Developer”</b> (biểu tượng nền đen, nhà phát triển: Apple) → bấm <span class="btnlabel">Nhận</span> để tải.</li>
+    <li>Mở ứng dụng, bấm tab <span class="menulabel">Tài khoản</span> (Account) ở thanh dưới cùng.</li>
+    <li>Bấm <span class="btnlabel">Đăng nhập</span> (Sign In) và dùng Apple Account vừa tạo. Nhập mã 2 lớp nếu được hỏi.</li>
+    <li>Nếu hiện <b>Apple Developer Agreement</b> (Thỏa thuận nhà phát triển): đọc → bấm <span class="menulabel">Đồng ý</span> (Agree).</li>
+  </ol>
+  <h3>Cách B: trên web</h3>
+  <ol class="do">
+    <li>Vào <a href="https://developer.apple.com/account" target="_blank" rel="noopener">https://developer.apple.com/account</a>.</li>
+    <li>Đăng nhập bằng Apple Account, nhập mã xác thực 2 lớp.</li>
+    <li>Tích vào ô đồng ý <b>Apple Developer Agreement</b> → bấm <span class="btnlabel">Submit</span>.</li>
+  </ol>
+  <div class="figs">
+    <figure>
+      <div class="phone"><div class="screen"><div class="island"></div><div class="status"><span>9:41</span><span>●●● 🔋</span></div>
+        <div class="scr-body">
+          <div class="m-title">Tài khoản</div>
+          <div class="m-group"><div class="m-row"><div class="avatar" style="background:#0a66d8">VA</div><div><b>Van An Nguyen</b><br><small style="color:#888">vanan.dev@gmail.com</small></div></div></div>
+          <div class="m-text">Tham gia Apple Developer Program để phân phối ứng dụng trên App Store.</div>
+          <div class="m-btn hl" data-tap="Bước 7 sẽ bấm nút này">Đăng ký ngay (Enroll Now)</div>
+          <div class="m-group" style="margin-top:14px">
+            <div class="m-row">Chứng nhận, ID &amp; hồ sơ<span class="chev">›</span></div>
+            <div class="m-row">Thỏa thuận<span class="chev">›</span></div>
+          </div>
+          <div class="tabbar"><div>🔍<br>Khám phá</div><div>▶︎<br>WWDC</div><div>🔎<br>Tìm kiếm</div><div class="on">👤<br>Tài khoản</div></div>
+        </div></div></div>
+      <figcaption>Ứng dụng Apple Developer, tab “Tài khoản” sau khi đăng nhập</figcaption>
+    </figure>
+    <figure>
+      <div class="browser" style="width:420px">
+        <div class="b-bar"><div class="b-dots"><i></i><i></i><i></i></div><div class="b-url">🔒 developer.apple.com/account</div></div>
+        <div class="b-page">
+          <div class="b-h" style="font-size:17px">Apple Developer Agreement</div>
+          <div class="b-box" style="height:90px;overflow:hidden;color:#777">PLEASE READ THE FOLLOWING APPLE DEVELOPER AGREEMENT TERMS AND CONDITIONS CAREFULLY BEFORE…</div>
+          <div class="b-check hl" data-tap="Tích vào đây" style="padding:4px"><i></i>Tôi đã đọc và đồng ý với các điều khoản của Thỏa thuận này.</div>
+          <span class="b-btn">Submit</span>
+        </div>
+      </div>
+      <figcaption style="max-width:410px">Trên web: tích ô đồng ý và bấm Submit</figcaption>
+    </figure>
+  </div>
+  <label class="done-toggle"><input type="checkbox" data-done="b4"> Tôi đã đăng nhập và đồng ý điều khoản</label>
+</section>
+
+<!-- ================= BƯỚC 5 ================= -->
+<section class="step" id="b5">
+  <div class="step-head"><div class="num">5</div><div>
+    <h2>Quyết định: đăng ký Cá nhân hay Tổ chức?</h2>
+    <p class="sub">Đây là quyết định quan trọng, <b>sau này khó đổi</b>. Đọc kỹ trước khi chọn.</p></div></div>
+  <table>
+    <tr><th></th><th>👤 Cá nhân (Individual)</th><th>🏢 Tổ chức (Organization)</th></tr>
+    <tr><td>Tên hiển thị trên App Store (Seller)</td><td><b>Họ tên thật của bạn</b>, ví dụ “Van An Nguyen”</td><td><b>Tên pháp lý công ty</b>, ví dụ “ABC Technology Co., Ltd”</td></tr>
+    <tr><td>Giấy tờ</td><td>CCCD / Hộ chiếu</td><td>Số D-U-N-S, website, email tên miền, giấy tờ người đại diện</td></tr>
+    <tr><td>Thời gian duyệt</td><td>Nhanh (thường 1–2 ngày)</td><td>Lâu hơn (vài ngày đến vài tuần, Apple có thể gọi điện xác minh)</td></tr>
+    <tr><td>Làm việc nhóm</td><td>Chỉ 1 người</td><td>Mời nhiều thành viên với vai trò khác nhau</td></tr>
+    <tr><td>Phí</td><td colspan="2" style="text-align:center">Như nhau: 99 USD/năm</td></tr>
+  </table>
+  <div class="note tip"><b class="t">💡 Chọn nhanh</b><ul>
+    <li>Bạn làm app một mình, chưa có công ty → chọn <b>Cá nhân</b>.</li>
+    <li>App của công ty, cần tên công ty hiện trên App Store, hoặc có nhiều người cùng làm → chọn <b>Tổ chức</b> và làm <a href="#b6">Bước 6</a>.</li>
+  </ul></div>
+  <div class="note warn"><b class="t">⚠️ Chuyển đổi sau này</b>Có thể nhờ Apple chuyển tài khoản Cá nhân sang Tổ chức (phải liên hệ hỗ trợ, mất thời gian). Chiều ngược lại gần như không được. Nếu chắc chắn sẽ làm dưới tên công ty, hãy chọn Tổ chức từ đầu.</div>
+  <label class="done-toggle"><input type="checkbox" data-done="b5"> Tôi đã quyết định loại tài khoản</label>
+</section>
+
+<!-- ================= BƯỚC 6 ================= -->
+<section class="step" id="b6">
+  <div class="step-head"><div class="num">6</div><div>
+    <h2>(Chỉ dành cho Tổ chức) Lấy số D-U-N-S</h2>
+    <p class="sub">Đăng ký <b>Cá nhân</b> thì <b>bỏ qua bước này</b>, đánh dấu xong rồi sang <a href="#b7">Bước 7</a>.</p></div></div>
+  <p><b>D-U-N-S</b> là mã số 9 chữ số do công ty Dun &amp; Bradstreet cấp để định danh doanh nghiệp. Apple dùng nó để xác minh công ty có thật. Việc xin số này <b>miễn phí</b> khi đi qua công cụ của Apple.</p>
+  <ol class="do">
+    <li>Vào công cụ tra cứu của Apple: <a href="https://developer.apple.com/enroll/duns-lookup/" target="_blank" rel="noopener">developer.apple.com/enroll/duns-lookup</a>, đăng nhập bằng Apple Account.</li>
+    <li>Điền thông tin công ty <b>bằng tiếng Anh, đúng như giấy phép kinh doanh</b>: tên pháp lý, địa chỉ trụ sở, số điện thoại, người liên hệ.</li>
+    <li>Bấm <span class="btnlabel">Continue</span>. Nếu công ty đã có số D-U-N-S, hệ thống sẽ hiện ra. <b>Ghi lại số này.</b></li>
+    <li>Nếu chưa có: chọn gửi yêu cầu cấp mới. Dun &amp; Bradstreet sẽ email / gọi điện xác minh. Thường mất <b>khoảng 5 ngày làm việc</b>, có khi lâu hơn.</li>
+    <li>Sau khi nhận số, đợi thêm <b>khoảng 2 ngày làm việc</b> để dữ liệu sang hệ thống Apple rồi mới đăng ký ở Bước 7.</li>
+  </ol>
+  <div class="note warn"><b class="t">⚠️ Thông tin phải khớp tuyệt đối</b>Tên công ty và địa chỉ trong hồ sơ D-U-N-S phải <b>giống hệt</b> những gì bạn khai ở Bước 7. Sai lệch là hồ sơ bị trả về.</div>
+  <label class="done-toggle"><input type="checkbox" data-done="b6"> Đã có số D-U-N-S (hoặc tôi đăng ký Cá nhân, bỏ qua)</label>
+</section>
+
+<!-- ================= BƯỚC 7 ================= -->
+<section class="step" id="b7">
+  <div class="step-head"><div class="num">7</div><div>
+    <h2>Điền hồ sơ đăng ký Apple Developer Program</h2>
+    <p class="sub">Khai thông tin và xác minh danh tính. <b>Chưa trả tiền ở bước này.</b></p></div></div>
+
+  <h3>Cách A (khuyên dùng): trong ứng dụng Apple Developer</h3>
+  <ol class="do">
+    <li>Mở ứng dụng <b>Apple Developer</b> → tab <span class="menulabel">Tài khoản</span> → bấm <span class="btnlabel">Đăng ký ngay</span> (Enroll Now).</li>
+    <li>Đọc màn hình giới thiệu → <span class="btnlabel">Tiếp tục</span>.</li>
+    <li><b>Xác nhận thông tin cá nhân</b>: họ tên (không dấu), số điện thoại, <b>địa chỉ</b> (ghi đầy đủ: số nhà, đường, phường/xã, quận/huyện, tỉnh/thành, mã bưu chính). Viết không dấu cho chắc.</li>
+    <li><b>Chọn loại thực thể</b>: <b>Cá nhân / Sole Proprietor</b> hoặc <b>Tổ chức</b> (đã quyết ở Bước 5).</li>
+    <li><b>Xác minh danh tính</b>: app yêu cầu chụp <b>mặt trước và mặt sau</b> CCCD hoặc <b>trang thông tin</b> hộ chiếu. Đặt giấy tờ trên mặt bàn tối màu, đủ sáng, không lóa, chụp rõ 4 góc.</li>
+    <li>Nếu là Tổ chức: nhập <b>số D-U-N-S</b>, tên pháp lý, website, email công ty, và xác nhận bạn có thẩm quyền ký thay công ty.</li>
+    <li>Đọc và <span class="menulabel">Đồng ý</span> <b>Apple Developer Program License Agreement</b>.</li>
+    <li>Dừng lại khi tới màn hình <b>Mua / Thanh toán</b> (Purchase). Chuyển sang <a href="#b8">Bước 8</a> để kiểm tra trước.</li>
+  </ol>
+
+  <div class="figs">
+    <figure>
+      <div class="phone"><div class="screen"><div class="island"></div><div class="status"><span>9:41</span><span>●●● 🔋</span></div>
+        <div class="scr-body">
+          <div class="m-nav"><span>Hủy</span><b>Đăng ký</b><span></span></div>
+          <div class="m-title" style="font-size:17px">Thông tin cá nhân</div>
+          <div class="m-field"><small>Họ và tên pháp lý</small><span>VAN AN NGUYEN</span></div>
+          <div class="m-field"><small>Số điện thoại</small><span>+84 912 345 678</span></div>
+          <div class="m-field"><small>Địa chỉ</small><span>12 Nguyen Trai, Phuong Ben Thanh</span></div>
+          <div class="m-field"><small>Thành phố</small><span>Ho Chi Minh</span></div>
+          <div class="m-field"><small>Mã bưu chính</small><span>700000</span></div>
+          <div class="m-btn hl" data-tap="Tiếp tục">Tiếp tục</div>
+        </div></div></div>
+      <figcaption>① Xác nhận họ tên và địa chỉ (không dấu)</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><div class="screen"><div class="island"></div><div class="status"><span>9:41</span><span>●●● 🔋</span></div>
+        <div class="scr-body">
+          <div class="m-nav"><span>‹</span><b>Đăng ký</b><span></span></div>
+          <div class="m-title" style="font-size:17px">Loại thực thể</div>
+          <div class="m-text">Chọn hình thức bạn sẽ phân phối ứng dụng.</div>
+          <div class="m-radio sel hl" data-tap="Làm 1 mình → chọn"><span class="r"></span><div><b>Cá nhân / Sole Proprietor</b><small>Tên của bạn hiển thị là người bán trên App Store.</small></div></div>
+          <div class="m-radio"><span class="r"></span><div><b>Tổ chức</b><small>Công ty, tổ chức. Cần số D-U-N-S.</small></div></div>
+          <div class="m-radio"><span class="r"></span><div><b>Cơ quan chính phủ</b><small>Đơn vị nhà nước.</small></div></div>
+          <div class="m-btn">Tiếp tục</div>
+        </div></div></div>
+      <figcaption>② Chọn loại thực thể đã quyết ở Bước 5</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><div class="screen"><div class="island"></div><div class="status"><span>9:41</span><span>●●● 🔋</span></div>
+        <div class="scr-body">
+          <div class="m-nav"><span>‹</span><b>Xác minh danh tính</b><span></span></div>
+          <div class="m-title" style="font-size:17px">Chụp giấy tờ tùy thân</div>
+          <div class="m-text">Dùng giấy tờ do nhà nước cấp, còn hạn. Tên trên giấy tờ phải khớp với tên bạn đã nhập.</div>
+          <div class="idcard">🪪 Đặt CCCD / Hộ chiếu<br>vừa trong khung</div>
+          <div class="m-text">✔ Đủ sáng, không lóa<br>✔ Thấy rõ 4 góc<br>✔ Chụp cả mặt trước và mặt sau</div>
+          <div class="m-btn hl" data-tap="Bấm để chụp">Chụp ảnh</div>
+        </div></div></div>
+      <figcaption>③ Chụp giấy tờ tùy thân trong app</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><div class="screen"><div class="island"></div><div class="status"><span>9:41</span><span>●●● 🔋</span></div>
+        <div class="scr-body">
+          <div class="m-nav"><span>‹</span><b>Thỏa thuận</b><span></span></div>
+          <div class="m-title" style="font-size:16px">Apple Developer Program License Agreement</div>
+          <div class="m-group" style="padding:10px;color:#777;font-size:11px;height:190px;overflow:hidden">PLEASE READ THE FOLLOWING LICENSE AGREEMENT TERMS AND CONDITIONS CAREFULLY BEFORE DOWNLOADING OR USING THE APPLE SOFTWARE OR APPLE SERVICES…</div>
+          <div style="display:flex;gap:8px">
+            <div class="m-btn ghost" style="flex:1">Không đồng ý</div>
+            <div class="m-btn hl" data-tap="Đồng ý" style="flex:1">Đồng ý</div>
+          </div>
+        </div></div></div>
+      <figcaption>④ Đồng ý thỏa thuận chương trình</figcaption>
+    </figure>
+  </div>
+
+  <h3>Cách B: trên web</h3>
+  <ol class="do">
+    <li>Vào <a href="https://developer.apple.com/programs/enroll/" target="_blank" rel="noopener">https://developer.apple.com/programs/enroll/</a> → bấm <span class="btnlabel">Start your enrollment</span>.</li>
+    <li>Đăng nhập (nếu được hỏi). Điền <b>thông tin cá nhân</b>: họ tên pháp lý, số điện thoại, địa chỉ (không dấu).</li>
+    <li>Chọn <b>Entity Type</b>: <span class="menulabel">Individual / Sole Proprietor</span> hoặc <span class="menulabel">Company / Organization</span> → <span class="btnlabel">Continue</span>.</li>
+    <li>Tổ chức: nhập D-U-N-S, tên pháp lý, website, email công ty.</li>
+    <li>Màn hình <b>Review</b>: kiểm tra lại, tích ô đồng ý <b>Program License Agreement</b> → <span class="btnlabel">Continue</span>.</li>
+    <li>Dừng ở màn hình <b>Complete your purchase</b> (Hoàn tất mua). Sang <a href="#b8">Bước 8</a>.</li>
+  </ol>
+  <div class="figs">
+    <figure>
+      <div class="browser">
+        <div class="b-bar"><div class="b-dots"><i></i><i></i><i></i></div><div class="b-url">🔒 developer.apple.com/enroll/app</div></div>
+        <div class="b-page">
+          <div class="b-h" style="font-size:17px">Select your entity type</div>
+          <div class="b-p">Choose the option that best describes how you'll distribute apps.</div>
+          <div class="b-box hl" data-tap="Cá nhân chọn mục này" style="border-color:#0a66d8">◉ <b>Individual / Sole Proprietor / Single Person Business</b><br><small style="color:#777">Your personal legal name will be listed as the seller.</small></div>
+          <div class="b-box">○ <b>Company / Organization</b><br><small style="color:#777">Requires a D-U-N-S Number.</small></div>
+          <div class="b-box">○ <b>Government Organization</b></div>
+          <span class="b-btn">Continue</span>
+        </div>
+      </div>
+      <figcaption style="max-width:460px">Trên web: màn hình chọn loại thực thể (Entity Type)</figcaption>
+    </figure>
+  </div>
+  <div class="note warn"><b class="t">⚠️ App không cho chụp giấy tờ?</b>Tùy thời điểm và quốc gia, Apple có thể chưa hỗ trợ chụp giấy tờ trong app cho Việt Nam. Khi đó bạn vẫn tiếp tục bình thường; Apple sẽ <b>gửi email yêu cầu xác minh</b> (tải ảnh giấy tờ lên) sau khi bạn thanh toán. Hãy theo dõi email.</div>
+  <label class="done-toggle"><input type="checkbox" data-done="b7"> Tôi đã điền xong hồ sơ, đang ở màn hình thanh toán</label>
+</section>
+
+<!-- ================= BƯỚC 8 ================= -->
+<section class="step" id="b8">
+  <div class="step-head"><div class="num">8</div><div>
+    <h2>Kiểm tra lại mọi thứ trước khi trả tiền</h2>
+    <p class="sub">Tiền đã trả thì rất khó lấy lại. Dành 3 phút rà soát danh sách này.</p></div></div>
+  <ul class="checklist">
+    <li>Họ tên trên Apple Account <b>khớp</b> với CCCD/hộ chiếu (không dấu, đúng thứ tự).</li>
+    <li>Loại tài khoản (Cá nhân / Tổ chức) <b>đúng</b> như bạn muốn.</li>
+    <li>Địa chỉ, số điện thoại <b>chính xác</b> (Apple có thể gọi điện xác minh).</li>
+    <li>Xác thực hai yếu tố <b>đang Bật</b>.</li>
+    <li>(Tổ chức) Số D-U-N-S, tên công ty, địa chỉ <b>giống hệt</b> hồ sơ D-U-N-S.</li>
+    <li>Thẻ thanh toán đã <b>bật thanh toán quốc tế / online</b> trong app ngân hàng, còn đủ hạn mức (~99 USD + phí chuyển đổi ngoại tệ của ngân hàng, thường 1–3%).</li>
+    <li>Tên chủ thẻ <b>nên trùng</b> tên người đăng ký (giảm rủi ro bị nghi gian lận).</li>
+    <li>Điện thoại đang bên cạnh để <b>nhận OTP</b> của ngân hàng.</li>
+  </ul>
+  <div class="note tip"><b class="t">💡 Nếu dùng app (Cách A)</b>Thanh toán sẽ trừ vào phương thức thanh toán gắn với Apple Account. Kiểm tra trước: <span class="menulabel">Cài đặt</span> → <b>tên bạn</b> → <span class="menulabel">Thanh toán &amp; giao hàng</span> → thêm thẻ Visa/Mastercard nếu chưa có.</div>
+  <label class="done-toggle"><input type="checkbox" data-done="b8"> Tôi đã kiểm tra tất cả, sẵn sàng thanh toán</label>
+</section>
+
+<!-- ================= BƯỚC 9: THANH TOÁN (CUỐI) ================= -->
+<section class="step pay-step" id="b9">
+  <div class="step-head"><div class="num">9</div><div>
+    <h2>💳 Thanh toán 99 USD và chờ Apple duyệt</h2>
+    <p class="sub">Bước cuối cùng. Chỉ làm khi Bước 8 đã tích hết.</p></div></div>
+
+  <h3>Nếu đăng ký trong ứng dụng Apple Developer</h3>
+  <ol class="do">
+    <li>Ở màn hình gói thành viên, xem giá hiển thị (99 USD/năm, hoặc giá quy đổi tiền địa phương) và ghi chú <b>tự động gia hạn hằng năm</b>.</li>
+    <li>Bấm <span class="btnlabel">Mua</span> / <span class="btnlabel">Đăng ký</span> (Subscribe).</li>
+    <li>Xác nhận bằng <b>Face ID / Touch ID</b> hoặc mật khẩu Apple Account (bấm 2 lần nút sườn nếu được yêu cầu).</li>
+    <li>Nếu ngân hàng gửi OTP, nhập OTP để hoàn tất.</li>
+  </ol>
+  <h3>Nếu đăng ký trên web</h3>
+  <ol class="do">
+    <li>Ở màn hình <b>Complete your purchase</b>, bấm <span class="btnlabel">Purchase</span>.</li>
+    <li>Bạn được chuyển sang trang thanh toán của Apple. Chọn thẻ, nhập: số thẻ, ngày hết hạn, mã CVV (3 số mặt sau), tên chủ thẻ, <b>địa chỉ thanh toán</b> (trùng địa chỉ sao kê ngân hàng).</li>
+    <li>Kiểm tra tổng tiền → bấm <span class="btnlabel">Place Order</span> (Đặt hàng). Nhập OTP ngân hàng nếu có.</li>
+  </ol>
+
+  <div class="figs">
+    <figure>
+      <div class="phone"><div class="screen"><div class="island"></div><div class="status"><span>9:41</span><span>●●● 🔋</span></div>
+        <div class="scr-body">
+          <div class="m-title" style="font-size:17px">Apple Developer Program</div>
+          <div class="m-text">Tư cách thành viên 1 năm. Tự động gia hạn cho đến khi bạn hủy.</div>
+          <div style="height:150px"></div>
+        </div>
+        <div class="dim"></div>
+        <div class="sheet">
+          <div style="display:flex;justify-content:space-between;font-weight:700;font-size:13px"><span>App Store</span><span style="color:#0a66d8">Hủy</span></div>
+          <div class="m-text" style="margin-top:8px"><b style="color:#111">Apple Developer Program</b><br>Gói đăng ký · 1 năm</div>
+          <div class="b-summary"><span>Tài khoản</span><span>vanan.dev@gmail.com</span></div>
+          <div class="b-summary"><span>Giá</span><b>99 USD / năm</b></div>
+          <div class="b-summary"><span>Thanh toán</span><span>VISA •••• 1234</span></div>
+          <div class="m-btn hl" data-tap="Xác nhận" style="margin-top:12px">Nhấn hai lần nút sườn để đăng ký</div>
+        </div>
+      </div></div>
+      <figcaption>Cách A: xác nhận mua gói trong app (giá hiển thị có thể theo tiền địa phương)</figcaption>
+    </figure>
+    <figure>
+      <div class="browser">
+        <div class="b-bar"><div class="b-dots"><i></i><i></i><i></i></div><div class="b-url">🔒 secure.store.apple.com/…/checkout</div></div>
+        <div class="b-page">
+          <div class="b-h" style="font-size:17px">Review your order</div>
+          <div class="b-summary"><span>Apple Developer Program, 1 year</span><b>99,00 US$</b></div>
+          <div class="b-grid" style="margin-top:10px">
+            <div class="b-field" style="grid-column:1/3"><small>Card number</small>4111 •••• •••• 1234</div>
+            <div class="b-field"><small>Expiration</small>08/29</div>
+            <div class="b-field"><small>CVV</small>•••</div>
+            <div class="b-field" style="grid-column:1/3"><small>Billing address</small>12 Nguyen Trai, Ho Chi Minh, VN</div>
+          </div>
+          <div class="b-summary" style="margin-top:8px"><span><b>Total</b></span><b>99,00 US$</b></div>
+          <span class="b-btn hl" data-tap="Bấm để thanh toán">Place Order</span>
+        </div>
+      </div>
+      <figcaption style="max-width:460px">Cách B: trang thanh toán trên web</figcaption>
+    </figure>
+  </div>
+
+  <h3>Sau khi trả tiền: chờ duyệt</h3>
+  <ol class="do">
+    <li>Bạn nhận email xác nhận đã nhận đơn / thanh toán. <b>Đây chưa phải là được duyệt.</b></li>
+    <li>Apple xét duyệt hồ sơ, thường <b>trong vòng 48 giờ</b> với Cá nhân. Tổ chức có thể lâu hơn, và Apple có thể <b>gọi điện</b> cho bạn (bằng tiếng Anh) để xác minh.</li>
+    <li>Nếu có email yêu cầu bổ sung giấy tờ: làm theo đường link trong email càng sớm càng tốt.</li>
+    <li>Khi được duyệt, bạn nhận email <b>“Welcome to the Apple Developer Program”</b>. 🎉 Xong!</li>
+  </ol>
+  <div class="figs">
+    <figure>
+      <div class="browser" style="width:420px">
+        <div class="b-bar"><div class="b-dots"><i></i><i></i><i></i></div><div class="b-url">📧 Hộp thư</div></div>
+        <div class="b-page" style="min-height:0">
+          <div class="b-box hl" data-tap="Đây là dấu hiệu thành công" style="margin-top:14px"><b>Apple Developer</b><br><b style="font-size:15px">Welcome to the Apple Developer Program</b><br><span style="color:#666">Your membership is now active. You can now access App Store Connect…</span></div>
+        </div>
+      </div>
+      <figcaption style="max-width:410px">Email chào mừng = tài khoản đã kích hoạt</figcaption>
+    </figure>
+  </div>
+  <div class="note warn"><b class="t">⚠️ Về tự động gia hạn</b>Gói tự gia hạn mỗi năm (99 USD). Nếu hết hạn mà không gia hạn, <b>các app của bạn sẽ bị gỡ khỏi App Store</b>. Hãy để thẻ còn hiệu lực, hoặc tự gia hạn trước hạn trong app Apple Developer / trang developer.apple.com/account.</div>
+  <div class="note bad"><b class="t">🚫 Nếu thanh toán bị từ chối</b><ul>
+    <li>Mở app ngân hàng, kiểm tra đã bật <b>thanh toán quốc tế</b> và <b>giao dịch online</b>, hạn mức đủ.</li>
+    <li>Thử thẻ khác (Visa/Mastercard của ngân hàng khác).</li>
+    <li><b>Đừng bấm thanh toán liên tục nhiều lần</b>: có thể bị trừ tiền 2 lần hoặc bị khóa giao dịch. Đợi vài phút, kiểm tra sao kê trước khi thử lại.</li>
+  </ul></div>
+  <label class="done-toggle"><input type="checkbox" data-done="b9"> Đã thanh toán và nhận email chào mừng 🎉</label>
+</section>
+
+<!-- ================= SAU KHI DUYỆT ================= -->
+<section class="step" id="sau-khi-duyet">
+  <div class="step-head"><div class="num">★</div><div>
+    <h2>Sau khi được duyệt: chuẩn bị đăng app</h2>
+    <p class="sub">Tài khoản đã sẵn sàng. Đây là những việc tiếp theo.</p></div></div>
+  <ol class="do">
+    <li>Đăng nhập <a href="https://appstoreconnect.apple.com" target="_blank" rel="noopener">App Store Connect</a> bằng cùng Apple Account. Đây là nơi tạo trang app, tải bản build, gửi duyệt.</li>
+    <li>Vào mục <span class="menulabel">Business</span> (trước đây là <i>Agreements, Tax, and Banking</i>):
+      <ul>
+        <li>App <b>miễn phí</b>: chỉ cần thỏa thuận Free Apps (đã có sẵn).</li>
+        <li>App <b>có thu phí / mua trong app</b>: ký thêm <b>Paid Applications Agreement</b>, khai <b>tài khoản ngân hàng</b> nhận tiền và <b>thông tin thuế</b> (mẫu W-8BEN cho cá nhân ngoài Mỹ).</li>
+      </ul></li>
+    <li>Nếu đăng ký Tổ chức: mời đồng nghiệp ở <span class="menulabel">Users and Access</span> (Người dùng và quyền truy cập).</li>
+    <li>Gửi thông tin cho lập trình viên: <b>Team ID</b> (xem ở developer.apple.com/account → Membership details). Không cần đưa mật khẩu; hãy mời họ làm thành viên với vai trò phù hợp (Admin / App Manager / Developer).</li>
+  </ol>
+  <div class="note bad"><b class="t">🔐 Bảo mật</b>Không gửi mật khẩu Apple Account hay mã xác thực 6 số cho bất kỳ ai, kể cả người tự nhận là nhân viên Apple. Apple không bao giờ hỏi mã xác thực qua điện thoại/tin nhắn.</div>
+</section>
+
+<!-- ================= LỖI ================= -->
+<section class="step" id="loi">
+  <div class="step-head"><div class="num">?</div><div>
+    <h2>Lỗi thường gặp &amp; câu hỏi hay gặp</h2>
+    <p class="sub">Bấm vào từng câu để xem cách xử lý.</p></div></div>
+
+  <details><summary>“Your enrollment could not be completed” / Không thể hoàn tất đăng ký</summary>
+    <p>Thường do thông tin không khớp (tên, địa chỉ), hoặc tài khoản đã từng đăng ký trước đó. Không tự tạo thêm nhiều tài khoản để thử. Hãy liên hệ Apple tại <a href="https://developer.apple.com/contact/" target="_blank" rel="noopener">developer.apple.com/contact</a> → <i>Membership and Account</i>, chọn nhận cuộc gọi hoặc email.</p></details>
+
+  <details><summary>Đã thanh toán 2–3 ngày mà vẫn chưa thấy duyệt</summary>
+    <p>Kiểm tra email (cả Spam) xem Apple có yêu cầu bổ sung giấy tờ không. Vào app Apple Developer → Tài khoản để xem trạng thái. Sau 5 ngày làm việc vẫn chưa có gì, liên hệ hỗ trợ Apple như trên, nêu <b>Enrollment ID</b> (có trong email xác nhận).</p></details>
+
+  <details><summary>Nút “Đăng ký ngay / Enroll” không hiện, hoặc báo không đủ điều kiện</summary>
+    <p>Kiểm tra: đã đủ 18 tuổi trong ngày sinh khai báo; đã bật xác thực hai yếu tố; đã đồng ý Apple Developer Agreement (Bước 4). Thử đăng xuất và đăng nhập lại, hoặc chuyển sang cách web.</p></details>
+
+  <details><summary>Muốn đổi tên hiển thị trên App Store</summary>
+    <p>Tài khoản Cá nhân: tên người bán là tên pháp lý của bạn, không đổi tùy ý được. Muốn hiện tên thương hiệu/công ty thì cần tài khoản Tổ chức (thành lập công ty + D-U-N-S).</p></details>
+
+  <details><summary>Có được hoàn tiền nếu đổi ý không?</summary>
+    <p>Apple có thể xem xét hoàn tiền nếu bạn yêu cầu sớm và hồ sơ chưa được kích hoạt, nhưng không đảm bảo. Vì vậy hãy làm kỹ Bước 8 trước khi trả tiền.</p></details>
+
+  <details><summary>Không có iPhone / Mac có đăng ký được không?</summary>
+    <p>Có: dùng cách web (developer.apple.com/programs/enroll) trên máy tính Windows. Tuy nhiên để <b>build và đăng app</b> iOS sau này, thường cần máy Mac (Xcode) hoặc dịch vụ build trên cloud (ví dụ Expo EAS Build).</p></details>
+
+  <details><summary>Được miễn phí 99 USD không?</summary>
+    <p>Apple có chương trình miễn phí (fee waiver) cho tổ chức phi lợi nhuận, trường học được công nhận và cơ quan nhà nước ở một số quốc gia. Cá nhân và công ty thông thường phải trả phí.</p></details>
+</section>
+
+<footer>
+  Hướng dẫn tổng hợp tháng 12/2026. Apple có thể thay đổi giao diện và quy trình; khi có khác biệt, làm theo hướng dẫn chính thức tại
+  <a href="https://developer.apple.com/programs/enroll/" target="_blank" rel="noopener">developer.apple.com/programs/enroll</a>.<br>
+  Hình minh họa là mô phỏng, không phải ảnh chụp màn hình chính thức của Apple. Apple, iPhone, App Store là thương hiệu của Apple Inc.
+</footer>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var KEY = 'apple-dev-guide-progress';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) {}
+  var boxes = document.querySelectorAll('input[data-done]');
+  var total = boxes.length;
+  function render(){
+    var n = 0;
+    boxes.forEach(function(b){
+      var id = b.getAttribute('data-done');
+      var link = document.querySelector('#toc a[data-step="'+id+'"]');
+      if (b.checked) n++;
+      if (link) link.classList.toggle('done', b.checked);
+    });
+    document.getElementById('bar').style.width = (n/total*100)+'%';
+    document.getElementById('barLabel').textContent = 'Đã xong ' + n + '/' + total + ' bước';
+  }
+  boxes.forEach(function(b){
+    var id = b.getAttribute('data-done');
+    b.checked = !!saved[id];
+    b.addEventListener('change', function(){
+      saved[id] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e) {}
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>
