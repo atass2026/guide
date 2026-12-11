@@ -169,7 +169,7 @@
     <li><a href="#b5" data-step="b5"><span class="dot">5</span>Xác minh giấy tờ &amp; ĐT Android</a></li>
     <li><a href="#b6" data-step="b6"><span class="dot">6</span>Kiểm tra kết quả duyệt</a></li>
     <li><a href="#sau-khi-duyet"><span class="dot">★</span>Sau khi được duyệt</a></li>
-    <li><a href="#chia-se"><span class="dot">🔑</span>Chuyển giao / cấp quyền cho dev</a></li>
+    <li><a href="#chia-se"><span class="dot">🔑</span>Bàn giao cho developer</a></li>
     <li><a href="#loi"><span class="dot">?</span>Lỗi thường gặp</a></li>
   </ol>
 </nav>
@@ -573,73 +573,47 @@
   <h3>2. Thiết lập nhận tiền (nếu app có thu phí hoặc mua trong app)</h3>
   <p>Nếu bạn chỉ phát hành app miễn phí, không bán gói mua hàng trong app (In-app purchase / Subscription) thì <b>không cần</b> thiết lập tài khoản người bán (Merchant account). Nếu có thu phí, vào Play Console → <span class="menulabel">Cài đặt (Setup) → Hồ sơ thanh toán</span> để thêm tài khoản ngân hàng nhận doanh thu và khai thông tin thuế.</p>
 
-  <div class="note bad"><b class="t">🔐 Bảo mật tài khoản</b>Không gửi mật khẩu Gmail hay mã 2 lớp cho người lạ. Nếu muốn chuyển giao toàn quyền tài khoản mới cho developer / đội ngũ đáng tin cậy, hãy làm theo hướng dẫn ở mục <a href="#chia-se">Chuyển giao tài khoản &amp; cấp quyền</a> bên dưới.</div>
+  <div class="note bad"><b class="t">🔐 Bảo mật tài khoản</b>Không gửi mật khẩu Gmail hay mã 2 lớp cho người lạ. Khi bàn giao <span class="acct new">tài khoản mới</span> cho developer đáng tin cậy, hãy làm theo hướng dẫn ở mục <a href="#chia-se">Bàn giao tài khoản cho developer</a> bên dưới.</div>
 </section>
 
 <section class="step" id="chia-se">
   <div class="step-head"><div class="num">🔑</div><div>
-    <h2>Chuyển giao tài khoản &amp; cấp quyền toàn diện cho developer</h2>
-    <p class="sub">File Service Account (<code>.json</code>) <b>không đủ</b> để tạo app mới hay điền thông tin CH Play. Chọn 1 trong 2 cách dưới đây tùy mức độ hợp tác.</p></div></div>
+    <h2>Bàn giao tài khoản cho developer</h2>
+    <p class="sub">Chuyển giao hoàn toàn <span class="acct new">Gmail mới</span> để developer tự tạo app, chạy test và publish lên CH Play, không ảnh hưởng Gmail cá nhân của bạn.</p></div></div>
 
-  <div class="note warn"><b class="t">⚠️ Vì sao chỉ cấp Service Account (.json) là chưa đủ?</b><ul>
-    <li>File <b>Service Account (<code>.json</code>)</b> chỉ dùng để tự động đẩy file <code>.aab</code> cập nhật cho ứng dụng <b>đã tạo sẵn</b>.</li>
-    <li>Nó <b>không tạo được App mới</b>, không điền được các biểu mẫu bắt buộc (Store listing, Data safety, Content rating, Privacy policy…) và <b>lần upload <code>.aab</code> đầu tiên của app mới bắt buộc phải làm thủ công trên web</b>.</li>
-  </ul></div>
+  <p>Vì ngay từ Bước 1 bạn đã tạo riêng một <span class="acct new">Gmail mới</span> tách biệt hoàn toàn với <span class="acct old">Gmail cá nhân cũ</span>, bạn có thể giao thẳng tài khoản này cho developer sử dụng mà không lo lộ email, Google Drive hay dữ liệu riêng tư.</p>
 
-  <h3>Cách 1 (Toàn quyền 100%): Bàn giao luôn tài khoản Gmail mới tạo cho developer</h3>
-  <p>Vì ngay từ Bước 1 bạn đã tạo một <span class="acct new">Gmail mới</span> tách biệt hoàn toàn với <span class="acct old">Gmail cá nhân cũ</span>, việc bàn giao tài khoản này <b>không ảnh hưởng đến email, Google Drive hay dữ liệu cá nhân</b> của bạn. Developer sẽ có toàn quyền tạo app mới, điền thông tin CH Play, upload bản đầu tiên, quản lý tester và tự tạo Service Account.</p>
   <ol class="do">
-    <li><b>Gỡ thẻ ngân hàng của bạn sau khi đã duyệt</b>: Vào <code>payments.google.com</code> bằng <span class="acct new">Gmail mới</span> → mục <span class="menulabel">Phương thức thanh toán</span> (Payment methods) → <b>Xóa thẻ Visa/Mastercard</b> của bạn (chỉ xóa thẻ, <b>không đóng Hồ sơ thanh toán</b>). Phí 25 USD chỉ thu 1 lần nên không tự gia hạn.</li>
-    <li><b>Chuyển Xác minh 2 bước (2FA) sang developer</b>: Vào <code>myaccount.google.com</code> → <span class="menulabel">Bảo mật</span> → <span class="menulabel">Xác minh 2 bước</span> → thêm <b>số điện thoại</b> hoặc <b>ứng dụng Google Authenticator</b> của developer, đồng thời cập nhật <i>Số điện thoại khôi phục / Email khôi phục</i> sang thông tin của họ (hoặc giữ số bạn làm dự phòng).</li>
-    <li><b>Đổi mật khẩu và bàn giao</b>: Đặt mật khẩu bàn giao tạm thời, gửi <span class="acct new">Gmail mới</span> + mật khẩu qua kênh riêng tư 1-1 để developer đăng nhập và tự đổi mật khẩu mới.</li>
-    <li><b>Tạo Service Account (nếu developer dùng Expo EAS / Fastlane)</b>: Developer có thể tự làm hoặc bạn tạo sẵn theo Bước 2B bên dưới.</li>
-  </ol>
-
-  <div class="note bad"><b class="t">⚖️ Lưu ý trước khi giao đứt tài khoản</b>Hồ sơ nhà phát triển vẫn gắn với danh tính (CCCD/Hộ chiếu) đã xác minh của bạn và bạn chịu trách nhiệm trước chính sách Google Play cho các app trên tài khoản này. Chỉ bàn giao toàn quyền trực tiếp cho developer / đối tác bạn <b>thực sự tin cậy</b>.</div>
-
-  <h3>Cách 2 (Giữ Gmail gốc): Mời Gmail của developer làm Admin Play Console (+ Service Account .json)</h3>
-  <p>Dùng khi bạn muốn giữ quyền chủ tài khoản Google gốc nhưng vẫn cho developer toàn quyền tạo app mới, điền Store Listing và phát hành trên web.</p>
-
-  <p><b>Bước 2A — Mời Gmail của developer quyền Quản trị viên (Admin):</b></p>
-  <ol class="do">
-    <li>Mở <code>play.google.com/console</code> bằng <span class="acct new">Gmail mới</span>.</li>
-    <li>Ở menu bên trái, chọn <span class="menulabel">Người dùng và quyền</span> (Users and permissions) → bấm <span class="btnlabel">Mời người dùng mới</span> (Invite new users).</li>
-    <li>Nhập địa chỉ <b>Gmail riêng của developer</b>.</li>
-    <li>Chuyển sang tab <span class="menulabel">Quyền đối với tài khoản</span> (Account permissions): tích <span class="menulabel">Quản trị viên (Admin - mọi quyền)</span> nếu giao toàn quyền, hoặc tích tối thiểu quyền <i>Tạo, chỉnh sửa và xóa bản nháp ứng dụng</i> và các quyền phát hành. <small>(Nếu chỉ chọn ở tab Quyền đối với ứng dụng thì developer không thấy nút Tạo ứng dụng mới).</small></li>
-    <li>Bấm <span class="btnlabel">Mời người dùng</span>. Họ bấm chấp nhận trong email là tự tạo được app mới, điền đủ thông tin và upload bản <code>.aab</code> đầu tiên trên web.</li>
-  </ol>
-
-  <p><b>Bước 2B — Tạo Service Account JSON Key (tùy chọn cho Expo EAS / Fastlane từ lần upload thứ 2):</b></p>
-  <p>Sau khi app mới đã được tạo và upload thủ công bản <code>.aab</code> đầu tiên trên web, công cụ tự động mới dùng được file <code>.json</code> để đẩy các bản cập nhật tiếp theo:</p>
-  <ol class="do">
-    <li>Trên máy tính, mở <b>Google Cloud Console</b> tại <code>console.cloud.google.com</code> bằng <span class="acct new">Gmail mới</span> → bấm chọn hoặc <span class="btnlabel">Create Project</span> (Tạo dự án mới, ví dụ đặt tên <code>Play-Submit</code>).</li>
-    <li>Vào menu trái <span class="menulabel">APIs &amp; Services → Library</span> → tìm <b>Google Play Android Developer API</b> → bấm <span class="btnlabel">Enable</span> (Bật).</li>
-    <li>Vào menu trái <span class="menulabel">IAM &amp; Admin → Service Accounts</span> → bấm <span class="btnlabel">+ Create Service Account</span> → đặt tên (ví dụ <code>eas-submit</code>) → bấm <span class="btnlabel">Create and Continue</span> → bấm <span class="btnlabel">Done</span>.</li>
-    <li>Bấm vào Service Account vừa tạo → sang tab <span class="menulabel">Keys</span> → bấm <span class="menulabel">Add key → Create new key</span> → chọn loại <b>JSON</b> → bấm <span class="btnlabel">Create</span>. File <code>.json</code> sẽ tự tải về máy.</li>
-    <li>Sao chép <b>Email của Service Account</b> (dạng <code>eas-submit@....iam.gserviceaccount.com</code>).</li>
-    <li>Quay lại <b>Google Play Console</b> → <span class="menulabel">Người dùng và quyền</span> → <span class="btnlabel">Mời người dùng mới</span> → dán email Service Account đó vào → cấp quyền phát hành bản build (Releases) → bấm <span class="btnlabel">Mời người dùng</span>.</li>
-    <li>Gửi file <code>.json</code> vừa tải cho lập trình viên qua kênh <b>riêng tư 1-1</b>. Không đăng công khai lên nhóm chat hay GitHub.</li>
+    <li><b>Thêm xác minh 2 bước (2FA) cho developer</b>: Vào <code>myaccount.google.com</code> → <span class="menulabel">Bảo mật</span> (Security) → <span class="menulabel">Xác minh 2 bước</span> → thêm <b>số điện thoại</b> hoặc <b>ứng dụng Google Authenticator</b> của developer để họ tự nhận mã khi đăng nhập. <small>Giữ lại số điện thoại của bạn ở mục <i>Số điện thoại khôi phục</i> để luôn nắm quyền chủ tài khoản.</small></li>
+    <li><b>Đổi mật khẩu bàn giao</b>: Vẫn ở mục <span class="menulabel">Bảo mật</span> → <span class="menulabel">Mật khẩu</span>, đặt một mật khẩu bàn giao riêng.</li>
+    <li><b>Gửi thông tin đăng nhập qua kênh riêng tư 1-1</b>: Gửi <span class="acct new">Gmail mới</span> và mật khẩu bàn giao cho developer. Từ đây developer có toàn quyền vào <code>play.google.com/console</code> để tạo app mới, điền thông tin CH Play, upload bản <code>.aab</code> đầu tiên, chạy thử nghiệm và publish (hoặc tự tạo Service Account nếu dùng Expo EAS/Fastlane).</li>
   </ol>
 
   <div class="figs">
     <figure>
       <div class="browser">
-        <div class="b-bar"><div class="b-dots"><i></i><i></i><i></i></div><div class="b-url">🔒 play.google.com/console/users-and-permissions</div></div>
+        <div class="b-bar"><div class="b-dots"><i></i><i></i><i></i></div><div class="b-url">🔒 myaccount.google.com/security</div></div>
         <div class="b-page" style="min-height:0">
-          <div class="b-top"><b>Người dùng và quyền</b><span class="b-btn green" style="margin:0;padding:4px 10px;font-size:11.5px">+ Mời người dùng mới</span></div>
-          <div class="b-field"><small>Gmail của developer (Cách 2A) hoặc email Service Account (Cách 2B)</small><span>dev.team@gmail.com</span></div>
-          <div class="b-box">
-            <b>Quyền đối với tài khoản (Account permissions)</b>
-            <div class="b-check"><i></i><span>Quản trị viên (Admin) — tạo app mới, sửa Store Listing &amp; phát hành</span></div>
+          <div class="b-top"><b>Tài khoản Google</b><span class="acct new">vanan.dev@gmail.com</span></div>
+          <div class="b-h" style="font-size:15px">Xác minh 2 bước &amp; Khôi phục</div>
+          <div class="b-box hl" data-tap="Thêm ĐT / Authenticator của dev" style="display:flex;justify-content:space-between;align-items:center">
+            <div><b>Xác minh 2 bước</b><br><small style="color:#1a7f37">Đã thêm số của developer (+84 988…)</small></div>
+            <span style="color:#1a7f37;font-weight:700">✓ Đang bật</span>
           </div>
-          <span class="b-btn green hl" data-tap="Xong thì bấm mời">Mời người dùng</span>
+          <div class="b-box" style="display:flex;justify-content:space-between;align-items:center">
+            <div><b>Số điện thoại khôi phục</b><br><small style="color:#666">+84 912 345 678 (của bạn, giữ lại)</small></div>
+            <span style="color:#666">Dự phòng</span>
+          </div>
         </div>
       </div>
-      <figcaption>Mời Gmail developer làm Admin ở tab “Quyền đối với tài khoản” để họ tạo được app mới</figcaption>
+      <figcaption>Thêm phương thức 2FA cho developer và giữ số khôi phục của bạn</figcaption>
     </figure>
   </div>
 
-  <div class="note tip"><b class="t">💡 Thu hồi quyền bất cứ lúc nào (nếu dùng Cách 2)</b>Khi không hợp tác nữa, bạn chỉ cần vào lại <b>Người dùng và quyền</b> → bấm vào email của developer hoặc Service Account → <b>Xóa người dùng (Remove user)</b>. Quyền truy cập mất hiệu lực ngay lập tức, ứng dụng đã đăng trên CH Play không bị ảnh hưởng.</div>
+  <div class="note warn"><b class="t">⚖️ Thanh toán và trách nhiệm pháp lý vẫn do bạn (người gốc) giữ</b><ul>
+    <li><b>Phí 25 USD &amp; Hồ sơ thanh toán</b>: phí đăng ký 25 USD chỉ đóng một lần nên không tự gia hạn hằng năm. Nếu sau này app có thu phí / bán hàng trong app, bạn phối hợp khai báo tài khoản ngân hàng và thông tin thuế trong mục <i>Hồ sơ thanh toán</i>.</li>
+    <li><b>Trách nhiệm pháp lý</b>: tài khoản được xác minh bằng CCCD/Hộ chiếu của bạn và bạn chịu trách nhiệm trước chính sách của Google Play cho các app đăng trên đó, nên chỉ bàn giao cho developer/đối tác đáng tin cậy.</li>
+  </ul></div>
 </section>
 
 <section class="step" id="loi">

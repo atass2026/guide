@@ -193,7 +193,7 @@
     <li><a href="#b7" data-step="b7"><span class="dot">7</span>Kiểm tra trước khi trả tiền</a></li>
     <li><a href="#b8" data-step="b8" class="pay"><span class="dot">8</span>Thanh toán &amp; chờ duyệt</a></li>
     <li><a href="#sau-khi-duyet"><span class="dot">★</span>Sau khi được duyệt</a></li>
-    <li><a href="#chia-se"><span class="dot">🔑</span>Chuyển giao / cấp quyền cho dev</a></li>
+    <li><a href="#chia-se"><span class="dot">🔑</span>Bàn giao cho developer</a></li>
     <li><a href="#loi"><span class="dot">?</span>Lỗi thường gặp</a></li>
   </ol>
 </nav>
@@ -459,7 +459,7 @@
     <li>Dùng <b>SIM chính chủ, dùng lâu dài</b>; luôn nạp tiền/gia hạn để SIM không bị thu hồi.</li>
     <li>Đổi số mới: thêm số mới vào <b>Số điện thoại tin cậy</b> trước, rồi mới xóa số cũ.</li>
     <li>Mất SIM: làm lại SIM cùng số ở nhà mạng càng sớm càng tốt.</li>
-    <li>Apple <b>không hỗ trợ</b> app xác thực (Google Authenticator, Authy…). Người làm app giúp bạn dùng <a href="#chia-se">API key</a>, không cần mã SMS.</li>
+    <li>Apple <b>không hỗ trợ</b> app xác thực (Google Authenticator, Authy…). Khi bàn giao cho developer, chỉ cần thêm số điện thoại của họ vào mục <b>Số điện thoại tin cậy</b> để họ tự nhận mã SMS.</li>
   </ul></div>
   <label class="done-toggle"><input type="checkbox" data-done="b3"> Bảo mật 2 lớp đã Bật, số tin cậy nhận SMS đúng</label>
 </section>
@@ -771,130 +771,46 @@
   <ol class="do">
     <li>Đăng nhập <b>App Store Connect</b> (ứng dụng App Store Connect trên iPhone, hoặc <code>appstoreconnect.apple.com</code>) bằng <span class="acct new">tài khoản mới</span>.</li>
     <li>App <b>có thu phí / mua trong app</b>: vào mục <span class="menulabel">Business</span> (Thỏa thuận, Thuế, Ngân hàng) ký <b>Paid Applications Agreement</b>, khai <b>tài khoản ngân hàng</b> nhận tiền và <b>thông tin thuế</b> (mẫu W-8BEN cho cá nhân ngoài Mỹ). App miễn phí thì không cần.</li>
-    <li>Nếu giao cho developer toàn quyền đăng app hoặc tự tạo app mới: làm theo mục <a href="#chia-se">Chuyển giao tài khoản &amp; cấp quyền cho developer</a> bên dưới.</li>
+    <li>Nếu giao cho developer tạo app và publish: làm theo mục <a href="#chia-se">Bàn giao tài khoản cho developer</a> bên dưới.</li>
   </ol>
-  <div class="note bad"><b class="t">🔐 Bảo mật</b>Không gửi mật khẩu hoặc mã xác thực 6 số cho người lạ hay người tự nhận là nhân viên Apple. Chỉ chuyển giao toàn bộ tài khoản mới cho developer / đối tác đáng tin cậy sau khi đã xử lý thẻ thanh toán và số điện thoại bảo mật.</div>
+  <div class="note bad"><b class="t">🔐 Bảo mật</b>Không gửi mật khẩu hoặc mã xác thực 6 số cho người lạ hay người tự nhận là nhân viên Apple. Chỉ bàn giao <span class="acct new">tài khoản mới</span> cho developer đáng tin cậy theo đúng trình tự bên dưới.</div>
 </section>
 
 <section class="step" id="chia-se">
   <div class="step-head"><div class="num">🔑</div><div>
-    <h2>Chuyển giao tài khoản &amp; cấp quyền toàn diện cho developer</h2>
-    <p class="sub">API key (<code>.p8</code>) <b>không đủ</b> để tạo app mới hay nhập thông tin trên web App Store Connect. Chọn 1 trong 2 cách dưới đây tùy mức độ hợp tác.</p></div></div>
+    <h2>Bàn giao tài khoản cho developer</h2>
+    <p class="sub">Chuyển giao hoàn toàn <span class="acct new">tài khoản mới</span> để developer tự tạo app, điền thông tin và publish từ A–Z, không ảnh hưởng iCloud cá nhân của bạn.</p></div></div>
 
-  <div class="note warn"><b class="t">⚠️ Vì sao chỉ cấp API key là chưa đủ?</b><ul>
-    <li><b>API key (<code>.p8</code>)</b> chỉ dùng qua công cụ dòng lệnh (Expo EAS, Fastlane…) để upload bản build và gửi duyệt cho app <b>đã tạo sẵn</b>.</li>
-    <li>API key <b>không đăng nhập được</b> trang web <code>appstoreconnect.apple.com</code> để tạo App mới, nhập mô tả, ảnh chụp màn hình, App Privacy hay trả lời ghi chú xét duyệt.</li>
-    <li>Vì vậy, nếu muốn developer tự tạo app mới và làm trọn gói từ A–Z, hãy dùng <b>Cách 1 (Chuyển giao toàn quyền tài khoản mới)</b> hoặc <b>Cách 2 (Mời Admin App Store Connect + API key)</b>.</li>
-  </ul></div>
+  <p>Vì ngay từ Bước 1 bạn đã tạo riêng một <span class="acct new">Apple Account mới</span> tách biệt hoàn toàn với <span class="acct old">iCloud cá nhân cũ</span>, bạn có thể giao thẳng tài khoản này cho developer sử dụng mà không lo lộ ảnh, danh bạ hay dữ liệu riêng tư.</p>
 
-  <h3>Cách 1 (Toàn quyền 100%): Bàn giao luôn tài khoản Apple mới tạo cho developer</h3>
-  <p>Do ngay từ Bước 1 bạn đã tạo riêng một <span class="acct new">Apple Account mới</span> hoàn toàn tách biệt với <span class="acct old">iCloud cá nhân cũ</span>, việc giao lại tài khoản mới này <b>không làm lộ ảnh, danh bạ hay dữ liệu riêng tư</b> của bạn. Developer sẽ có <b>100% quyền chủ tài khoản</b>: tạo App mới, vào cả <code>developer.apple.com</code> (Certificates / Profiles), điền thông tin App Store, ký điều khoản mới và tự publish.</p>
   <ol class="do">
-    <li><b>Xử lý thẻ thanh toán trước khi giao</b>: Vào <span class="menulabel">Cài đặt → tên bạn → Phương tiện &amp; Mục mua → Xem tài khoản → Quản lý thanh toán</span> (hoặc đăng nhập <code>account.apple.com</code> → <span class="menulabel">Phương thức thanh toán</span>) để <b>gỡ thẻ cá nhân của bạn</b> hoặc <b>thêm thẻ của developer/công ty trước rồi xóa thẻ cũ</b>. Tránh để năm sau Apple tự trừ 99 USD vào thẻ của bạn.</li>
-    <li><b>Chuyển số điện thoại nhận mã 2 lớp (2FA)</b>: Vào <code>account.apple.com</code> → <span class="menulabel">Đăng nhập và bảo mật</span> → <span class="menulabel">Bảo mật tài khoản</span> → mục <b>Số điện thoại tin cậy</b> → bấm <span class="btnlabel">+</span> thêm số điện thoại của developer (nhập mã SMS gửi về máy họ). Sau khi xác nhận số mới hoạt động, giữ số của bạn làm dự phòng hoặc xóa số cũ nếu giao đứt hẳn.</li>
-    <li><b>Đổi mật khẩu và bàn giao</b>: Đổi sang một mật khẩu bàn giao tạm thời, gửi <span class="acct new">email mới</span> + mật khẩu qua kênh riêng tư 1-1. Nhắc developer đăng nhập và tự đổi lại mật khẩu.</li>
-    <li><b>Tạo thêm API key (nếu cần)</b>: Nếu developer dùng <b>Expo EAS / Fastlane</b>, họ (hoặc bạn) vẫn làm theo phần <i>Tạo API key</i> bên dưới để tự động hóa việc upload bản build.</li>
-  </ol>
-
-  <div class="note bad"><b class="t">⚖️ Lưu ý trước khi giao đứt tài khoản</b>Tài khoản cá nhân vẫn đứng tên pháp lý (CCCD/Hộ chiếu) của bạn trên App Store, và bạn vẫn là người chịu trách nhiệm về mặt chính sách với các app đăng trên đó. Chỉ bàn giao toàn quyền trực tiếp cho developer / đội ngũ bạn <b>thực sự tin cậy</b>.</div>
-
-  <h3>Cách 2 (Giữ tài khoản gốc): Mời Apple ID của developer làm Admin + cấp API key</h3>
-  <p>Dùng khi bạn không muốn giao mật khẩu tài khoản chính nhưng vẫn cần developer tự tạo app mới, điền đầy đủ thông tin trên App Store Connect và build/upload tự động.</p>
-
-  <div class="note tip"><b class="t">💡 Làm trên iPhone / iPad</b>Ứng dụng App Store Connect <b>không mời người dùng và không tạo được</b> API key. Hãy dùng <b>Safari</b>: mở <code>appstoreconnect.apple.com</code>. Trên iPhone, bấm nút <b>ᴀA</b> trên thanh địa chỉ → <span class="menulabel">Yêu cầu trang web cho máy tính</span> để thấy đủ menu; iPad tự hiện trang dạng máy tính. Nếu có máy tính thì làm trên máy tính cho dễ.</div>
-
-  <p><b>Bước 2A — Mời Apple ID của developer vào App Store Connect (tạo app &amp; điền thông tin web):</b></p>
-  <ol class="do">
-    <li>Safari → <code>appstoreconnect.apple.com</code> → đăng nhập <span class="acct new">tài khoản mới</span> → bấm <span class="menulabel">Người dùng và quyền truy cập</span> (Users and Access).</li>
-    <li>Ở tab <span class="menulabel">Mọi người</span> (People), bấm nút <span class="btnlabel">+</span>.</li>
-    <li>Nhập Họ, Tên và <b>Apple ID (email) riêng của developer</b>.</li>
-    <li>Chọn vai trò <span class="menulabel">Admin</span> (hoặc <span class="menulabel">App Manager</span> nếu chỉ quản lý app) → tích các quyền tạo app / quản lý chứng chỉ nếu được hỏi → bấm <span class="btnlabel">Mời</span> (Invite).</li>
-    <li>Developer bấm chấp nhận lời mời trong email là có thể tự đăng nhập web App Store Connect bằng Apple ID của họ để bấm <b>+ New App</b>, điền mô tả, upload ảnh và gửi duyệt.</li>
-  </ol>
-  <div class="note warn"><b class="t">⚠️ Giới hạn của tài khoản Cá nhân khi dùng Cách 2</b>Với tài khoản Apple <b>Cá nhân (Individual)</b>, người được mời ở tab <i>Mọi người</i> chỉ vào được App Store Connect, <b>không vào được</b> <code>developer.apple.com</code> để tự bấm tạo chứng chỉ (Certificate/Profile) thủ công. Vì vậy bạn <b>bắt buộc phải cấp thêm API Key quyền Admin</b> ở Bước 2B dưới đây để công cụ build (Expo EAS / Fastlane) tự xử lý chứng chỉ cho họ.</div>
-
-  <p><b>Bước 2B — Tạo API key (`.p8`) cho Expo EAS / Fastlane:</b></p>
-  <ol class="do">
-    <li>Vẫn trong <span class="menulabel">Người dùng và quyền truy cập</span> → chuyển sang tab <span class="menulabel">Tích hợp</span> (Integrations) → chọn <span class="menulabel">App Store Connect API</span> ở cột trái.</li>
-    <li>Lần đầu sẽ thấy nút <span class="btnlabel">Yêu cầu quyền truy cập</span> (Request Access) → tích đồng ý điều khoản → <span class="btnlabel">Gửi</span>.</li>
-    <li>Chọn tab <span class="menulabel">Khóa nhóm</span> (Team Keys) → bấm <span class="btnlabel">Tạo khóa API</span> (Generate API Key) hoặc nút <span class="btnlabel">+</span>.</li>
-    <li><b>Tên</b>: đặt tên dễ nhớ, ví dụ <code>Build - Tên developer</code>. <b>Quyền truy cập</b>: chọn <span class="menulabel">Admin</span> (bắt buộc nếu để Expo EAS tự tạo chứng chỉ/profile) → bấm <span class="btnlabel">Tạo</span>.</li>
-  </ol>
-
-  <h3>Tải key và ghi lại 3 thông tin</h3>
-  <ol class="do">
-    <li>Ở dòng key vừa tạo, bấm <span class="btnlabel">Tải khóa API xuống</span> (Download API Key) → xác nhận. File có tên dạng <code>AuthKey_ABC123XYZ9.p8</code>, lưu trong ứng dụng <b>Tệp</b> (Files) → Tải về.</li>
-    <li>Ghi lại <b>Key ID</b>: mã 10 ký tự ở cột “ID khóa” (cũng nằm trong tên file).</li>
-    <li>Ghi lại <b>Issuer ID</b>: dãy dài dạng <code>xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx</code> ở phía trên danh sách key. Bấm <b>Sao chép</b>.</li>
-    <li>(Thường cần thêm) <b>Team ID</b>: 10 ký tự, xem ở app Apple Developer → Tài khoản → Thông tin thành viên (Membership details).</li>
+    <li><b>Thêm số điện thoại 2 lớp (2FA) của developer</b>: Vào <code>account.apple.com</code> → <span class="menulabel">Đăng nhập và bảo mật</span> → <span class="menulabel">Bảo mật tài khoản</span> → mục <b>Số điện thoại tin cậy</b> → bấm <span class="btnlabel">+</span> thêm số điện thoại của developer và xác nhận mã SMS gửi về máy họ. <small>Giữ nguyên số của bạn trong danh sách làm số dự phòng để luôn giữ quyền kiểm soát tài khoản.</small></li>
+    <li><b>Đổi mật khẩu bàn giao</b>: Vẫn ở mục <span class="menulabel">Đăng nhập và bảo mật</span> → <span class="menulabel">Mật khẩu</span>, đặt một mật khẩu bàn giao riêng.</li>
+    <li><b>Gửi thông tin đăng nhập qua kênh riêng tư 1-1</b>: Gửi <span class="acct new">email mới</span> và mật khẩu bàn giao cho developer. Từ đây developer có toàn quyền đăng nhập <code>appstoreconnect.apple.com</code> và <code>developer.apple.com</code> để tạo app mới, quản lý chứng chỉ, tự tạo API key (nếu dùng Expo EAS/Fastlane) và gửi duyệt lên App Store mà không cần hỏi OTP mỗi lần.</li>
   </ol>
 
   <div class="figs">
     <figure>
       <div class="phone"><div class="screen" style="background:#fff"><div class="island"></div><div class="status"><span>9:41</span><span>●●● 🔋</span></div>
-        <div class="scr-body" style="font-size:11px">
-          <div class="b-top" style="margin:0 0 8px"><b>App Store Connect</b><span>☰</span></div>
-          <div style="font-weight:800;font-size:14px;margin-bottom:6px">Người dùng và quyền truy cập</div>
-          <div class="m-seg"><div>Mọi người</div><div class="on hl" data-tap="① Tích hợp">Tích hợp</div></div>
-          <div style="color:#0a66d8;font-weight:700;margin-bottom:6px">App Store Connect API</div>
-          <div class="m-seg"><div class="on">Khóa nhóm</div><div>Khóa cá nhân</div></div>
-          <div style="color:#666">Issuer ID</div>
-          <div class="hl" data-tap="③ Sao chép Issuer ID" style="font-family:monospace;font-size:9.5px;background:#f3f3f3;padding:4px;border-radius:6px;margin:3px 0 10px">69a6de8f-xxxx-xxxx-xxxx-5b8c7c11a4d1 <span style="color:#0a66d8">Sao chép</span></div>
-          <div class="m-btn hl" data-tap="② Tạo key" style="padding:6px;font-size:11.5px;margin:0 0 10px">+ Tạo khóa API</div>
-          <div class="m-group" style="border:1px solid #eee">
-            <div class="m-row" style="display:block;font-size:10.5px"><b>Build - Minh</b> · Admin<br><span style="font-family:monospace">ID khóa: ABC123XYZ9</span><br><span class="hl" data-tap="④ Tải 1 lần" style="color:#0a66d8;padding:0 3px">Tải khóa API xuống</span></div>
-          </div>
-        </div>
-        <div class="safari-bar">🔒 appstoreconnect.apple.com</div>
-      </div></div>
-      <figcaption>Safari (chế độ trang cho máy tính): Tích hợp → App Store Connect API → Khóa nhóm</figcaption>
-    </figure>
-    <figure>
-      <div class="phone"><div class="screen" style="background:#fff"><div class="island"></div><div class="status"><span>9:41</span><span>●●● 🔋</span></div>
         <div class="scr-body">
-          <div class="m-title" style="font-size:16px">Tạo khóa API</div>
-          <div class="m-field"><small>Tên</small><span>Build - Minh</span></div>
-          <div class="m-text" style="margin:8px 2px 4px"><b>Quyền truy cập</b></div>
-          <div class="m-radio sel hl" data-tap="Dùng Expo EAS"><span class="r"></span><div><b>Admin</b><small>Tạo chứng chỉ, profile, tải build, gửi duyệt</small></div></div>
-          <div class="m-radio"><span class="r"></span><div><b>App Manager</b><small>Tải build, TestFlight, gửi duyệt</small></div></div>
-          <div class="m-radio"><span class="r"></span><div><b>Developer</b><small>Quyền hạn chế</small></div></div>
-          <div style="display:flex;gap:8px">
-            <div class="m-btn ghost" style="flex:1">Hủy</div>
-            <div class="m-btn" style="flex:1">Tạo</div>
+          <div class="m-title" style="font-size:17px">Bảo mật tài khoản</div>
+          <div class="m-text"><b>Số điện thoại tin cậy</b></div>
+          <div class="m-group" style="border:1px solid #eee">
+            <div class="m-row" style="display:block">+84 912 345 678<br><small style="color:#888">Số của bạn (giữ dự phòng)</small></div>
+            <div class="m-row hl" data-tap="Thêm số của dev" style="display:block">+84 988 111 222<br><small style="color:#1a7f37">Số của developer · Nhận SMS</small></div>
           </div>
+          <div class="m-text">Khi đăng nhập, developer chọn gửi mã SMS về số của họ.</div>
         </div>
-        <div class="safari-bar">🔒 appstoreconnect.apple.com</div>
+        <div class="safari-bar">🔒 account.apple.com</div>
       </div></div>
-      <figcaption>Đặt tên và chọn quyền truy cập</figcaption>
+      <figcaption>Thêm số điện thoại của developer vào mục Số điện thoại tin cậy</figcaption>
     </figure>
   </div>
 
-  <div class="note bad"><b class="t">🚫 File .p8 chỉ tải được MỘT lần</b>Sau khi tải, Apple không cho tải lại. Lỡ mất file thì thu hồi key cũ và tạo key mới. Người có file này cùng Key ID và Issuer ID là <b>thao tác được trên tài khoản</b> theo quyền của key, nên giữ file cẩn thận như mật khẩu.</div>
-
-  <h3>Gửi cho người làm app</h3>
-  <ol class="do">
-    <li>Gửi <b>4 thứ</b>: file <code>AuthKey_XXXXXXXXXX.p8</code>, <b>Key ID</b>, <b>Issuer ID</b>, <b>Team ID</b>.</li>
-    <li>Gửi qua kênh <b>riêng tư 1-1</b> (tin nhắn trực tiếp, email riêng). <b>Không</b> đăng vào nhóm chat đông người, không đưa lên mạng xã hội hay GitHub.</li>
-    <li>Sau khi họ xác nhận đã nhận, xóa file khỏi điện thoại/tin nhắn nếu không cần giữ.</li>
-  </ol>
-  <table>
-    <tr><th>Thông tin</th><th>Ví dụ</th><th>Lấy ở đâu</th></tr>
-    <tr><td>File key</td><td><code>AuthKey_ABC123XYZ9.p8</code></td><td>Tệp → Tải về (sau khi bấm Tải khóa API xuống)</td></tr>
-    <tr><td>Key ID</td><td><code>ABC123XYZ9</code></td><td>Cột “ID khóa”, hoặc trong tên file</td></tr>
-    <tr><td>Issuer ID</td><td><code>69a6de8f-…-5b8c7c11a4d1</code></td><td>Phía trên danh sách key</td></tr>
-    <tr><td>Team ID</td><td><code>A1B2C3D4E5</code></td><td>App Apple Developer → Tài khoản → Thông tin thành viên</td></tr>
-  </table>
-
-  <h3>Thu hồi khi không cần nữa (nếu dùng Cách 2)</h3>
-  <ol class="do">
-    <li>App Store Connect → <span class="menulabel">Người dùng và quyền truy cập</span> → tab <span class="menulabel">Mọi người</span> → chọn người cần gỡ → <span class="menulabel">Xóa tài khoản</span> (Remove User).</li>
-    <li>Và ở tab <span class="menulabel">Tích hợp</span> → <span class="menulabel">App Store Connect API</span> → chọn key → <span class="menulabel">Thu hồi</span> (Revoke) → xác nhận. Quyền truy cập mất hiệu lực ngay. App đã đăng lên App Store <b>không bị ảnh hưởng</b>.</li>
-  </ol>
-
-  <div class="note warn"><b class="t">⚠️ Những việc Cách 2 (Mời user + API key) KHÔNG làm thay bạn</b><ul>
-    <li><b>Gia hạn 99 USD/năm</b>: vẫn trừ vào thẻ của tài khoản bạn. Giữ thẻ còn hiệu lực.</li>
-    <li><b>Ký thỏa thuận mới &amp; truy cập Developer Portal</b>: khi Apple cập nhật điều khoản, chỉ chủ tài khoản mới bấm đồng ý được (chưa đồng ý thì app có thể bị chặn nộp build). Nếu bạn muốn giao hẳn cho developer tự xử lý mọi thứ đó, hãy dùng <b>Cách 1 (bàn giao tài khoản)</b>.</li>
-    <li><b>Ngân hàng, thuế</b> cho app thu phí: bạn tự khai trong mục Business.</li>
+  <div class="note warn"><b class="t">⚖️ Thanh toán và trách nhiệm pháp lý vẫn do bạn (người gốc) giữ</b><ul>
+    <li><b>Gia hạn 99 USD/năm</b>: vẫn tự động trừ vào thẻ ngân hàng gắn với tài khoản của bạn. Hãy giữ thẻ còn hiệu lực và đủ số dư để app không bị gỡ khỏi App Store khi hết hạn.</li>
+    <li><b>Điều khoản &amp; Thuế/Ngân hàng</b>: khi Apple cập nhật điều khoản hợp đồng hoặc app có thu phí cần khai báo mục <i>Business</i> (tài khoản ngân hàng nhận tiền, thuế W-8BEN), bạn phối hợp xác nhận trên tài khoản.</li>
+    <li><b>Trách nhiệm pháp lý</b>: tài khoản được xác minh bằng CCCD/Hộ chiếu của bạn và hiển thị tên bạn là người bán trên App Store, nên chỉ bàn giao cho developer/đối tác đáng tin cậy.</li>
   </ul></div>
 </section>
 
@@ -914,7 +830,7 @@
     <p>Lưu ý: với cá nhân, trang web có thể yêu cầu dùng app Apple Developer để xác minh danh tính. Khi đó quay lại cách trong app (Bước 5–8).</p></details>
 
   <details><summary>Không có thiết bị Apple, đăng nhập trên Windows thì xác thực 2 lớp thế nào?</summary>
-    <p>Mã 6 số được gửi <b>qua SMS</b> tới số điện thoại tin cậy; không cần iPhone/iPad/Mac. Trên màn hình nhập mã, nếu chưa thấy SMS, bấm <b>Không nhận được mã xác minh?</b> → <b>Nhắn tin cho tôi</b>. Tích <b>Tin cậy trình duyệt này</b> để lần sau khỏi nhập. Vì vậy số điện thoại tin cậy rất quan trọng: luôn giữ SIM đó hoạt động. Với người làm app cầm <b>API key</b> thì không cần mã 2 lớp.</p></details>
+    <p>Mã 6 số được gửi <b>qua SMS</b> tới số điện thoại tin cậy; không cần iPhone/iPad/Mac. Trên màn hình nhập mã, nếu chưa thấy SMS, bấm <b>Không nhận được mã xác minh?</b> → <b>Nhắn tin cho tôi</b>. Tích <b>Tin cậy trình duyệt này</b> để lần sau khỏi nhập. Nếu đã thêm số của developer vào mục <b>Số điện thoại tin cậy</b> khi bàn giao, họ sẽ tự nhận mã SMS về máy họ.</p></details>
 
   <details><summary>Bảng thanh toán hiện tài khoản cũ</summary>
     <p>Bấm <b>Hủy</b>. Làm lại <a href="#b6">Bước 6</a>, kiểm tra <b>Cài đặt → tên bạn → Phương tiện &amp; Mục mua → Xem tài khoản</b> phải là email mới, rồi thử lại.</p></details>
