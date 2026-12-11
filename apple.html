@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hướng dẫn tạo tài khoản Apple Developer để đăng ứng dụng iOS</title>
-<meta name="description" content="Hướng dẫn từng bước tạo Apple Account và đăng ký Apple Developer Program để đăng ứng dụng iOS lên App Store — dành cho người mới bắt đầu.">
+<title>Hướng dẫn tạo tài khoản Apple Developer (cá nhân)</title>
+<meta name="description" content="Hướng dẫn chi tiết từng bước tự tạo Apple Account mới và đăng ký Apple Developer Program trên iPhone hoặc iPad — dễ hiểu cho người mới.">
 <style>
   :root{
     --bg:#f6f7f9; --card:#fff; --ink:#1d1d1f; --muted:#5f6368; --line:#e3e5e8;
@@ -19,7 +19,6 @@
   a{color:var(--blue)}
   code,.kbd{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#eef0f3;border-radius:6px;padding:1px 6px;font-size:.92em}
 
-  /* Layout */
   .layout{display:grid;grid-template-columns:280px 1fr;max-width:1240px;margin:0 auto;gap:32px;padding:0 20px}
   nav.toc{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:24px 0}
   nav.toc h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 10px}
@@ -34,7 +33,6 @@
   .progress-label{font-size:13px;color:var(--muted)}
   main{padding:24px 0 80px;min-width:0}
 
-  /* Hero */
   .hero{background:linear-gradient(135deg,#0b1f3a,#16437e);color:#fff;border-radius:22px;padding:36px 34px;margin-bottom:28px}
   .hero h1{margin:0 0 10px;font-size:32px;line-height:1.25}
   .hero p{margin:0;color:#d6e4ff;max-width:760px}
@@ -43,7 +41,6 @@
   .fact b{display:block;font-size:20px}
   .fact span{font-size:13px;color:#c8d8f5}
 
-  /* Sections */
   section.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px 30px;margin-bottom:22px;scroll-margin-top:16px}
   .step-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:6px}
   .num{flex:none;width:44px;height:44px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:19px}
@@ -60,7 +57,6 @@
   .done-toggle{margin-top:18px;display:flex;align-items:center;gap:10px;background:var(--green-soft);border-radius:10px;padding:10px 14px;cursor:pointer;user-select:none;font-weight:600;color:var(--green)}
   .done-toggle input{width:20px;height:20px;accent-color:var(--green)}
 
-  /* Callouts */
   .note{border-radius:12px;padding:14px 16px;margin:14px 0;font-size:16px}
   .note b.t{display:block;margin-bottom:2px}
   .note.tip{background:var(--blue-soft);border-left:4px solid var(--blue)}
@@ -77,7 +73,6 @@
   .checklist li:first-child{border-top:none}
   .checklist li::before{content:"✓";position:absolute;left:4px;top:8px;width:22px;height:22px;border-radius:6px;background:var(--green-soft);color:var(--green);font-weight:800;display:grid;place-items:center;font-size:13px}
 
-  /* ===== Illustrations (mockups) ===== */
   .figs{display:flex;flex-wrap:wrap;gap:22px;margin:18px 0 6px;align-items:flex-start}
   figure{margin:0;display:flex;flex-direction:column;align-items:center}
   figcaption{font-size:13.5px;color:var(--muted);margin-top:8px;max-width:270px;text-align:center}
@@ -93,7 +88,6 @@
   .m-group{background:#fff;border-radius:11px;overflow:hidden;margin-bottom:12px}
   .m-row{display:flex;align-items:center;gap:9px;padding:9px 11px;border-top:1px solid #ececf0;font-size:12.5px}
   .m-row:first-child{border-top:none}
-  .m-row .ic{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;color:#fff;font-size:12px;flex:none}
   .m-row .chev{margin-left:auto;color:#b0b0b5}
   .avatar{width:36px;height:36px;border-radius:50%;background:#c7c7cc;flex:none;display:grid;place-items:center;color:#fff;font-weight:700}
   .m-field{background:#fff;border-radius:9px;padding:7px 10px;margin-bottom:7px;border:1px solid #e1e1e6}
@@ -128,19 +122,9 @@
   .b-url{flex:1;background:#fff;border-radius:7px;padding:3px 10px;font-size:12px;color:#444;font-family:ui-monospace,Consolas,monospace}
   .b-page{padding:18px 22px 22px;min-height:250px}
   .b-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#555;border-bottom:1px solid #eee;padding-bottom:8px;margin:-4px 0 14px}
-  .b-h{font-size:20px;font-weight:800;margin:0 0 6px}
-  .b-p{color:#555;font-size:12.5px;margin:0 0 12px}
-  .b-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .b-field{border:1px solid #d6d9de;border-radius:8px;padding:6px 9px}
-  .b-field small{display:block;color:#888;font-size:10.5px}
-  .b-btn{display:inline-block;background:#0a66d8;color:#fff;border-radius:99px;padding:7px 16px;font-weight:700;font-size:12.5px;margin-top:12px}
-  .b-check{display:flex;gap:8px;align-items:flex-start;font-size:12px;margin-top:10px;color:#333}
-  .b-check i{width:14px;height:14px;border:2px solid #0a66d8;border-radius:3px;flex:none;margin-top:2px;background:#0a66d8;position:relative}
-  .b-check i::after{content:"✓";color:#fff;font-size:10px;position:absolute;top:-3px;left:1px;font-style:normal}
-  .b-box{border:1px solid #e3e5e8;border-radius:10px;padding:10px 12px;margin-top:8px;font-size:12.5px}
   .b-summary{display:flex;justify-content:space-between;border-top:1px solid #eee;padding:7px 0;font-size:12.5px}
+  .b-box{border:1px solid #e3e5e8;border-radius:10px;padding:10px 12px;margin-top:8px;font-size:12.5px}
 
-  /* Highlight "bấm vào đây" */
   .hl{position:relative;outline:3px solid #ff3b30;outline-offset:2px;border-radius:9px;animation:pulse 1.6s infinite}
   .hl[data-tap]::after{content:attr(data-tap);position:absolute;right:-6px;top:-24px;background:#ff3b30;color:#fff;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;white-space:nowrap;z-index:2}
   @keyframes pulse{0%,100%{outline-color:#ff3b30}50%{outline-color:#ff9f97}}
@@ -161,7 +145,6 @@
     .hero{padding:26px 20px}.hero h1{font-size:25px}
   }
   @media print{nav.toc,.done-toggle{display:none}.layout{display:block}.hl{animation:none}}
-  /* Safari on iPhone */
   .safari-bar{position:absolute;left:10px;right:10px;bottom:12px;background:#fff;border-radius:12px;padding:7px 10px;font-size:11.5px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.15);color:#333}
   .acct{display:inline-block;border-radius:7px;padding:0 7px;font-size:.92em;font-weight:700;white-space:nowrap}
   .acct.old{background:#eceef1;color:#5f6368}
@@ -188,11 +171,10 @@
     <li><a href="#b2" data-step="b2"><span class="dot">2</span>Xác minh email &amp; SĐT</a></li>
     <li><a href="#b3" data-step="b3"><span class="dot">3</span>Kiểm tra bảo mật 2 lớp</a></li>
     <li><a href="#b4" data-step="b4"><span class="dot">4</span>Cài app Apple Developer</a></li>
-    <li><a href="#b5" data-step="b5"><span class="dot">5</span>Điền hồ sơ cá nhân</a></li>
+    <li><a href="#b5" data-step="b5"><span class="dot">5</span>Điền hồ sơ &amp; chụp giấy tờ</a></li>
     <li><a href="#b6" data-step="b6"><span class="dot">6</span>Đổi tài khoản mua hàng</a></li>
     <li><a href="#b7" data-step="b7"><span class="dot">7</span>Kiểm tra trước khi trả tiền</a></li>
     <li><a href="#b8" data-step="b8" class="pay"><span class="dot">8</span>Thanh toán &amp; chờ duyệt</a></li>
-    <li><a href="#sau-khi-duyet"><span class="dot">★</span>Sau khi được duyệt</a></li>
     <li><a href="#chia-se"><span class="dot">🔑</span>Bàn giao cho developer</a></li>
     <li><a href="#loi"><span class="dot">?</span>Lỗi thường gặp</a></li>
   </ol>
@@ -201,123 +183,107 @@
 <main>
 
 <header class="hero">
-  <h1>Hướng dẫn tạo tài khoản Apple Developer (cá nhân) bằng iPhone hoặc iPad</h1>
-  <p>Dành cho người ở <b>Việt Nam</b> hoặc <b>Campuchia</b>, muốn đăng ký Apple Developer Program <b>bằng một Apple Account mới</b>, khác với tài khoản đang dùng trên iPhone. Bạn <b>không cần đăng xuất</b> tài khoản đang dùng và <b>không mất</b> ảnh, danh bạ, iCloud. Bước <b>trả tiền nằm ở cuối cùng</b>.</p>
+  <h1>Hướng dẫn tự tạo tài khoản Apple Developer (cá nhân)</h1>
+  <p>Làm toàn bộ trên <b>iPhone hoặc iPad</b> của bạn. Tạo một <b>Apple Account mới</b> tách riêng hoàn toàn khỏi iCloud đang dùng, nên bạn <b>không cần đăng xuất iCloud</b> và <b>không mất ảnh, danh bạ</b>. Làm theo đúng thứ tự từ Bước 0 đến Bước 8, bước trả tiền nằm cuối cùng.</p>
   <div class="facts">
-    <div class="fact"><b>99 USD / năm</b><span>Phí Apple Developer Program, tự gia hạn</span></div>
-    <div class="fact"><b>30–60 phút</b><span>Thời gian tự làm</span></div>
-    <div class="fact"><b>1–2 ngày</b><span>Apple duyệt thường trong khoảng 48 giờ</span></div>
-    <div class="fact"><b>iPhone hoặc iPad</b><span>Làm toàn bộ trên 1 thiết bị + 1 SIM nhận SMS</span></div>
+    <div class="fact"><b>99 USD / năm</b><span>Phí Apple Developer, tự gia hạn</span></div>
+    <div class="fact"><b>30 phút</b><span>Thời gian tự bấm trên máy</span></div>
+    <div class="fact"><b>1–2 ngày</b><span>Thời gian Apple xét duyệt</span></div>
+    <div class="fact"><b>1 iPhone / iPad</b><span>Cộng 1 SIM nhận tin nhắn SMS</span></div>
   </div>
 </header>
 
-<p class="disclaimer">📌 Các hình trong trang là <b>hình minh họa mô phỏng</b>. Giao diện thật có thể khác một chút tùy phiên bản iOS và ngôn ngữ máy, nhưng tên nút và thứ tự bước tương tự. Ô <b>viền đỏ nhấp nháy</b> là chỗ cần bấm.</p>
+<p class="disclaimer">📌 Các hình bên dưới là <b>hình minh họa mô phỏng</b>. Giao diện thật trên máy bạn có thể hiển thị tiếng Việt hoặc tiếng Anh, nhưng vị trí nút bấm tương tự. Ô <b>viền đỏ nhấp nháy</b> là chỗ cần bấm.</p>
 
-<!-- ================= TỔNG QUAN ================= -->
 <section class="step" id="tong-quan">
   <div class="step-head"><div class="num">i</div><div>
-    <h2>Tổng quan: hai tài khoản, đừng nhầm</h2>
-    <p class="sub">Đọc phần này trước 2 phút để không nhầm lẫn ở các bước sau.</p></div></div>
+    <h2>Hiểu nhanh trước khi làm: 2 tài khoản, đừng nhầm</h2>
+    <p class="sub">Bạn sẽ giữ nguyên tài khoản cũ cho iPhone và chỉ dùng tài khoản mới để đăng ký Developer.</p></div></div>
 
-  <p>Trong hướng dẫn này có <b>2 Apple Account</b>:</p>
   <table>
-    <tr><th></th><th>Tài khoản cũ</th><th>Tài khoản mới</th></tr>
-    <tr><td>Là gì</td><td>Apple Account đang đăng nhập trên iPhone (iCloud, ảnh, danh bạ…)</td><td>Apple Account sẽ tạo mới, chỉ dùng cho việc làm nhà phát triển</td></tr>
+    <tr><th></th><th>Tài khoản cũ (giữ nguyên)</th><th>Tài khoản mới (tạo để đăng ký)</th></tr>
+    <tr><td>Dùng để làm gì</td><td>iCloud đang dùng trên iPhone (ảnh, danh bạ, ghi chú…)</td><td>Chỉ dùng để đăng ký Apple Developer và bàn giao cho developer đăng app</td></tr>
     <tr><td>Ví dụ email</td><td><span class="acct old">an.canhan@icloud.com</span></td><td><span class="acct new">vanan.dev@gmail.com</span></td></tr>
-    <tr><td>Có bị ảnh hưởng?</td><td><b>Không</b>. Vẫn giữ nguyên iCloud, ảnh, danh bạ</td><td>Đăng ký Developer và trả phí 99 USD bằng tài khoản này</td></tr>
   </table>
-  <p>Trong trang này, tài khoản cũ được đánh dấu <span class="acct old">xám</span>, tài khoản mới được đánh dấu <span class="acct new">xanh</span>.</p>
 
   <div class="flow">
-    <span>Chuẩn bị</span><em>→</em><span>Tạo tài khoản mới (Safari)</span><em>→</em><span>Xác minh</span><em>→</em>
-    <span>App Apple Developer</span><em>→</em><span>Điền hồ sơ</span><em>→</em><span>Đổi tài khoản mua hàng</span><em>→</em><span>Kiểm tra</span><em>→</em><span><b>💳 Thanh toán</b></span><em>→</em><span>Apple duyệt ✅</span>
+    <span>0. Chuẩn bị</span><em>→</em><span>1–3. Tạo tài khoản mới (Safari)</span><em>→</em>
+    <span>4–5. App Apple Developer</span><em>→</em><span>6. Đổi mục mua hàng &amp; thêm thẻ</span><em>→</em><span>7–8. <b>💳 Trả 99 USD</b></span><em>→</em><span>Apple duyệt ✅</span><em>→</em><span>Bàn giao cho dev 🔑</span>
   </div>
 
-  <div class="note bad"><b class="t">🚫 Điều quan trọng nhất</b>Không đăng xuất iCloud của tài khoản cũ trong <span class="menulabel">Cài đặt</span>. Đăng xuất iCloud có thể làm ảnh, danh bạ, ghi chú biến mất khỏi máy và tắt tính năng Tìm iPhone. Hướng dẫn này chỉ dùng <b>Safari</b> và mục <b>Phương tiện &amp; Mục mua</b>, nên không cần đăng xuất iCloud.</div>
+  <div class="note bad"><b class="t">🚫 Điều quan trọng nhất</b><b>Không đăng xuất iCloud</b> của tài khoản cũ trong <span class="menulabel">Cài đặt</span>. Làm đúng theo hướng dẫn dưới đây thì ảnh, danh bạ và dữ liệu trên máy bạn an toàn 100%.</div>
 </section>
 
-<!-- ================= BƯỚC 0 ================= -->
 <section class="step" id="b0">
   <div class="step-head"><div class="num">0</div><div>
     <h2>Chuẩn bị trước khi bắt đầu</h2>
-    <p class="sub">Có đủ những thứ dưới đây thì sẽ không bị kẹt giữa chừng.</p></div></div>
+    <p class="sub">Chuẩn bị đủ 6 thứ sau trước khi bấm để không bị ngắt giữa chừng.</p></div></div>
 
   <ul class="checklist">
-    <li><b>iPhone hoặc iPad</b> chạy iOS/iPadOS mới (Cài đặt → Cài đặt chung → Cập nhật phần mềm), có mạng ổn định. Hướng dẫn viết theo iPhone; iPad làm giống hệt, xem khung <b>“Dùng iPad”</b> bên dưới.</li>
-    <li><b>Một email MỚI</b> chưa từng dùng làm Apple Account (ví dụ tạo Gmail mới). Không dùng lại email của tài khoản cũ.</li>
-    <li><b>Một số điện thoại</b> nhận được SMS, gắn trong <b>một điện thoại bất kỳ</b> (iPhone, Android hay điện thoại thường đều được). Có thể dùng chính số đang dùng cho tài khoản cũ. <b>Số này sẽ nhận MỌI mã 2 lớp</b> của tài khoản mới, nên phải là SIM lâu dài của chính bạn.</li>
-    <li><b>Giấy tờ tùy thân còn hạn</b> của chính người đăng ký (xem bảng theo quốc gia bên dưới). Hộ chiếu là tiện nhất vì tên đã viết bằng chữ Latin.</li>
-    <li><b>Đủ 18 tuổi trở lên</b>.</li>
-    <li><b>Thẻ Visa / Mastercard</b> (thẻ ghi nợ hoặc tín dụng) <b>phát hành ở đúng quốc gia bạn chọn</b>, đã bật thanh toán online/quốc tế, có ít nhất ~100 USD. Thẻ ATM nội địa không dùng được.</li>
-    <li>Biết <b>mật khẩu của tài khoản cũ</b> (dùng ở Bước 6 để đổi lại sau này).</li>
+    <li><b>iPhone hoặc iPad</b> kết nối Wi-Fi / 4G ổn định (nếu dùng iPad không gắn SIM thì để điện thoại có SIM bên cạnh để đọc mã SMS).</li>
+    <li><b>Một email MỚI</b> (ví dụ tạo 1 Gmail mới tinh), chưa từng dùng cho Apple.</li>
+    <li><b>Một số điện thoại nhận được SMS</b> (SIM chính chủ dùng lâu dài của bạn để nhận mã bảo mật 2 lớp).</li>
+    <li><b>Giấy tờ tùy thân còn hạn</b> của chính bạn (nên dùng <b>Hộ chiếu</b> vì tên viết sẵn bằng chữ Latin không dấu).</li>
+    <li><b>Thẻ Visa / Mastercard</b> (ghi nợ hoặc tín dụng) phát hành tại đúng quốc gia bạn chọn, đã bật <b>thanh toán online/quốc tế</b>, trong thẻ có sẵn ít nhất <b>~100 USD</b>.</li>
+    <li><b>Mật khẩu của tài khoản cũ</b> (để cuối cùng nếu muốn đổi lại mục mua app về tài khoản cũ).</li>
   </ul>
 
-  <div class="note tip"><b class="t">📱 Dùng iPad thay iPhone</b>Toàn bộ các bước giống hệt, chỉ khác vài điểm nhỏ:<ul>
-    <li><b>Nhận SMS</b>: đa số iPad không nhận được SMS. Mã sẽ đến <b>điện thoại có SIM số tin cậy</b>; đọc trên điện thoại rồi gõ vào iPad.</li>
-    <li><b>Safari trên iPad</b> tự hiện trang dạng máy tính, menu nằm trên thanh trên cùng thay vì nút ☰. Không cần “Yêu cầu trang web cho máy tính”.</li>
-    <li><b>Cài đặt</b>: tên bạn nằm ở <b>đầu cột bên trái</b>; bấm vào đó, nội dung hiện ở cột bên phải.</li>
-    <li><b>Xác nhận thanh toán</b>: iPad có Face ID thì <b>nhấn hai lần nút trên cùng</b> (nút nguồn); iPad có Touch ID thì đặt ngón tay lên nút.</li>
-    <li>iCloud của iPad <b>vẫn giữ</b> tài khoản cũ (hoặc chưa đăng nhập tài khoản nào), giống như với iPhone.</li>
-  </ul></div>
-
-  <h3>Thông tin theo quốc gia</h3>
+  <h3>Cách ghi thông tin theo quốc gia</h3>
   <div class="country">
     <div>
       <h4>🇻🇳 Việt Nam</h4>
       <ul>
         <li>Quốc gia/Vùng: <b>Việt Nam</b></li>
-        <li>Mã điện thoại: <b>+84</b>, bỏ số 0 đầu (0912… → +84 912…)</li>
-        <li>Giấy tờ: <b>CCCD</b> hoặc <b>Hộ chiếu</b></li>
-        <li>Tên: viết <b>không dấu</b>, ví dụ Họ <code>NGUYEN</code>, Tên <code>VAN AN</code></li>
+        <li>Mã điện thoại: <b>+84</b>, bỏ số 0 đầu (<code>0912…</code> → <code>+84 912…</code>)</li>
+        <li>Giấy tờ: <b>Hộ chiếu</b> hoặc <b>CCCD</b></li>
+        <li>Họ tên: viết <b>không dấu</b>, ví dụ Họ <code>NGUYEN</code>, Tên <code>VAN AN</code></li>
         <li>Địa chỉ: số nhà, đường, phường/xã, tỉnh/thành (không dấu)</li>
-        <li>Mã bưu chính: theo tỉnh, ví dụ TP.HCM <code>700000</code>, Hà Nội <code>100000</code></li>
-        <li>Thẻ: Visa/Mastercard của ngân hàng Việt Nam</li>
+        <li>Mã bưu chính: TP.HCM <code>700000</code>, Hà Nội <code>100000</code></li>
+        <li>Thẻ: Visa/Mastercard ngân hàng Việt Nam</li>
       </ul>
     </div>
     <div>
       <h4>🇰🇭 Campuchia (Cambodia)</h4>
       <ul>
         <li>Quốc gia/Vùng: <b>Cambodia / Campuchia</b></li>
-        <li>Mã điện thoại: <b>+855</b>, bỏ số 0 đầu (012… → +855 12…)</li>
+        <li>Mã điện thoại: <b>+855</b>, bỏ số 0 đầu (<code>012…</code> → <code>+855 12…</code>)</li>
         <li>Giấy tờ: <b>Hộ chiếu</b> (khuyên dùng) hoặc <b>Khmer National ID Card</b></li>
-        <li>Tên: chữ Latin <b>đúng như hộ chiếu</b>, ví dụ Họ <code>SOK</code>, Tên <code>DARA</code></li>
+        <li>Họ tên: chữ Latin <b>đúng như hộ chiếu</b>, ví dụ Họ <code>SOK</code>, Tên <code>DARA</code></li>
         <li>Địa chỉ: số nhà, đường (St.), Sangkat, Khan, Phnom Penh / tỉnh</li>
-        <li>Mã bưu chính: 6 số, ví dụ Phnom Penh <code>120101</code> (hỏi bưu điện nếu không rõ)</li>
-        <li>Thẻ: Visa/Mastercard của ngân hàng Campuchia (ABA, ACLEDA, Wing…), giá tính bằng USD</li>
+        <li>Mã bưu chính: 6 số, ví dụ Phnom Penh <code>120101</code></li>
+        <li>Thẻ: Visa/Mastercard ngân hàng Campuchia (ABA, ACLEDA, Wing…)</li>
       </ul>
     </div>
   </div>
 
-  <div class="note warn"><b class="t">⚠️ Ba thứ phải khớp nhau</b><ul>
-    <li><b>Tên</b> trên Apple Account mới = tên trên giấy tờ tùy thân = (nên) tên chủ thẻ. Viết bằng chữ Latin, không dấu, đúng thứ tự như hộ chiếu.</li>
-    <li><b>Quốc gia</b> của Apple Account mới = quốc gia bạn đang sống = quốc gia phát hành thẻ.</li>
-    <li>Người đăng ký phải là <b>chính chủ</b> giấy tờ. Tên này sẽ hiện công khai là “người bán” trên App Store.</li>
+  <div class="note warn"><b class="t">⚠️ Lưu ý quan trọng: Ba thứ phải khớp nhau</b><ul>
+    <li><b>Họ tên</b> gõ khi đăng ký = <b>Họ tên</b> trên Hộ chiếu / CCCD / Khmer ID (chữ Latin không dấu).</li>
+    <li><b>Quốc gia</b> chọn khi đăng ký = quốc gia nơi bạn sống = quốc gia phát hành thẻ ngân hàng.</li>
+    <li>Bạn phải <b>đủ 18 tuổi trở lên</b>.</li>
   </ul></div>
-  <div class="note tip"><b class="t">💡 Người Việt sống ở Campuchia (hoặc ngược lại)</b>Chọn quốc gia <b>nơi bạn đang sống và có thẻ ngân hàng</b>. Giấy tờ tùy thân dùng <b>hộ chiếu</b> là an toàn nhất. Địa chỉ khai là địa chỉ nơi đang sống.</div>
 
-  <label class="done-toggle"><input type="checkbox" data-done="b0"> Tôi đã chuẩn bị xong</label>
+  <label class="done-toggle"><input type="checkbox" data-done="b0"> Tôi đã chuẩn bị đủ 6 thứ trên</label>
 </section>
 
-<!-- ================= BƯỚC 1 ================= -->
 <section class="step" id="b1">
   <div class="step-head"><div class="num">1</div><div>
     <h2>Tạo Apple Account mới bằng Safari</h2>
-    <p class="sub">Làm trên trình duyệt Safari của iPhone. <b>Không</b> vào Cài đặt, <b>không</b> đăng xuất tài khoản cũ.</p></div></div>
+    <p class="sub">Làm trực tiếp trên trình duyệt Safari, không vào Cài đặt.</p></div></div>
   <ol class="do">
-    <li>Mở ứng dụng <span class="menulabel">🧭 Safari</span> trên iPhone.</li>
+    <li>Mở ứng dụng <span class="menulabel">🧭 Safari</span> trên iPhone/iPad.</li>
     <li>Gõ vào thanh địa chỉ: <code>account.apple.com</code> rồi bấm <b>Đi</b>.</li>
-    <li>Nếu trang tự đăng nhập hoặc gợi ý <span class="acct old">tài khoản cũ</span>: bấm <span class="menulabel">Đăng xuất</span> trên trang web (việc này chỉ thoát khỏi trang web, không ảnh hưởng iPhone) hoặc chọn <span class="menulabel">Sử dụng tài khoản khác</span>.</li>
-    <li>Bấm biểu tượng <b>☰ menu</b> ở góc trên → <span class="menulabel">Tạo Tài khoản Apple của bạn</span> (Create Your Apple Account).</li>
-    <li>Điền form:
+    <li>Nếu thấy gợi ý <span class="acct old">tài khoản cũ</span>: bấm <span class="menulabel">Đăng xuất</span> trên trang web (chỉ thoát khỏi trang web, không ảnh hưởng iPhone) hoặc chọn <span class="menulabel">Sử dụng tài khoản khác</span>.</li>
+    <li>Bấm biểu tượng <b>☰ menu</b> ở góc trên (trên iPad bấm thẳng trên thanh menu) → chọn <span class="menulabel">Tạo Tài khoản Apple của bạn</span> (Create Your Apple Account).</li>
+    <li>Điền từng ô:
       <ul>
-        <li><b>Tên</b> và <b>Họ</b>: chữ Latin không dấu, đúng như hộ chiếu/CCCD.</li>
-        <li><b>Quốc gia/Vùng</b>: <b>Việt Nam</b> hoặc <b>Cambodia</b> (nơi bạn sống).</li>
-        <li><b>Ngày sinh</b>.</li>
-        <li><b>Email</b>: email <span class="acct new">MỚI</span> đã chuẩn bị.</li>
-        <li><b>Mật khẩu</b> (2 lần): ít nhất 8 ký tự, có chữ HOA, chữ thường và số. <b>Ghi lại ngay.</b></li>
-        <li><b>Số điện thoại</b>: chọn mã <b>+84</b> (Việt Nam) hoặc <b>+855</b> (Campuchia), nhận mã bằng <b>Tin nhắn</b>.</li>
+        <li><b>Tên</b> (First name) và <b>Họ</b> (Last name): chữ Latin không dấu, đúng từng chữ như Hộ chiếu / CCCD.</li>
+        <li><b>Quốc gia/Vùng</b>: chọn <b>Việt Nam</b> hoặc <b>Cambodia</b>.</li>
+        <li><b>Ngày sinh</b>: đúng theo giấy tờ.</li>
+        <li><b>Email</b>: điền <span class="acct new">email MỚI</span> bạn đã chuẩn bị.</li>
+        <li><b>Mật khẩu</b> (gõ 2 lần): ít nhất 8 ký tự, gồm chữ HOA, chữ thường và số. <b>Ghi mật khẩu ra giấy ngay.</b></li>
+        <li><b>Số điện thoại</b>: chọn mã <b>+84</b> hoặc <b>+855</b>, bỏ số 0 đầu, chọn nhận mã bằng <b>Tin nhắn (SMS)</b>.</li>
       </ul></li>
-    <li>Gõ các ký tự trong ảnh (captcha) → bấm <span class="btnlabel">Tiếp tục</span>.</li>
+    <li>Gõ lại các ký tự nhìn thấy trong ảnh (captcha) → bấm <span class="btnlabel">Tiếp tục</span>.</li>
   </ol>
 
   <div class="figs">
@@ -329,7 +295,7 @@
           <div class="m-text">Quản lý Tài khoản Apple của bạn.</div>
           <div class="m-group" style="border:1px solid #eee">
             <div class="m-row">Đăng nhập</div>
-            <div class="m-row hl" data-tap="Rồi chọn mục này"><b>Tạo Tài khoản Apple của bạn</b></div>
+            <div class="m-row hl" data-tap="Chọn mục này"><b>Tạo Tài khoản Apple của bạn</b></div>
             <div class="m-row">Câu hỏi thường gặp</div>
           </div>
         </div>
@@ -348,11 +314,11 @@
           <div class="m-field"><small>Ngày sinh</small><span>15/08/1995</span></div>
           <div class="m-field"><small>Email (tài khoản MỚI)</small><span style="color:#1a7f37;font-weight:700">vanan.dev@gmail.com</span></div>
           <div class="m-field"><small>Mật khẩu</small><span>••••••••••</span></div>
-          <div class="m-text" style="margin-top:6px">↓ Cuộn xuống để nhập số điện thoại</div>
+          <div class="m-text" style="margin-top:6px">↓ Cuộn xuống nhập số điện thoại</div>
         </div>
         <div class="safari-bar">🔒 account.apple.com</div>
       </div></div>
-      <figcaption>② Điền tên (không dấu), quốc gia, email mới, mật khẩu</figcaption>
+      <figcaption>② Điền tên không dấu, quốc gia, email mới, mật khẩu</figcaption>
     </figure>
 
     <figure>
@@ -368,30 +334,23 @@
         </div>
         <div class="safari-bar">🔒 account.apple.com</div>
       </div></div>
-      <figcaption>③ Số điện thoại, captcha, rồi “Tiếp tục”</figcaption>
+      <figcaption>③ Nhập SĐT, captcha rồi bấm “Tiếp tục”</figcaption>
     </figure>
   </div>
 
-  <div class="note bad"><b class="t">🚫 Đừng làm</b><ul>
-    <li>Đừng vào <b>Cài đặt → tên bạn → Đăng xuất</b> để tạo tài khoản. Cách đó đăng xuất iCloud của tài khoản cũ.</li>
-    <li>Đừng dùng tên giả, biệt danh, tên có dấu, hay tên khác với giấy tờ.</li>
-    <li>Đừng chọn quốc gia khác với nơi bạn sống và nơi phát hành thẻ.</li>
-  </ul></div>
-  <label class="done-toggle"><input type="checkbox" data-done="b1"> Tôi đã điền xong form tạo tài khoản mới</label>
+  <label class="done-toggle"><input type="checkbox" data-done="b1"> Đã điền xong form tạo tài khoản mới</label>
 </section>
 
-<!-- ================= BƯỚC 2 ================= -->
 <section class="step" id="b2">
   <div class="step-head"><div class="num">2</div><div>
     <h2>Xác minh email và số điện thoại</h2>
-    <p class="sub">Apple gửi 2 mã 6 số: một vào email mới, một qua SMS.</p></div></div>
+    <p class="sub">Apple gửi lần lượt 2 mã 6 số: mã đầu qua email, mã sau qua tin nhắn SMS.</p></div></div>
   <ol class="do">
-    <li>Mở hộp thư của <span class="acct new">email mới</span> (ứng dụng Gmail hoặc tab Safari khác). Tìm thư từ Apple “Xác minh địa chỉ email”. <b>Không thấy thì xem thư mục Spam.</b></li>
-    <li>Quay lại Safari, nhập <b>mã 6 số</b> trong email → <span class="btnlabel">Tiếp tục</span>.</li>
-    <li>Xem tin nhắn SMS, nhập <b>mã 6 số</b> thứ hai → <span class="btnlabel">Tiếp tục</span>.</li>
-    <li>Trang hiện trang quản lý tài khoản với tên của bạn → tài khoản mới đã được tạo. 🎉</li>
+    <li>Mở hộp thư của <span class="acct new">email mới</span> (app Gmail hoặc tab Safari khác). Tìm thư từ Apple (nếu không thấy hãy kiểm tra thư mục <b>Thư rác / Spam</b>).</li>
+    <li>Quay lại Safari, nhập <b>mã 6 số từ email</b> → bấm <span class="btnlabel">Tiếp tục</span>.</li>
+    <li>Xem tin nhắn SMS trên điện thoại, nhập <b>mã 6 số từ SMS</b> → bấm <span class="btnlabel">Tiếp tục</span>.</li>
+    <li>Trang hiện giao diện quản lý tài khoản với tên của bạn → tài khoản mới đã tạo xong! 🎉</li>
   </ol>
-  <div class="note tip"><b class="t">💡 Mẹo trên iPhone</b>Khi tin nhắn có mã đến, bàn phím iPhone thường hiện gợi ý <b>“Từ Tin nhắn: 305612”</b> ngay trên bàn phím. Chạm vào gợi ý đó để tự điền.</div>
   <div class="figs">
     <figure>
       <div class="phone"><div class="screen" style="background:#fff"><div class="island"></div><div class="status"><span>9:41</span><span>●●● 🔋</span></div>
@@ -404,27 +363,20 @@
         </div>
         <div class="safari-bar">🔒 account.apple.com</div>
       </div></div>
-      <figcaption>Nhập mã từ email, sau đó làm tương tự với mã SMS</figcaption>
+      <figcaption>Nhập mã 6 số từ email, sau đó nhập mã 6 số từ tin nhắn SMS</figcaption>
     </figure>
   </div>
-  <div class="note tip"><b class="t">💡 Không nhận được mã SMS?</b><ul>
-    <li>Đợi 1–2 phút rồi bấm <b>Gửi lại mã</b>.</li>
-    <li>Kiểm tra mã quốc gia (+84 / +855) và đã bỏ số 0 đầu.</li>
-  </ul></div>
   <label class="done-toggle"><input type="checkbox" data-done="b2"> Đã xác minh xong email và số điện thoại</label>
 </section>
 
-<!-- ================= BƯỚC 3 ================= -->
 <section class="step" id="b3">
   <div class="step-head"><div class="num">3</div><div>
-    <h2>Xác thực hai yếu tố bằng SMS</h2>
-    <p class="sub">Apple <b>bắt buộc</b> bảo mật 2 lớp mới cho tham gia Developer Program. Hướng dẫn này <b>chỉ dùng SMS</b>.</p></div></div>
-  <p>Tài khoản tạo trên web đã <b>tự bật</b> bảo mật 2 lớp, dùng số điện thoại bạn xác minh ở Bước 2. Kiểm tra lại, vẫn trong Safari:</p>
+    <h2>Kiểm tra bảo mật 2 lớp (SMS)</h2>
+    <p class="sub">Tài khoản tạo trên web đã tự bật sẵn bảo mật 2 lớp, bạn kiểm tra lại cho chắc.</p></div></div>
   <ol class="do">
-    <li>Ở <code>account.apple.com</code> (đang đăng nhập <span class="acct new">tài khoản mới</span>), bấm ☰ → <span class="menulabel">Đăng nhập và bảo mật</span>.</li>
+    <li>Vẫn ở trang <code>account.apple.com</code> (đang đăng nhập <span class="acct new">tài khoản mới</span>), bấm ☰ → <span class="menulabel">Đăng nhập và bảo mật</span>.</li>
     <li>Bấm <span class="menulabel">Bảo mật tài khoản</span>.</li>
-    <li><b>Xác thực hai yếu tố</b> phải là <b>Bật</b>.</li>
-    <li><b>Số điện thoại tin cậy</b>: phải đúng số SIM của bạn, phương thức là <b>Tin nhắn văn bản</b> (Text message).</li>
+    <li>Kiểm tra dòng <b>Xác thực hai yếu tố</b> phải ghi là <b>Bật</b>, và dòng <b>Số điện thoại tin cậy</b> đúng số của bạn (nhận qua <b>Tin nhắn văn bản</b>).</li>
   </ol>
   <div class="figs">
     <figure>
@@ -436,46 +388,30 @@
           </div>
           <div class="m-text"><b>Số điện thoại tin cậy</b></div>
           <div class="m-group" style="border:1px solid #eee">
-            <div class="m-row hl" data-tap="Số của bạn, nhận SMS" style="display:block">+84 912 345 678<br><small style="color:#888">Tin nhắn văn bản</small></div>
+            <div class="m-row hl" data-tap="Đúng số của bạn" style="display:block">+84 912 345 678<br><small style="color:#888">Tin nhắn văn bản</small></div>
           </div>
           <div class="m-text">Mỗi lần đăng nhập, Apple gửi mã 6 số qua SMS tới số này.</div>
         </div>
         <div class="safari-bar">🔒 account.apple.com</div>
       </div></div>
-      <figcaption>Bật xác thực hai yếu tố, số tin cậy nhận bằng tin nhắn</figcaption>
+      <figcaption>Bảo mật 2 lớp đã Bật và đúng số điện thoại nhận SMS</figcaption>
     </figure>
   </div>
-
-  <h3>Mỗi lần đăng nhập tài khoản mới</h3>
-  <p>Áp dụng ở mọi nơi: Safari, app Apple Developer, Phương tiện &amp; Mục mua, App Store Connect, kể cả trình duyệt trên máy tính Windows.</p>
-  <ol class="do">
-    <li>Nhập email mới + mật khẩu. Màn hình hiện ô nhập <b>mã 6 số</b>.</li>
-    <li>Mở tin nhắn SMS trên điện thoại có SIM số tin cậy, nhập mã.</li>
-    <li>Nếu không thấy SMS, hoặc màn hình ghi “mã đã gửi đến thiết bị của bạn”: bấm <b>Không nhận được mã xác minh?</b> (Didn't get a verification code?) → <b>Nhắn tin cho tôi</b> (Text me).</li>
-    <li>Trên trình duyệt máy tính, có thể tích <b>Tin cậy trình duyệt này</b> (Trust this browser) để lần sau trên máy đó không phải nhập mã.</li>
-  </ol>
-  <div class="note ok"><b class="t">📩 Vì sao mã luôn đến qua SMS?</b>iCloud của iPhone/iPad vẫn là <span class="acct old">tài khoản cũ</span>, nên tài khoản mới không có thiết bị nào để Apple đẩy mã tới. Mã sẽ đến <b>qua SMS</b>. Đây là điều bình thường. Nếu thấy bảng <b>cho phép đăng nhập</b> (Allow) hiện trên một thiết bị nào khác, bấm <b>Không cho phép</b> và dùng mã SMS.</div>
-  <div class="note warn"><b class="t">⚠️ Số điện thoại tin cậy là chìa khóa của tài khoản</b><ul>
-    <li>Dùng <b>SIM chính chủ, dùng lâu dài</b>; luôn nạp tiền/gia hạn để SIM không bị thu hồi.</li>
-    <li>Đổi số mới: thêm số mới vào <b>Số điện thoại tin cậy</b> trước, rồi mới xóa số cũ.</li>
-    <li>Mất SIM: làm lại SIM cùng số ở nhà mạng càng sớm càng tốt.</li>
-    <li>Apple <b>không hỗ trợ</b> app xác thực (Google Authenticator, Authy…). Khi bàn giao cho developer, chỉ cần thêm số điện thoại của họ vào mục <b>Số điện thoại tin cậy</b> để họ tự nhận mã SMS.</li>
-  </ul></div>
-  <label class="done-toggle"><input type="checkbox" data-done="b3"> Bảo mật 2 lớp đã Bật, số tin cậy nhận SMS đúng</label>
+  <div class="note tip"><b class="t">💡 Lưu ý nhỏ khi đăng nhập ở các bước sau</b>Mỗi lần nhập email mới + mật khẩu mà chưa thấy SMS hiện ra, hãy bấm dòng chữ nhỏ <b>Không nhận được mã xác minh?</b> → <b>Nhắn tin cho tôi</b>. Nếu thấy bảng hỏi "Cho phép đăng nhập" trên máy khác thì bấm <i>Không cho phép</i> và dùng mã SMS.</div>
+  <label class="done-toggle"><input type="checkbox" data-done="b3"> Bảo mật 2 lớp đã Bật, số điện thoại đúng</label>
 </section>
 
-<!-- ================= BƯỚC 4 ================= -->
 <section class="step" id="b4">
   <div class="step-head"><div class="num">4</div><div>
-    <h2>Cài ứng dụng Apple Developer và đăng nhập bằng tài khoản MỚI</h2>
-    <p class="sub">App này có đăng nhập riêng, độc lập với tài khoản iCloud của iPhone.</p></div></div>
+    <h2>Tải app Apple Developer và đăng nhập tài khoản MỚI</h2>
+    <p class="sub">App này đăng nhập riêng, không ảnh hưởng iCloud của máy.</p></div></div>
   <ol class="do">
-    <li>Mở <b>App Store</b>, tìm <b>“Apple Developer”</b> (biểu tượng nền đen, nhà phát triển: Apple) → bấm <span class="btnlabel">Nhận</span>. <small>Tải bằng tài khoản cũ không sao, app miễn phí.</small></li>
-    <li>Mở app → bấm tab <span class="menulabel">Tài khoản</span> (Account) ở thanh dưới cùng.</li>
-    <li>Bấm <span class="btnlabel">Đăng nhập</span>. Nếu app gợi ý <span class="acct old">tài khoản cũ</span> (“Tiếp tục với …”), <b>đừng bấm</b>. Chọn <span class="menulabel">Sử dụng Tài khoản Apple khác</span> / <span class="menulabel">Đăng nhập bằng tài khoản khác</span>.</li>
-    <li>Nhập <span class="acct new">email mới</span> và mật khẩu mới → nhập mã xác thực 6 số <b>nhận qua SMS</b>. Không thấy mã: bấm <b>Không nhận được mã xác minh?</b> → <b>Nhắn tin cho tôi</b>.</li>
-    <li>Nếu hiện <b>Apple Developer Agreement</b> (Thỏa thuận nhà phát triển): đọc → <span class="menulabel">Đồng ý</span>.</li>
-    <li>Kiểm tra: tab Tài khoản phải hiện <b>tên và email của tài khoản mới</b>.</li>
+    <li>Mở <b>App Store</b>, tìm tên <b>“Apple Developer”</b> (icon màu đen của hãng Apple) → bấm <span class="btnlabel">Nhận</span> để tải về miễn phí.</li>
+    <li>Mở app <b>Apple Developer</b> → bấm tab <span class="menulabel">Tài khoản</span> (Account) ở góc dưới bên phải.</li>
+    <li>Bấm <span class="btnlabel">Đăng nhập</span>. Nếu máy hiện nút gợi ý <span class="acct old">tài khoản cũ</span> (“Tiếp tục với …”), <b>không bấm nút đó</b> — hãy bấm dòng <span class="menulabel">Sử dụng Tài khoản Apple khác</span> ở bên dưới.</li>
+    <li>Gõ <span class="acct new">email mới</span> + mật khẩu mới → nhập mã 6 số nhận qua SMS.</li>
+    <li>Nếu hiện thỏa thuận <b>Apple Developer Agreement</b>: kéo xuống bấm <span class="menulabel">Đồng ý</span>.</li>
+    <li>Nhìn lại tab Tài khoản: phải hiện đúng <b>tên và email mới của bạn</b>.</li>
   </ol>
   <div class="figs">
     <figure>
@@ -489,13 +425,13 @@
           <div class="m-field" style="margin-top:16px"><small>Email</small><span style="color:#1a7f37;font-weight:700">vanan.dev@gmail.com</span></div>
           <div class="m-field"><small>Mật khẩu</small><span>••••••••••</span></div>
         </div></div></div>
-      <figcaption>① Chọn “Sử dụng Tài khoản Apple khác”, nhập tài khoản mới</figcaption>
+      <figcaption>① Bấm “Sử dụng Tài khoản Apple khác” rồi gõ email mới</figcaption>
     </figure>
     <figure>
       <div class="phone"><div class="screen"><div class="island"></div><div class="status"><span>9:41</span><span>●●● 🔋</span></div>
         <div class="scr-body">
           <div class="m-title">Tài khoản</div>
-          <div class="m-group"><div class="m-row hl" data-tap="Phải là tài khoản MỚI"><div class="avatar" style="background:#1a7f37">VA</div><div><b>Van An Nguyen</b><br><small style="color:#1a7f37">vanan.dev@gmail.com</small></div></div></div>
+          <div class="m-group"><div class="m-row hl" data-tap="Phải là email MỚI"><div class="avatar" style="background:#1a7f37">VA</div><div><b>Van An Nguyen</b><br><small style="color:#1a7f37">vanan.dev@gmail.com</small></div></div></div>
           <div class="m-text">Tham gia Apple Developer Program để phân phối ứng dụng trên App Store.</div>
           <div class="m-btn">Đăng ký ngay (Enroll Now)</div>
           <div class="m-group" style="margin-top:14px">
@@ -503,30 +439,28 @@
           </div>
           <div class="tabbar"><div>🔍<br>Khám phá</div><div>▶︎<br>WWDC</div><div>🔎<br>Tìm kiếm</div><div class="on">👤<br>Tài khoản</div></div>
         </div></div></div>
-      <figcaption>② Đăng nhập đúng: hiện tên và email tài khoản mới</figcaption>
+      <figcaption>② Hiện đúng tên và email mới là thành công</figcaption>
     </figure>
   </div>
-  <div class="note tip"><b class="t">💡 Lỡ đăng nhập nhầm tài khoản cũ?</b>Trong tab Tài khoản, cuộn xuống dưới cùng → <span class="menulabel">Đăng xuất</span> (chỉ đăng xuất khỏi app Apple Developer, không ảnh hưởng iCloud) → đăng nhập lại bằng tài khoản mới.</div>
   <label class="done-toggle"><input type="checkbox" data-done="b4"> App Apple Developer đang đăng nhập tài khoản MỚI</label>
 </section>
 
-<!-- ================= BƯỚC 5 ================= -->
 <section class="step" id="b5">
   <div class="step-head"><div class="num">5</div><div>
-    <h2>Điền hồ sơ đăng ký (Cá nhân)</h2>
-    <p class="sub">Khai thông tin và xác minh danh tính. <b>Chưa trả tiền ở bước này.</b></p></div></div>
+    <h2>Điền hồ sơ cá nhân &amp; chụp giấy tờ</h2>
+    <p class="sub">Khai thông tin và xác minh danh tính. Chưa trừ tiền ở bước này.</p></div></div>
   <ol class="do">
     <li>Trong app Apple Developer → tab <span class="menulabel">Tài khoản</span> → bấm <span class="btnlabel">Đăng ký ngay</span> (Enroll Now) → <span class="btnlabel">Tiếp tục</span>.</li>
-    <li><b>Thông tin cá nhân</b>: họ tên pháp lý (không dấu), số điện thoại (+84 / +855), <b>địa chỉ đầy đủ</b> (không dấu) và mã bưu chính. Xem cách ghi ở <a href="#b0">Bước 0</a>.</li>
+    <li><b>Thông tin cá nhân</b>: gõ họ tên pháp lý (không dấu), số điện thoại (+84 / +855), địa chỉ đầy đủ (không dấu) và mã bưu chính theo hướng dẫn ở <a href="#b0">Bước 0</a>.</li>
     <li><b>Loại thực thể</b>: chọn <span class="menulabel">Cá nhân / Sole Proprietor</span> (Individual).</li>
-    <li><b>Xác minh danh tính</b>: app yêu cầu chụp giấy tờ tùy thân.
+    <li><b>Chụp giấy tờ tùy thân</b>: đặt giấy tờ lên mặt bàn tối màu, đủ sáng, không lóa, thấy rõ 4 góc:
       <ul>
-        <li><b>Hộ chiếu</b>: chụp trang có ảnh (trang thông tin).</li>
-        <li><b>CCCD</b> (Việt Nam) / <b>Khmer ID</b> (Campuchia): chụp mặt trước và mặt sau.</li>
-        <li>Đặt giấy tờ trên mặt bàn tối màu, đủ sáng, không lóa, thấy rõ 4 góc. Có thể được yêu cầu chụp thêm ảnh khuôn mặt.</li>
+        <li><b>Hộ chiếu</b>: chụp trang có ảnh mặt bạn.</li>
+        <li><b>CCCD / Khmer ID</b>: chụp cả mặt trước và mặt sau.</li>
+        <li>Nếu app yêu cầu, giơ máy chụp thêm ảnh khuôn mặt (selfie) của bạn.</li>
       </ul></li>
-    <li>Đọc và <span class="menulabel">Đồng ý</span> <b>Apple Developer Program License Agreement</b>.</li>
-    <li><b>Dừng lại</b> khi tới màn hình <b>Mua / Đăng ký gói</b> (Purchase / Subscribe). Có thể thoát app; hồ sơ được lưu. Sang <a href="#b6">Bước 6</a>.</li>
+    <li>Đọc và bấm <span class="menulabel">Đồng ý</span> thỏa thuận Apple Developer Program License Agreement.</li>
+    <li>Khi màn hình hiện chữ <b>Mua / Đăng ký gói 99 USD (Purchase / Subscribe)</b> thì <b>DỪNG LẠI</b> (chưa bấm mua vội). Chuyển sang <a href="#b6">Bước 6</a>.</li>
   </ol>
 
   <div class="figs">
@@ -542,7 +476,7 @@
           <div class="m-field"><small>Mã bưu chính</small><span>700000</span></div>
           <div class="m-btn hl" data-tap="Tiếp tục">Tiếp tục</div>
         </div></div></div>
-      <figcaption>① Họ tên và địa chỉ, không dấu<br>(Campuchia: “No. 25, St. 271, Sangkat Tuol Tumpung, Khan Chamkar Mon, Phnom Penh”, mã 120101…)</figcaption>
+      <figcaption>① Điền họ tên và địa chỉ không dấu<br>(Campuchia: “No. 25, St. 271, Sangkat Tuol Tumpung, Khan Chamkar Mon, Phnom Penh”, mã 120101)</figcaption>
     </figure>
     <figure>
       <div class="phone"><div class="screen"><div class="island"></div><div class="status"><span>9:41</span><span>●●● 🔋</span></div>
@@ -551,75 +485,64 @@
           <div class="m-title" style="font-size:17px">Loại thực thể</div>
           <div class="m-text">Chọn hình thức bạn sẽ phân phối ứng dụng.</div>
           <div class="m-radio sel hl" data-tap="Chọn mục này"><span class="r"></span><div><b>Cá nhân / Sole Proprietor</b><small>Tên của bạn hiển thị là người bán trên App Store.</small></div></div>
-          <div class="m-radio"><span class="r"></span><div><b>Tổ chức</b><small>Công ty, tổ chức. Cần số D-U-N-S.</small></div></div>
-          <div class="m-radio"><span class="r"></span><div><b>Cơ quan chính phủ</b><small>Đơn vị nhà nước.</small></div></div>
+          <div class="m-radio"><span class="r"></span><div><b>Tổ chức</b><small>Dành cho công ty có mã D-U-N-S.</small></div></div>
           <div class="m-btn">Tiếp tục</div>
         </div></div></div>
-      <figcaption>② Chọn “Cá nhân”</figcaption>
+      <figcaption>② Chọn “Cá nhân / Sole Proprietor”</figcaption>
     </figure>
     <figure>
       <div class="phone"><div class="screen"><div class="island"></div><div class="status"><span>9:41</span><span>●●● 🔋</span></div>
         <div class="scr-body">
           <div class="m-nav"><span>‹</span><b>Xác minh danh tính</b><span></span></div>
           <div class="m-title" style="font-size:17px">Chụp giấy tờ tùy thân</div>
-          <div class="m-text">Giấy tờ do nhà nước cấp, còn hạn. Tên phải khớp với tên bạn đã nhập.</div>
+          <div class="m-text">Đặt giấy tờ trên mặt bàn tối màu, tên khớp với tên đã nhập.</div>
           <div class="idcard">🪪 Đặt Hộ chiếu / CCCD / Khmer ID<br>vừa trong khung</div>
-          <div class="m-text">✔ Đủ sáng, không lóa<br>✔ Thấy rõ 4 góc<br>✔ Thẻ: chụp cả 2 mặt</div>
+          <div class="m-text">✔ Đủ sáng, không lóa<br>✔ Thấy rõ 4 góc<br>✔ Thẻ: chụp đủ 2 mặt</div>
           <div class="m-btn hl" data-tap="Bấm để chụp">Chụp ảnh</div>
         </div></div></div>
-      <figcaption>③ Chụp giấy tờ tùy thân</figcaption>
+      <figcaption>③ Chụp rõ giấy tờ tùy thân</figcaption>
     </figure>
     <figure>
       <div class="phone"><div class="screen"><div class="island"></div><div class="status"><span>9:41</span><span>●●● 🔋</span></div>
         <div class="scr-body">
           <div class="m-nav"><span>‹</span><b>Thỏa thuận</b><span></span></div>
-          <div class="m-title" style="font-size:16px">Apple Developer Program License Agreement</div>
-          <div class="m-group" style="padding:10px;color:#777;font-size:11px;height:190px;overflow:hidden">PLEASE READ THE FOLLOWING LICENSE AGREEMENT TERMS AND CONDITIONS CAREFULLY BEFORE DOWNLOADING OR USING THE APPLE SOFTWARE OR APPLE SERVICES…</div>
+          <div class="m-title" style="font-size:16px">License Agreement</div>
+          <div class="m-group" style="padding:10px;color:#777;font-size:11px;height:190px;overflow:hidden">PLEASE READ THE FOLLOWING LICENSE AGREEMENT TERMS AND CONDITIONS CAREFULLY…</div>
           <div style="display:flex;gap:8px">
             <div class="m-btn ghost" style="flex:1">Không đồng ý</div>
             <div class="m-btn hl" data-tap="Đồng ý" style="flex:1">Đồng ý</div>
           </div>
         </div></div></div>
-      <figcaption>④ Đồng ý thỏa thuận, rồi dừng ở màn hình mua</figcaption>
+      <figcaption>④ Đồng ý điều khoản rồi dừng ở màn hình mua</figcaption>
     </figure>
   </div>
-  <div class="note warn"><b class="t">⚠️ App không yêu cầu chụp giấy tờ?</b>Tùy thời điểm, Apple có thể chưa bật chụp giấy tờ trong app cho Việt Nam/Campuchia. Cứ tiếp tục bình thường; Apple sẽ <b>gửi email đến email mới</b> yêu cầu tải ảnh giấy tờ lên sau khi bạn thanh toán. Nhớ theo dõi email.</div>
-  <label class="done-toggle"><input type="checkbox" data-done="b5"> Đã điền xong hồ sơ, đang ở màn hình mua</label>
+  <div class="note tip"><b class="t">💡 Nếu app không hỏi chụp giấy tờ ngay?</b>Tùy thời điểm, Apple sẽ <b>gửi email vào email mới</b> yêu cầu tải ảnh giấy tờ lên sau khi bạn trả tiền. Cứ làm tiếp sang Bước 6 bình thường.</div>
+  <label class="done-toggle"><input type="checkbox" data-done="b5"> Đã điền xong hồ sơ và đang ở màn hình mua</label>
 </section>
 
-<!-- ================= BƯỚC 6 ================= -->
 <section class="step" id="b6">
   <div class="step-head"><div class="num">6</div><div>
-    <h2>Đổi tài khoản mua hàng (Phương tiện &amp; Mục mua) sang tài khoản mới</h2>
-    <p class="sub">Vì sao? Phí 99 USD được thanh toán qua App Store. Nếu bỏ qua bước này, iPhone có thể trừ tiền bằng <span class="acct old">tài khoản cũ</span>.</p></div></div>
+    <h2>Đổi tài khoản mua hàng sang tài khoản mới &amp; thêm thẻ</h2>
+    <p class="sub">Bước này để tiền 99 USD được trừ đúng vào <span class="acct new">tài khoản mới</span> (không trừ nhầm vào <span class="acct old">tài khoản cũ</span>). Ảnh và iCloud của bạn vẫn giữ nguyên.</p></div></div>
 
-  <p>iPhone cho phép dùng <b>một tài khoản cho iCloud</b> và <b>một tài khoản khác cho việc mua hàng</b>. Ta chỉ đổi phần mua hàng; iCloud, ảnh, danh bạ của tài khoản cũ <b>vẫn giữ nguyên</b>.</p>
-
-  <h3>6.1. Đăng xuất mua hàng của tài khoản cũ</h3>
+  <h3>6.1. Đăng xuất phần mua hàng của tài khoản cũ</h3>
   <ol class="do">
-    <li>Mở <span class="menulabel">⚙️ Cài đặt</span> → bấm <b>tên của bạn</b> ở trên cùng.</li>
+    <li>Mở <span class="menulabel">⚙️ Cài đặt</span> của iPhone/iPad → bấm <b>tên của bạn</b> ở trên cùng.</li>
     <li>Bấm <span class="menulabel">Phương tiện &amp; Mục mua</span> (Media &amp; Purchases).</li>
-    <li>Trong menu bật lên, bấm <span class="menulabel">Đăng xuất</span> (Sign Out). <b>Chỉ</b> phần mua hàng bị đăng xuất. Bấm <b>Đăng xuất</b> lần nữa nếu được hỏi xác nhận.</li>
+    <li>Trong bảng nhỏ hiện lên, bấm <span class="menulabel">Đăng xuất</span> (Sign Out). Bấm xác nhận Đăng xuất lần nữa nếu được hỏi.</li>
   </ol>
-  <div class="note bad"><b class="t">🚫 Phân biệt 2 nút “Đăng xuất”</b><ul>
-    <li>✅ Nút <b>Đăng xuất</b> trong menu <b>Phương tiện &amp; Mục mua</b>: đúng, an toàn.</li>
-    <li>❌ Nút <b>Đăng xuất</b> màu đỏ ở <b>cuối trang</b> tài khoản: <b>KHÔNG bấm</b>, nút này đăng xuất iCloud.</li>
+  <div class="note bad"><b class="t">🚫 Cẩn thận nhầm 2 nút “Đăng xuất”</b><ul>
+    <li>✅ Bấm nút <b>Đăng xuất</b> bên trong menu <b>Phương tiện &amp; Mục mua</b> (đúng, an toàn).</li>
+    <li>❌ Tuyệt đối <b>KHÔNG bấm</b> nút <b>Đăng xuất</b> màu đỏ ở dưới cùng màn hình Cài đặt (nút đó thoát iCloud).</li>
   </ul></div>
 
-  <h3>6.2. Đăng nhập mua hàng bằng tài khoản mới</h3>
+  <h3>6.2. Đăng nhập tài khoản mới &amp; thêm thẻ Visa/Mastercard</h3>
   <ol class="do">
-    <li>Vẫn ở <span class="menulabel">Cài đặt</span> → <b>tên bạn</b> → <span class="menulabel">Phương tiện &amp; Mục mua</span>. Lần này sẽ hiện ô đăng nhập.</li>
-    <li>Chọn <span class="menulabel">Không phải [tên bạn]?</span> / <span class="menulabel">Sử dụng tài khoản khác</span>, nhập <span class="acct new">email mới</span> + mật khẩu mới.</li>
-    <li>Nếu được hỏi xem lại thông tin tài khoản cho App Store (quốc gia, địa chỉ): xác nhận <b>quốc gia đúng</b> (Việt Nam / Cambodia), đồng ý điều khoản.</li>
-  </ol>
-
-  <h3>6.3. Thêm thẻ thanh toán cho tài khoản mới</h3>
-  <ol class="do">
-    <li><span class="menulabel">Cài đặt</span> → <b>tên bạn</b> → <span class="menulabel">Phương tiện &amp; Mục mua</span> → <span class="menulabel">Xem tài khoản</span> (xác nhận Face ID).</li>
-    <li>Kiểm tra dòng trên cùng là <span class="acct new">email mới</span>.</li>
-    <li>Bấm <span class="menulabel">Quản lý thanh toán</span> → <span class="menulabel">Thêm phương thức thanh toán</span>.</li>
-    <li>Chọn <b>Thẻ tín dụng/ghi nợ</b>: nhập số thẻ, ngày hết hạn, CVV (3 số mặt sau), tên chủ thẻ, <b>địa chỉ thanh toán</b> (trùng địa chỉ ngân hàng có của bạn). Bấm <span class="btnlabel">Xong</span>.</li>
-    <li>Ngân hàng có thể gửi OTP hoặc tạm giữ một khoản nhỏ để kiểm tra thẻ (sẽ được hoàn lại).</li>
+    <li>Vẫn ở <span class="menulabel">Cài đặt</span> → <b>tên bạn</b> → <span class="menulabel">Phương tiện &amp; Mục mua</span> → chọn <span class="menulabel">Không phải [tên bạn]?</span> / <span class="menulabel">Sử dụng tài khoản khác</span>.</li>
+    <li>Nhập <span class="acct new">email mới</span> + mật khẩu mới (và mã SMS nếu hỏi). Nếu hiện bảng xác nhận App Store thì kiểm tra đúng quốc gia (Việt Nam / Cambodia) rồi bấm đồng ý.</li>
+    <li>Bấm lại <span class="menulabel">Phương tiện &amp; Mục mua</span> → <span class="menulabel">Xem tài khoản</span> (xác nhận Face ID / mật khẩu).</li>
+    <li>Kiểm tra dòng trên cùng là <span class="acct new">email mới</span> → bấm <span class="menulabel">Quản lý thanh toán</span> → <span class="menulabel">Thêm phương thức thanh toán</span>.</li>
+    <li>Chọn <b>Thẻ tín dụng/ghi nợ</b>: nhập số thẻ, ngày hết hạn, 3 số CVV mặt sau, tên chủ thẻ và địa chỉ thanh toán → bấm <span class="btnlabel">Xong</span>.</li>
   </ol>
 
   <div class="figs">
@@ -628,11 +551,6 @@
         <div class="scr-body">
           <div class="m-nav"><span>‹ Cài đặt</span><b>Tài khoản Apple</b><span></span></div>
           <div class="m-group"><div class="m-row"><div class="avatar">AN</div><div><b>An Ca Nhan</b><br><small style="color:#888">an.canhan@icloud.com</small></div></div></div>
-          <div class="m-group">
-            <div class="m-row">Thông tin cá nhân<span class="chev">›</span></div>
-            <div class="m-row">Đăng nhập &amp; bảo mật<span class="chev">›</span></div>
-            <div class="m-row">Thanh toán &amp; giao hàng<span class="chev">›</span></div>
-          </div>
           <div class="m-group">
             <div class="m-row">☁️ iCloud<span class="chev">›</span></div>
             <div class="m-row hl" data-tap="Bấm mục này">🅰️ Phương tiện &amp; Mục mua<span class="chev">›</span></div>
@@ -657,7 +575,7 @@
           <div style="padding:9px;color:#0a66d8;font-weight:700;border-top:6px solid #f2f2f7">Hủy</div>
         </div>
       </div></div>
-      <figcaption>② Menu “Phương tiện &amp; Mục mua” → “Đăng xuất” (chỉ đăng xuất mua hàng)</figcaption>
+      <figcaption>② Bấm “Đăng xuất” trong bảng nhỏ này, rồi đăng nhập lại bằng email mới</figcaption>
     </figure>
     <figure>
       <div class="phone"><div class="screen"><div class="island"></div><div class="status"><span>9:41</span><span>●●● 🔋</span></div>
@@ -668,47 +586,37 @@
             <div class="m-row hl" data-tap="Thêm thẻ ở đây">Quản lý thanh toán<span class="chev">›</span></div>
             <div class="m-row">Quốc gia/Vùng<span class="chev">Việt Nam ›</span></div>
           </div>
-          <div class="m-group">
-            <div class="m-row">Đăng ký (Subscriptions)<span class="chev">›</span></div>
-            <div class="m-row">Lịch sử mua hàng<span class="chev">›</span></div>
-          </div>
         </div></div></div>
-      <figcaption>③ “Xem tài khoản”: phải là email mới, rồi thêm thẻ ở “Quản lý thanh toán”</figcaption>
+      <figcaption>③ “Xem tài khoản”: kiểm tra đúng email mới rồi thêm thẻ</figcaption>
     </figure>
   </div>
-  <div class="note tip"><b class="t">💡 Không muốn đổi tài khoản mua hàng?</b>Cách khác: thanh toán trên web bằng Safari (xem mục <a href="#loi">Lỗi thường gặp</a> → “Thanh toán trên Safari thay vì trong app”).</div>
-  <label class="done-toggle"><input type="checkbox" data-done="b6"> “Xem tài khoản” hiện email mới và đã có thẻ</label>
+  <label class="done-toggle"><input type="checkbox" data-done="b6"> Mục “Xem tài khoản” hiện email mới và đã thêm thẻ xong</label>
 </section>
 
-<!-- ================= BƯỚC 7 ================= -->
 <section class="step" id="b7">
   <div class="step-head"><div class="num">7</div><div>
-    <h2>Kiểm tra lại mọi thứ trước khi trả tiền</h2>
-    <p class="sub">Tiền đã trả thì rất khó lấy lại. Dành 3 phút rà soát.</p></div></div>
+    <h2>Kiểm tra lại trước khi trả tiền</h2>
+    <p class="sub">Dành 2 phút kiểm tra đủ 5 dòng sau trước khi bấm trả tiền.</p></div></div>
   <ul class="checklist">
     <li>App <b>Apple Developer</b> → tab Tài khoản đang hiện <span class="acct new">email mới</span>.</li>
-    <li><span class="menulabel">Cài đặt → tên bạn → Phương tiện &amp; Mục mua → Xem tài khoản</span> cũng là <span class="acct new">email mới</span>.</li>
-    <li>Họ tên tài khoản mới <b>khớp</b> giấy tờ tùy thân (không dấu, đúng thứ tự).</li>
-    <li>Quốc gia (Việt Nam / Cambodia) <b>trùng</b> nơi sống và nơi phát hành thẻ.</li>
-    <li>Địa chỉ, số điện thoại <b>chính xác</b> (Apple có thể gọi điện xác minh).</li>
-    <li>Xác thực hai yếu tố <b>đang Bật</b>.</li>
-    <li>Thẻ đã <b>bật thanh toán online/quốc tế</b> trong app ngân hàng, đủ hạn mức (~99 USD + phí ngoại tệ 1–3% nếu thẻ không phải tài khoản USD).</li>
-    <li>Điện thoại sẵn sàng <b>nhận OTP</b> của ngân hàng.</li>
+    <li><b>Cài đặt → tên bạn → Phương tiện &amp; Mục mua → Xem tài khoản</b> cũng hiện <span class="acct new">email mới</span>.</li>
+    <li>Họ tên đã khai khớp 100% chữ Latin trên Hộ chiếu / CCCD / Khmer ID.</li>
+    <li>Quốc gia (Việt Nam / Cambodia) trùng với nơi phát hành thẻ ngân hàng.</li>
+    <li>Thẻ đã bật thanh toán online/quốc tế, có đủ ~100 USD và điện thoại sẵn sàng nhận OTP ngân hàng.</li>
   </ul>
-  <label class="done-toggle"><input type="checkbox" data-done="b7"> Đã kiểm tra tất cả, sẵn sàng thanh toán</label>
+  <label class="done-toggle"><input type="checkbox" data-done="b7"> Đã kiểm tra xong cả 5 mục</label>
 </section>
 
-<!-- ================= BƯỚC 8: THANH TOÁN ================= -->
 <section class="step pay-step" id="b8">
   <div class="step-head"><div class="num">8</div><div>
     <h2>💳 Thanh toán 99 USD và chờ Apple duyệt</h2>
-    <p class="sub">Bước cuối cùng. Chỉ làm khi Bước 7 đã tích hết.</p></div></div>
+    <p class="sub">Bước cuối cùng để hoàn tất đăng ký.</p></div></div>
   <ol class="do">
-    <li>Mở lại app <b>Apple Developer</b> → tab <span class="menulabel">Tài khoản</span> → bấm <span class="btnlabel">Tiếp tục đăng ký</span> / <span class="btnlabel">Đăng ký ngay</span> để quay lại màn hình mua.</li>
-    <li>Xem giá (99 USD/năm, hoặc giá quy đổi theo tiền địa phương) và ghi chú <b>tự động gia hạn hằng năm</b>. Bấm <span class="btnlabel">Mua</span> / <span class="btnlabel">Đăng ký</span>.</li>
-    <li>Bảng thanh toán App Store hiện lên. <b>Nhìn dòng “Tài khoản”</b>: phải là <span class="acct new">email mới</span>. Nếu là <span class="acct old">tài khoản cũ</span> → bấm <b>Hủy</b>, làm lại <a href="#b6">Bước 6</a>.</li>
-    <li>Xác nhận bằng <b>nhấn hai lần nút sườn</b> + Face ID (hoặc Touch ID / mật khẩu tài khoản mới).</li>
-    <li>Nhập OTP ngân hàng nếu được hỏi. Màn hình báo đã gửi đăng ký.</li>
+    <li>Mở lại app <b>Apple Developer</b> → tab <span class="menulabel">Tài khoản</span> → bấm <span class="btnlabel">Tiếp tục đăng ký</span> / <span class="btnlabel">Đăng ký ngay</span>.</li>
+    <li>Bấm <span class="btnlabel">Mua</span> / <span class="btnlabel">Đăng ký</span> (giá 99 USD/năm, tự gia hạn hằng năm).</li>
+    <li>Bảng thanh toán hiện lên: <b>nhìn kỹ dòng “Tài khoản” phải là <span class="acct new">email mới</span></b>. Nếu thấy <span class="acct old">tài khoản cũ</span> thì bấm <b>Hủy</b> ngay và làm lại <a href="#b6">Bước 6</a>.</li>
+    <li>Xác nhận thanh toán bằng <b>nhấn hai lần nút sườn</b> + Face ID (hoặc Touch ID / mật khẩu) → nhập OTP ngân hàng nếu có.</li>
+    <li>Chờ Apple xét duyệt (thường <b>1–2 ngày</b>). Khi nhận được email tiêu đề <b>“Welcome to the Apple Developer Program”</b> ở hộp thư mới là đã xong! 🎉</li>
   </ol>
 
   <div class="figs">
@@ -729,64 +637,38 @@
           <div class="m-btn" style="margin-top:12px">Nhấn hai lần nút sườn để đăng ký</div>
         </div>
       </div></div>
-      <figcaption>Kiểm tra dòng “Tài khoản” là email mới, rồi xác nhận</figcaption>
+      <figcaption>① Kiểm tra đúng email mới rồi nhấn hai lần nút sườn</figcaption>
     </figure>
-  </div>
-
-  <h3>Sau khi trả tiền: chờ duyệt</h3>
-  <ol class="do">
-    <li>Email mới nhận thư xác nhận đã nhận thanh toán. <b>Đây chưa phải là được duyệt.</b></li>
-    <li>Apple xét duyệt, thường <b>trong vòng 48 giờ</b>. Apple có thể gửi email xin thêm giấy tờ hoặc gọi điện (tiếng Anh) để xác minh.</li>
-    <li>Khi được duyệt, email mới nhận thư <b>“Welcome to the Apple Developer Program”</b>. 🎉 Xong!</li>
-  </ol>
-  <div class="figs">
     <figure>
-      <div class="browser" style="width:420px">
+      <div class="browser" style="width:400px">
         <div class="b-bar"><div class="b-dots"><i></i><i></i><i></i></div><div class="b-url">📧 Hộp thư · vanan.dev@gmail.com</div></div>
         <div class="b-page" style="min-height:0">
-          <div class="b-box hl" data-tap="Dấu hiệu thành công" style="margin-top:14px"><b>Apple Developer</b><br><b style="font-size:15px">Welcome to the Apple Developer Program</b><br><span style="color:#666">Your membership is now active. You can now access App Store Connect…</span></div>
+          <div class="b-box hl" data-tap="Dấu hiệu được duyệt" style="margin-top:10px"><b>Apple Developer</b><br><b style="font-size:15px">Welcome to the Apple Developer Program</b><br><span style="color:#666">Your membership is now active. You can now access App Store Connect…</span></div>
         </div>
       </div>
-      <figcaption style="max-width:410px">Email chào mừng = tài khoản đã kích hoạt</figcaption>
+      <figcaption>② Nhận email này = tài khoản đã được duyệt thành công</figcaption>
     </figure>
   </div>
-  <div class="note warn"><b class="t">⚠️ Tự động gia hạn</b>Gói tự gia hạn mỗi năm (99 USD) bằng thẻ của <span class="acct new">tài khoản mới</span>. Hết hạn mà không gia hạn được thì <b>các app của bạn bị gỡ khỏi App Store</b>. Giữ thẻ còn hiệu lực và đủ tiền.</div>
-  <div class="note bad"><b class="t">🚫 Nếu thanh toán bị từ chối</b><ul>
-    <li>Mở app ngân hàng, bật <b>thanh toán quốc tế</b> và <b>giao dịch online</b>, kiểm tra hạn mức.</li>
-    <li>Thử thẻ khác (ngân hàng khác).</li>
-    <li><b>Đừng bấm mua liên tục nhiều lần.</b> Đợi vài phút, kiểm tra sao kê trước khi thử lại.</li>
-  </ul></div>
-  <label class="done-toggle"><input type="checkbox" data-done="b8"> Đã thanh toán và nhận email chào mừng 🎉</label>
-</section>
 
-<!-- ================= SAU KHI DUYỆT ================= -->
-<section class="step" id="sau-khi-duyet">
-  <div class="step-head"><div class="num">★</div><div>
-    <h2>Sau khi được duyệt</h2>
-    <p class="sub">Tài khoản đã sẵn sàng. Những việc tiếp theo.</p></div></div>
-  <h3>Chuyển tài khoản mua hàng về tài khoản cũ (tùy chọn)</h3>
-  <p>Nếu muốn mua app / nhạc bằng tài khoản cũ như trước: <span class="menulabel">Cài đặt</span> → tên bạn → <span class="menulabel">Phương tiện &amp; Mục mua</span> → <span class="menulabel">Đăng xuất</span> → đăng nhập lại <span class="acct old">tài khoản cũ</span>. Gói Developer vẫn tiếp tục thuộc tài khoản mới và gia hạn bằng thẻ của tài khoản mới.</p>
-  <div class="note warn"><b class="t">⚠️ Giới hạn 90 ngày</b>Apple có thể giới hạn việc đổi tài khoản mua hàng trên một máy (thường 90 ngày một lần) khi tải lại nội dung đã mua. App đã cài trên máy vẫn dùng bình thường. Nếu không cần, có thể để nguyên tài khoản mới cho mua hàng.</div>
-  <h3>Chuẩn bị đăng app</h3>
-  <ol class="do">
-    <li>Đăng nhập <b>App Store Connect</b> (ứng dụng App Store Connect trên iPhone, hoặc <code>appstoreconnect.apple.com</code>) bằng <span class="acct new">tài khoản mới</span>.</li>
-    <li>App <b>có thu phí / mua trong app</b>: vào mục <span class="menulabel">Business</span> (Thỏa thuận, Thuế, Ngân hàng) ký <b>Paid Applications Agreement</b>, khai <b>tài khoản ngân hàng</b> nhận tiền và <b>thông tin thuế</b> (mẫu W-8BEN cho cá nhân ngoài Mỹ). App miễn phí thì không cần.</li>
-    <li>Nếu giao cho developer tạo app và publish: làm theo mục <a href="#chia-se">Bàn giao tài khoản cho developer</a> bên dưới.</li>
-  </ol>
-  <div class="note bad"><b class="t">🔐 Bảo mật</b>Không gửi mật khẩu hoặc mã xác thực 6 số cho người lạ hay người tự nhận là nhân viên Apple. Chỉ bàn giao <span class="acct new">tài khoản mới</span> cho developer đáng tin cậy theo đúng trình tự bên dưới.</div>
+  <div class="note bad"><b class="t">🚫 Nếu thanh toán bị từ chối</b><ul>
+    <li>Kiểm tra trong app ngân hàng đã bật <b>thanh toán quốc tế / online</b> và đủ số dư chưa.</li>
+    <li><b>Không bấm mua liên tục nhiều lần.</b> Đợi vài phút hoặc đổi thẻ Visa/Mastercard ngân hàng khác rồi thử lại.</li>
+  </ul></div>
+
+  <div class="note tip"><b class="t">💡 Sau khi được duyệt: chuyển lại mục mua app về tài khoản cũ (nếu muốn)</b>Vào <span class="menulabel">Cài đặt → tên bạn → Phương tiện &amp; Mục mua → Đăng xuất</span> rồi đăng nhập lại <span class="acct old">tài khoản cũ</span> để tải app cá nhân như bình thường. Tài khoản Developer mới không bị ảnh hưởng.</div>
+
+  <label class="done-toggle"><input type="checkbox" data-done="b8"> Đã thanh toán và nhận email chào mừng 🎉</label>
 </section>
 
 <section class="step" id="chia-se">
   <div class="step-head"><div class="num">🔑</div><div>
     <h2>Bàn giao tài khoản cho developer</h2>
-    <p class="sub">Chuyển giao hoàn toàn <span class="acct new">tài khoản mới</span> để developer tự tạo app, điền thông tin và publish từ A–Z, không ảnh hưởng iCloud cá nhân của bạn.</p></div></div>
-
-  <p>Vì ngay từ Bước 1 bạn đã tạo riêng một <span class="acct new">Apple Account mới</span> tách biệt hoàn toàn với <span class="acct old">iCloud cá nhân cũ</span>, bạn có thể giao thẳng tài khoản này cho developer sử dụng mà không lo lộ ảnh, danh bạ hay dữ liệu riêng tư.</p>
+    <p class="sub">Làm sau khi đã nhận email duyệt. Giao toàn quyền tài khoản mới để developer tự tạo app và publish, iCloud của bạn vẫn riêng tư.</p></div></div>
 
   <ol class="do">
-    <li><b>Thêm số điện thoại 2 lớp (2FA) của developer</b>: Vào <code>account.apple.com</code> → <span class="menulabel">Đăng nhập và bảo mật</span> → <span class="menulabel">Bảo mật tài khoản</span> → mục <b>Số điện thoại tin cậy</b> → bấm <span class="btnlabel">+</span> thêm số điện thoại của developer và xác nhận mã SMS gửi về máy họ. <small>Giữ nguyên số của bạn trong danh sách làm số dự phòng để luôn giữ quyền kiểm soát tài khoản.</small></li>
-    <li><b>Đổi mật khẩu bàn giao</b>: Vẫn ở mục <span class="menulabel">Đăng nhập và bảo mật</span> → <span class="menulabel">Mật khẩu</span>, đặt một mật khẩu bàn giao riêng.</li>
-    <li><b>Gửi thông tin đăng nhập qua kênh riêng tư 1-1</b>: Gửi <span class="acct new">email mới</span> và mật khẩu bàn giao cho developer. Từ đây developer có toàn quyền đăng nhập <code>appstoreconnect.apple.com</code> và <code>developer.apple.com</code> để tạo app mới, quản lý chứng chỉ, tự tạo API key (nếu dùng Expo EAS/Fastlane) và gửi duyệt lên App Store mà không cần hỏi OTP mỗi lần.</li>
+    <li><b>Thêm số điện thoại của developer vào bảo mật 2 lớp</b>: Mở Safari vào <code>account.apple.com</code> (đang đăng nhập <span class="acct new">tài khoản mới</span>) → <span class="menulabel">Đăng nhập và bảo mật</span> → <span class="menulabel">Bảo mật tài khoản</span> → mục <b>Số điện thoại tin cậy</b> → bấm <span class="btnlabel">+</span> nhập số điện thoại của developer (họ đọc mã SMS gửi về máy họ để bạn nhập xác nhận). <small>Giữ lại số điện thoại của bạn trong danh sách làm số dự phòng.</small></li>
+    <li><b>Đổi mật khẩu bàn giao</b>: Vẫn ở <span class="menulabel">Đăng nhập và bảo mật</span> → <span class="menulabel">Mật khẩu</span>, đặt một mật khẩu riêng để giao.</li>
+    <li><b>Gửi cho developer qua tin nhắn riêng 1-1</b>: Gửi <span class="acct new">email mới</span> + mật khẩu bàn giao. Từ đây developer tự đăng nhập, tự nhận mã SMS về máy họ, tạo app và publish lên App Store mà không cần làm phiền bạn nữa.</li>
   </ol>
 
   <div class="figs">
@@ -796,7 +678,7 @@
           <div class="m-title" style="font-size:17px">Bảo mật tài khoản</div>
           <div class="m-text"><b>Số điện thoại tin cậy</b></div>
           <div class="m-group" style="border:1px solid #eee">
-            <div class="m-row" style="display:block">+84 912 345 678<br><small style="color:#888">Số của bạn (giữ dự phòng)</small></div>
+            <div class="m-row" style="display:block">+855 12 345 678<br><small style="color:#888">Số của bạn (giữ dự phòng)</small></div>
             <div class="m-row hl" data-tap="Thêm số của dev" style="display:block">+84 988 111 222<br><small style="color:#1a7f37">Số của developer · Nhận SMS</small></div>
           </div>
           <div class="m-text">Khi đăng nhập, developer chọn gửi mã SMS về số của họ.</div>
@@ -807,57 +689,38 @@
     </figure>
   </div>
 
-  <div class="note warn"><b class="t">⚖️ Thanh toán và trách nhiệm pháp lý vẫn do bạn (người gốc) giữ</b><ul>
-    <li><b>Gia hạn 99 USD/năm</b>: vẫn tự động trừ vào thẻ ngân hàng gắn với tài khoản của bạn. Hãy giữ thẻ còn hiệu lực và đủ số dư để app không bị gỡ khỏi App Store khi hết hạn.</li>
-    <li><b>Điều khoản &amp; Thuế/Ngân hàng</b>: khi Apple cập nhật điều khoản hợp đồng hoặc app có thu phí cần khai báo mục <i>Business</i> (tài khoản ngân hàng nhận tiền, thuế W-8BEN), bạn phối hợp xác nhận trên tài khoản.</li>
-    <li><b>Trách nhiệm pháp lý</b>: tài khoản được xác minh bằng CCCD/Hộ chiếu của bạn và hiển thị tên bạn là người bán trên App Store, nên chỉ bàn giao cho developer/đối tác đáng tin cậy.</li>
+  <div class="note warn"><b class="t">⚖️ Thanh toán và trách nhiệm pháp lý vẫn do bạn giữ</b><ul>
+    <li><b>Gia hạn 99 USD/năm</b>: vẫn tự trừ vào thẻ bạn đã gắn ở Bước 6. Giữ thẻ còn hạn và đủ tiền để app không bị gỡ sau 1 năm.</li>
+    <li><b>Điều khoản &amp; Ngân hàng/Thuế</b>: nếu sau này Apple cập nhật điều khoản mới hoặc app có thu phí cần khai tài khoản ngân hàng nhận tiền, bạn phối hợp xác nhận trên tài khoản.</li>
+    <li><b>Trách nhiệm pháp lý</b>: tài khoản đứng tên giấy tờ của bạn và hiển thị tên bạn trên App Store, chỉ bàn giao cho developer bạn tin cậy.</li>
   </ul></div>
 </section>
 
-<!-- ================= LỖI ================= -->
 <section class="step" id="loi">
   <div class="step-head"><div class="num">?</div><div>
-    <h2>Lỗi thường gặp &amp; câu hỏi hay gặp</h2>
-    <p class="sub">Bấm vào từng câu để xem cách xử lý.</p></div></div>
+    <h2>Lỗi thường gặp</h2>
+    <p class="sub">Bấm vào câu hỏi để xem cách xử lý nhanh.</p></div></div>
 
-  <details><summary>Thanh toán trên Safari thay vì trong app (không muốn đổi tài khoản mua hàng)</summary>
-    <ol>
-      <li>Làm xong Bước 1–4.</li>
-      <li>Mở Safari → <code>developer.apple.com/programs/enroll</code> → <b>Start your enrollment</b> → đăng nhập <span class="acct new">tài khoản mới</span>.</li>
-      <li>Điền thông tin cá nhân, chọn <b>Individual / Sole Proprietor</b>, đồng ý thỏa thuận → <b>Purchase</b>.</li>
-      <li>Ở trang thanh toán của Apple, nhập thẻ Visa/Mastercard trực tiếp → <b>Place Order</b>.</li>
-    </ol>
-    <p>Lưu ý: với cá nhân, trang web có thể yêu cầu dùng app Apple Developer để xác minh danh tính. Khi đó quay lại cách trong app (Bước 5–8).</p></details>
-
-  <details><summary>Không có thiết bị Apple, đăng nhập trên Windows thì xác thực 2 lớp thế nào?</summary>
-    <p>Mã 6 số được gửi <b>qua SMS</b> tới số điện thoại tin cậy; không cần iPhone/iPad/Mac. Trên màn hình nhập mã, nếu chưa thấy SMS, bấm <b>Không nhận được mã xác minh?</b> → <b>Nhắn tin cho tôi</b>. Tích <b>Tin cậy trình duyệt này</b> để lần sau khỏi nhập. Nếu đã thêm số của developer vào mục <b>Số điện thoại tin cậy</b> khi bàn giao, họ sẽ tự nhận mã SMS về máy họ.</p></details>
+  <details><summary>Không nhận được mã SMS từ Apple</summary>
+    <p>Đợi 1–2 phút rồi bấm <b>Gửi lại mã</b>. Kiểm tra đã chọn đúng mã quốc gia (<code>+84</code> hoặc <code>+855</code>) và đã bỏ số 0 đầu chưa. Nếu đang ở màn hình nhập mã đăng nhập, bấm <b>Không nhận được mã xác minh? → Nhắn tin cho tôi</b>.</p></details>
 
   <details><summary>Bảng thanh toán hiện tài khoản cũ</summary>
-    <p>Bấm <b>Hủy</b>. Làm lại <a href="#b6">Bước 6</a>, kiểm tra <b>Cài đặt → tên bạn → Phương tiện &amp; Mục mua → Xem tài khoản</b> phải là email mới, rồi thử lại.</p></details>
+    <p>Bấm <b>Hủy</b> ngay. Làm lại <a href="#b6">Bước 6</a>, kiểm tra mục <b>Cài đặt → tên bạn → Phương tiện &amp; Mục mua → Xem tài khoản</b> phải là email mới rồi bấm mua lại.</p></details>
 
   <details><summary>Lỡ trả tiền bằng tài khoản cũ</summary>
-    <p>Gói Developer có thể đã gắn với tài khoản cũ hoặc thanh toán bị lệch tài khoản. Đừng mua lần nữa. Liên hệ Apple tại <code>developer.apple.com/contact</code> → <i>Membership and Account</i>, nêu rõ muốn gói thuộc tài khoản mới.</p></details>
+    <p>Đừng bấm mua thêm lần nữa. Liên hệ hỗ trợ Apple tại <code>developer.apple.com/contact</code> → chọn <i>Membership and Account</i>, nêu rõ muốn chuyển gói sang email mới.</p></details>
 
   <details><summary>“Your enrollment could not be completed” / Không thể hoàn tất đăng ký</summary>
-    <p>Thường do thông tin không khớp (tên, quốc gia, địa chỉ), hoặc thiết bị/tài khoản bị hệ thống đánh dấu. Không tạo thêm nhiều tài khoản để thử. Liên hệ Apple tại <code>developer.apple.com/contact</code> → <i>Membership and Account</i>.</p></details>
+    <p>Thường do tên/địa chỉ không khớp giấy tờ hoặc thẻ không khớp quốc gia. Không tạo thêm nhiều tài khoản để thử lại; liên hệ Apple tại <code>developer.apple.com/contact</code> → <i>Membership and Account</i> để được kiểm tra.</p></details>
 
-  <details><summary>Đã thanh toán 2–3 ngày mà chưa được duyệt</summary>
-    <p>Kiểm tra email mới (cả Spam) xem Apple có xin thêm giấy tờ không. Xem trạng thái trong app Apple Developer → Tài khoản. Sau 5 ngày làm việc vẫn chưa có gì, liên hệ Apple và nêu <b>Enrollment ID</b> (có trong email xác nhận).</p></details>
-
-  <details><summary>Nút “Đăng ký ngay / Enroll” không hiện hoặc báo không đủ điều kiện</summary>
-    <p>Kiểm tra: ngày sinh khai báo đủ 18 tuổi; xác thực hai yếu tố đã bật; đã đồng ý Apple Developer Agreement; app đang đăng nhập đúng tài khoản mới. Thử đăng xuất khỏi app Apple Developer rồi đăng nhập lại.</p></details>
-
-  <details><summary>Một iPhone đăng ký được mấy tài khoản developer?</summary>
-    <p>Apple có thể giới hạn số tài khoản đăng ký từ cùng một thiết bị. Không nên dùng một iPhone đăng ký nhiều tài khoản developer cho nhiều người khác nhau; mỗi người nên dùng iPhone của chính mình.</p></details>
-
-  <details><summary>Muốn đổi tên người bán hiển thị trên App Store</summary>
-    <p>Tài khoản cá nhân dùng tên pháp lý của bạn, không đổi tùy ý được. Muốn hiện tên thương hiệu/công ty thì cần tài khoản Tổ chức (công ty pháp nhân + số D-U-N-S).</p></details>
+  <details><summary>Đã thanh toán 2–3 ngày mà chưa thấy email duyệt</summary>
+    <p>Kiểm tra kỹ hộp thư của <span class="acct new">email mới</span> (kể cả mục Spam/Quảng cáo) xem Apple có gửi thư xin bổ sung ảnh giấy tờ không. Xem thêm trạng thái trong app <b>Apple Developer → Tài khoản</b>.</p></details>
 </section>
 
 <footer>
-  Hướng dẫn tổng hợp tháng 12/2026. Apple có thể thay đổi giao diện và quy trình; khi có khác biệt, làm theo hướng dẫn chính thức tại
+  Hướng dẫn tổng hợp tháng 12/2026. Khi giao diện thực tế có thay đổi nhỏ, làm theo hướng dẫn chính thức tại
   <a href="https://developer.apple.com/programs/enroll/" target="_blank" rel="noopener">developer.apple.com/programs/enroll</a>.<br>
-  Hình minh họa là mô phỏng, không phải ảnh chụp màn hình chính thức của Apple. Tên, email trong hình là ví dụ. Apple, iPhone, App Store là thương hiệu của Apple Inc.
+  Hình minh họa là mô phỏng, tên và email trong hình chỉ là ví dụ. Apple, iPhone, App Store là thương hiệu của Apple Inc.
 </footer>
 
 </main>
