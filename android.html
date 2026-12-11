@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng dẫn tạo tài khoản Google Play Developer (Android)</title>
+<meta name="description" content="Hướng dẫn từng bước tạo Gmail mới, bật bảo mật 2 lớp và đăng ký tài khoản Google Play Console (Android Developer) cá nhân để đăng ứng dụng lên CH Play.">
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#fff; --ink:#1d1d1f; --muted:#5f6368; --line:#e3e5e8;
+    --blue:#0a66d8; --blue-soft:#e8f1fd; --green:#1a7f37; --green-soft:#e6f4ea;
+    --amber:#9a6700; --amber-soft:#fff6db; --red:#c62828; --red-soft:#fdecea;
+    --brand:#01875f; --brand-soft:#e6f4ef;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.65;font-size:17px}
+  a{color:var(--blue)}
+  code,.kbd{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#eef0f3;border-radius:6px;padding:1px 6px;font-size:.92em}
+
+  .layout{display:grid;grid-template-columns:280px 1fr;max-width:1240px;margin:0 auto;gap:32px;padding:0 20px}
+  nav.toc{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:24px 0}
+  nav.toc h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 10px}
+  nav.toc ol{list-style:none;margin:0;padding:0}
+  nav.toc li a{display:flex;gap:10px;align-items:center;padding:7px 10px;border-radius:9px;text-decoration:none;color:var(--ink);font-size:15px}
+  nav.toc li a:hover{background:#eceef1}
+  nav.toc li a .dot{width:22px;height:22px;flex:none;border-radius:50%;border:2px solid #c9ccd1;display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--muted)}
+  nav.toc li a.done .dot{background:var(--green);border-color:var(--green);color:#fff}
+  nav.toc li a.pay .dot{border-color:var(--amber);color:var(--amber)}
+  .progress{margin:14px 0 18px;background:#e3e5e8;border-radius:99px;height:8px;overflow:hidden}
+  .progress > div{height:100%;width:0;background:var(--green);transition:width .3s}
+  .progress-label{font-size:13px;color:var(--muted)}
+  main{padding:24px 0 80px;min-width:0}
+
+  .hero{background:linear-gradient(135deg,#0b3a2c,#136f4a);color:#fff;border-radius:22px;padding:36px 34px;margin-bottom:28px}
+  .hero h1{margin:0 0 10px;font-size:32px;line-height:1.25}
+  .hero p{margin:0;color:#d6f5e8;max-width:760px}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
+  .fact{background:rgba(255,255,255,.12);border-radius:12px;padding:12px 14px}
+  .fact b{display:block;font-size:20px}
+  .fact span{font-size:13px;color:#c9ebd9}
+
+  section.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px 30px;margin-bottom:22px;scroll-margin-top:16px}
+  .step-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:6px}
+  .num{flex:none;width:44px;height:44px;border-radius:12px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:19px}
+  .step.pay-step .num{background:var(--amber)}
+  .step h2{margin:2px 0 2px;font-size:24px;line-height:1.3}
+  .step .sub{color:var(--muted);margin:0;font-size:15px}
+  .step h3{font-size:18px;margin:24px 0 8px}
+  .step ol.do{padding-left:0;list-style:none;counter-reset:d;margin:10px 0}
+  .step ol.do > li{counter-increment:d;position:relative;padding:10px 0 10px 44px;border-top:1px dashed var(--line)}
+  .step ol.do > li:first-child{border-top:none}
+  .step ol.do > li::before{content:counter(d);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:var(--brand-soft);color:var(--brand);font-weight:700;display:grid;place-items:center;font-size:14px}
+  .btnlabel{display:inline-block;background:var(--brand);color:#fff;border-radius:7px;padding:0 8px;font-size:.9em;font-weight:600;white-space:nowrap}
+  .menulabel{display:inline-block;background:#eef0f3;border:1px solid #d9dce1;border-radius:7px;padding:0 7px;font-size:.92em;font-weight:600;white-space:nowrap}
+  .done-toggle{margin-top:18px;display:flex;align-items:center;gap:10px;background:var(--green-soft);border-radius:10px;padding:10px 14px;cursor:pointer;user-select:none;font-weight:600;color:var(--green)}
+  .done-toggle input{width:20px;height:20px;accent-color:var(--green)}
+
+  .note{border-radius:12px;padding:14px 16px;margin:14px 0;font-size:16px}
+  .note b.t{display:block;margin-bottom:2px}
+  .note.tip{background:var(--blue-soft);border-left:4px solid var(--blue)}
+  .note.warn{background:var(--amber-soft);border-left:4px solid #d4a72c}
+  .note.bad{background:var(--red-soft);border-left:4px solid var(--red)}
+  .note.ok{background:var(--green-soft);border-left:4px solid var(--green)}
+  .note ul{margin:6px 0 0;padding-left:20px}
+
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15.5px}
+  th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+  th{background:#f2f4f7}
+  .checklist{list-style:none;padding:0;margin:10px 0}
+  .checklist li{padding:8px 0 8px 34px;position:relative;border-top:1px dashed var(--line)}
+  .checklist li:first-child{border-top:none}
+  .checklist li::before{content:"✓";position:absolute;left:4px;top:8px;width:22px;height:22px;border-radius:6px;background:var(--green-soft);color:var(--green);font-weight:800;display:grid;place-items:center;font-size:13px}
+
+  .figs{display:flex;flex-wrap:wrap;gap:22px;margin:18px 0 6px;align-items:flex-start}
+  figure{margin:0;display:flex;flex-direction:column;align-items:center}
+  figcaption{font-size:13.5px;color:var(--muted);margin-top:8px;max-width:300px;text-align:center}
+  .phone{width:250px;border-radius:30px;background:#1c1c1e;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+  .screen{background:#f2f3f5;border-radius:22px;min-height:460px;overflow:hidden;position:relative;font-size:12.5px;color:#111}
+  .cam-hole{width:14px;height:14px;background:#1c1c1e;border-radius:50%;margin:8px auto 4px}
+  .status{display:flex;justify-content:space-between;padding:0 16px;font-size:11px;font-weight:600;margin-top:-18px;height:20px;align-items:center}
+  .scr-body{padding:14px 14px 18px}
+  .m-nav{display:flex;justify-content:space-between;align-items:center;color:var(--brand);font-size:12.5px;margin-bottom:6px;min-height:18px}
+  .m-nav b{color:#111;font-size:13px}
+  .m-title{font-size:20px;font-weight:800;margin:4px 2px 10px;line-height:1.2}
+  .m-text{font-size:11.5px;color:#555;margin:0 2px 10px;line-height:1.45}
+  .m-group{background:#fff;border-radius:11px;overflow:hidden;margin-bottom:12px}
+  .m-row{display:flex;align-items:center;gap:9px;padding:9px 11px;border-top:1px solid #ececf0;font-size:12.5px}
+  .m-row:first-child{border-top:none}
+  .m-row .chev{margin-left:auto;color:#b0b0b5}
+  .avatar{width:36px;height:36px;border-radius:50%;background:#c7c7cc;flex:none;display:grid;place-items:center;color:#fff;font-weight:700}
+  .m-field{background:#fff;border-radius:9px;padding:7px 10px;margin-bottom:7px;border:1px solid #e1e1e6}
+  .m-field small{display:block;color:#8a8a8e;font-size:10px}
+  .m-field span{font-size:12.5px}
+  .m-btn{display:block;text-align:center;background:var(--brand);color:#fff;border-radius:11px;padding:9px;font-weight:700;margin-top:10px;font-size:13px}
+  .m-btn.blue{background:var(--blue)}
+  .m-btn.ghost{background:transparent;color:var(--brand)}
+  .idcard{height:92px;border-radius:10px;border:2px dashed var(--brand);margin:10px 4px;display:grid;place-items:center;color:var(--brand);font-size:11.5px;background:#eef8f4;text-align:center}
+
+  .browser{width:480px;max-width:100%;border-radius:12px;background:#fff;border:1px solid #d6d9de;box-shadow:0 10px 30px rgba(0,0,0,.12);overflow:hidden;font-size:13px}
+  .b-bar{background:#eceef1;padding:8px 10px;display:flex;align-items:center;gap:8px}
+  .b-dots{display:flex;gap:5px}
+  .b-dots i{width:10px;height:10px;border-radius:50%;background:#ff5f57;display:block}
+  .b-dots i:nth-child(2){background:#febc2e}.b-dots i:nth-child(3){background:#28c840}
+  .b-url{flex:1;background:#fff;border-radius:7px;padding:3px 10px;font-size:12px;color:#444;font-family:ui-monospace,Consolas,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .b-page{padding:18px 22px 22px;min-height:220px}
+  .b-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#555;border-bottom:1px solid #eee;padding-bottom:8px;margin:-4px 0 14px}
+  .b-h{font-size:19px;font-weight:800;margin:0 0 6px}
+  .b-p{color:#555;font-size:12.5px;margin:0 0 12px}
+  .b-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .b-field{border:1px solid #d6d9de;border-radius:8px;padding:6px 9px;margin-bottom:8px}
+  .b-field small{display:block;color:#888;font-size:10.5px}
+  .b-btn{display:inline-block;background:var(--blue);color:#fff;border-radius:8px;padding:7px 14px;font-weight:700;font-size:12.5px;margin-top:8px}
+  .b-btn.green{background:var(--brand)}
+  .b-check{display:flex;gap:8px;align-items:flex-start;font-size:12px;margin-top:8px;color:#333}
+  .b-check i{width:14px;height:14px;border:2px solid var(--brand);border-radius:3px;flex:none;margin-top:2px;background:var(--brand);position:relative}
+  .b-check i::after{content:"✓";color:#fff;font-size:10px;position:absolute;top:-3px;left:1px;font-style:normal}
+  .b-box{border:1px solid #e3e5e8;border-radius:10px;padding:10px 12px;margin-top:8px;font-size:12.5px}
+  .b-summary{display:flex;justify-content:space-between;border-top:1px solid #eee;padding:7px 0;font-size:12.5px}
+
+  .hl{position:relative;outline:3px solid #ff3b30;outline-offset:2px;border-radius:9px;animation:pulse 1.6s infinite}
+  .hl[data-tap]::after{content:attr(data-tap);position:absolute;right:-6px;top:-24px;background:#ff3b30;color:#fff;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;white-space:nowrap;z-index:2}
+  @keyframes pulse{0%,100%{outline-color:#ff3b30}50%{outline-color:#ff9f97}}
+
+  .disclaimer{font-size:13px;color:var(--muted);text-align:center;margin:6px 0 14px}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+  .flow span{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:14px}
+  .flow em{font-style:normal;color:var(--muted)}
+  details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;background:#fff}
+  details summary{cursor:pointer;font-weight:600}
+  footer{color:var(--muted);font-size:14px;text-align:center;padding:30px 0}
+
+  @media (max-width: 900px){
+    .layout{grid-template-columns:1fr;padding:0 12px}
+    nav.toc{position:static;max-height:none;padding-bottom:0}
+    .facts{grid-template-columns:repeat(2,1fr)}
+    .b-grid{grid-template-columns:1fr}
+    section.step{padding:22px 18px}
+    .hero{padding:26px 20px}.hero h1{font-size:25px}
+  }
+  @media print{nav.toc,.done-toggle{display:none}.layout{display:block}.hl{animation:none}}
+  .acct{display:inline-block;border-radius:7px;padding:0 7px;font-size:.92em;font-weight:700;white-space:nowrap}
+  .acct.old{background:#eceef1;color:#5f6368}
+  .acct.new{background:#e6f4ea;color:#1a7f37}
+  .country{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+  .country > div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fafbfc}
+  .country h4{margin:0 0 6px;font-size:16px}
+  .country ul{margin:0;padding-left:18px;font-size:15px}
+  @media (max-width: 900px){.country{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<nav class="toc" aria-label="Mục lục">
+  <div style="margin-bottom:14px"><a href="index.html" style="display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:8px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:14px;font-weight:600">← Trang chủ</a></div>
+  <h2>Các bước</h2>
+  <div class="progress"><div id="bar"></div></div>
+  <div class="progress-label" id="barLabel">Đã xong 0/7 bước</div>
+  <ol id="toc">
+    <li><a href="#tong-quan"><span class="dot">i</span>Tổng quan</a></li>
+    <li><a href="#b0" data-step="b0"><span class="dot">0</span>Chuẩn bị</a></li>
+    <li><a href="#b1" data-step="b1"><span class="dot">1</span>Tạo Gmail mới &amp; bật 2 lớp</a></li>
+    <li><a href="#b2" data-step="b2"><span class="dot">2</span>Mở Play Console &amp; chọn loại</a></li>
+    <li><a href="#b3" data-step="b3"><span class="dot">3</span>Điền hồ sơ &amp; xác minh SĐT</a></li>
+    <li><a href="#b4" data-step="b4" class="pay"><span class="dot">4</span>Thanh toán 25 USD</a></li>
+    <li><a href="#b5" data-step="b5"><span class="dot">5</span>Xác minh giấy tờ &amp; ĐT Android</a></li>
+    <li><a href="#b6" data-step="b6"><span class="dot">6</span>Kiểm tra kết quả duyệt</a></li>
+    <li><a href="#sau-khi-duyet"><span class="dot">★</span>Sau khi được duyệt</a></li>
+    <li><a href="#chia-se"><span class="dot">🔑</span>Cấp quyền cho người khác</a></li>
+    <li><a href="#loi"><span class="dot">?</span>Lỗi thường gặp</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<header class="hero">
+  <h1>Hướng dẫn tạo tài khoản Google Play Developer (cá nhân) cho Android</h1>
+  <p>Dành cho người ở <b>Việt Nam</b> hoặc <b>Campuchia</b>, muốn đăng ký <b>Google Play Console</b> để đăng ứng dụng Android lên CH Play <b>bằng một tài khoản Gmail mới</b>, tách biệt với Gmail cá nhân đang dùng. Bạn <b>không bị ảnh hưởng</b> email, ảnh Google Photos hay dữ liệu trên tài khoản cũ.</p>
+  <div class="facts">
+    <div class="fact"><b>25 USD (1 lần)</b><span>Phí trọn đời, không gia hạn hằng năm</span></div>
+    <div class="fact"><b>30–45 phút</b><span>Thời gian tự đăng ký</span></div>
+    <div class="fact"><b>1–3 ngày</b><span>Google duyệt giấy tờ &amp; thiết bị</span></div>
+    <div class="fact"><b>Máy tính + ĐT Android</b><span>Đăng ký trên web + 1 ĐT Android thật</span></div>
+  </div>
+</header>
+
+<p class="disclaimer">📌 Các hình trong trang là <b>hình minh họa mô phỏng</b>. Giao diện Google có thể hiển thị tiếng Việt hoặc tiếng Anh tùy ngôn ngữ trình duyệt. Ô <b>viền đỏ nhấp nháy</b> là chỗ cần bấm hoặc kiểm tra kỹ.</p>
+
+<section class="step" id="tong-quan">
+  <div class="step-head"><div class="num">i</div><div>
+    <h2>Tổng quan: hai tài khoản Gmail và quy trình chung</h2>
+    <p class="sub">Đọc nhanh 2 phút để không đăng ký nhầm vào Gmail cá nhân và không vướng khâu xác minh.</p></div></div>
+
+  <p>Trong hướng dẫn này có <b>2 tài khoản Google (Gmail)</b>:</p>
+  <table>
+    <tr><th></th><th>Gmail cũ</th><th>Gmail mới</th></tr>
+    <tr><td>Là gì</td><td>Gmail bạn đang dùng hằng ngày (nhận mail, YouTube, Google Drive, đăng nhập điện thoại…)</td><td>Gmail tạo mới hoàn toàn, chỉ dùng cho việc làm nhà phát triển Android</td></tr>
+    <tr><td>Ví dụ email</td><td><span class="acct old">an.canhan@gmail.com</span></td><td><span class="acct new">vanan.dev@gmail.com</span></td></tr>
+    <tr><td>Có bị ảnh hưởng?</td><td><b>Không</b>. Mọi dữ liệu và dịch vụ cũ giữ nguyên</td><td>Đăng ký Google Play Console và trả phí 25 USD bằng tài khoản này</td></tr>
+  </table>
+  <p>Trong trang này, Gmail cũ được đánh dấu <span class="acct old">xám</span>, Gmail mới được đánh dấu <span class="acct new">xanh</span>.</p>
+
+  <div class="flow">
+    <span>Chuẩn bị</span><em>→</em><span>Tạo Gmail mới &amp; bật 2 lớp</span><em>→</em><span>Chọn tài khoản Cá nhân</span><em>→</em>
+    <span>Điền hồ sơ &amp; xác minh SĐT</span><em>→</em><span><b>💳 Trả 25 USD</b></span><em>→</em><span>Xác minh CCCD/Hộ chiếu + ĐT Android</span><em>→</em><span>Được duyệt ✅</span>
+  </div>
+
+  <div class="note warn"><b class="t">⚠️ Lưu ý quan trọng trước khi làm (khác với Apple)</b><ul>
+    <li><b>Chi phí rẻ hơn Apple</b>: Google chỉ thu <b>25 USD một lần duy nhất</b> (không thu hằng năm).</li>
+    <li><b>Bắt buộc có 1 điện thoại Android thật</b>: Tài khoản cá nhân mới tạo phải đăng nhập app <b>Google Play Console</b> trên một điện thoại Android thật để xác minh thiết bị.</li>
+    <li><b>Quy định 12 người test / 14 ngày</b>: Sau khi có tài khoản cá nhân, trước khi đăng app công khai cho mọi người tải, bạn phải chạy bản <b>Thử nghiệm kín (Closed Testing)</b> với ít nhất <b>12 người dùng thật liên tục trong 14 ngày</b> (xem chi tiết ở mục <a href="#sau-khi-duyet">Sau khi được duyệt</a>).</li>
+  </ul></div>
+</section>
+
+<section class="step" id="b0">
+  <div class="step-head"><div class="num">0</div><div>
+    <h2>Chuẩn bị trước khi bắt đầu</h2>
+    <p class="sub">Chuẩn bị đủ những thứ sau sẽ giúp quá trình xác minh không bị từ chối.</p></div></div>
+
+  <ul class="checklist">
+    <li><b>Máy tính</b> (Windows hoặc Mac) có trình duyệt Chrome (làm trên máy tính dễ nhìn hơn điện thoại rất nhiều).</li>
+    <li><b>Một điện thoại Android thật</b> (của chính bạn hoặc mượn tạm máy Android chính chủ đang hoạt động bình thường, không phải máy ảo trên máy tính).</li>
+    <li><b>Một số điện thoại</b> nhận được SMS và cuộc gọi (dùng SIM chính chủ lâu dài).</li>
+    <li><b>Giấy tờ tùy thân còn hạn</b> của chính người đăng ký (Hộ chiếu là tốt nhất vì tên viết bằng chữ Latin không dấu; CCCD/CMND hoặc Bằng lái xe vẫn dùng được).</li>
+    <li><b>Giấy tờ chứng minh địa chỉ (dự phòng)</b>: sao kê ngân hàng hoặc hóa đơn điện/nước/internet trong 3–6 tháng gần đây có in tên và địa chỉ của bạn, phòng trường hợp Google yêu cầu xác minh thêm địa chỉ.</li>
+    <li><b>Đủ 18 tuổi trở lên</b>.</li>
+    <li><b>Thẻ Visa / Mastercard</b> (ghi nợ hoặc tín dụng) phát hành tại đúng quốc gia bạn chọn, đã bật thanh toán online/quốc tế, có sẵn ít nhất <b>~30 USD</b> (~750.000 đ).</li>
+  </ul>
+
+  <h3>Thông tin theo quốc gia</h3>
+  <div class="country">
+    <div>
+      <h4>🇻🇳 Việt Nam</h4>
+      <ul>
+        <li>Quốc gia/Vùng: <b>Việt Nam (Vietnam)</b></li>
+        <li>Mã điện thoại: <b>+84</b>, bỏ số 0 đầu (0912… → +84 912…)</li>
+        <li>Giấy tờ: <b>Hộ chiếu</b> hoặc <b>CCCD</b> (chụp rõ 2 mặt)</li>
+        <li>Tên pháp lý: viết <b>không dấu</b>, ví dụ <code>NGUYEN VAN AN</code></li>
+        <li>Địa chỉ: số nhà, đường, phường/xã, tỉnh/thành (không dấu)</li>
+        <li>Mã bưu chính: theo tỉnh, ví dụ TP.HCM <code>700000</code>, Hà Nội <code>100000</code></li>
+        <li>Thẻ: Visa/Mastercard ngân hàng Việt Nam</li>
+      </ul>
+    </div>
+    <div>
+      <h4>🇰🇭 Campuchia (Cambodia)</h4>
+      <ul>
+        <li>Quốc gia/Vùng: <b>Cambodia</b></li>
+        <li>Mã điện thoại: <b>+855</b>, bỏ số 0 đầu (012… → +855 12…)</li>
+        <li>Giấy tờ: <b>Hộ chiếu</b> (khuyên dùng) hoặc <b>Khmer National ID Card</b></li>
+        <li>Tên pháp lý: chữ Latin <b>đúng như hộ chiếu</b>, ví dụ <code>SOK DARA</code></li>
+        <li>Địa chỉ: số nhà, đường (St.), Sangkat, Khan, Phnom Penh / tỉnh</li>
+        <li>Mã bưu chính: 6 số, ví dụ Phnom Penh <code>120101</code></li>
+        <li>Thẻ: Visa/Mastercard ngân hàng Campuchia (ABA, ACLEDA, Wing…)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note bad"><b class="t">🚫 Ba thứ phải khớp nhau tuyệt đối</b><ul>
+    <li><b>Tên</b> trên Hồ sơ thanh toán Google (Payments Profile) = <b>Tên</b> trên giấy tờ tùy thân. Nếu lệch (ví dụ sai thứ tự họ tên hoặc thiếu tên đệm), Google sẽ từ chối xác minh danh tính.</li>
+    <li><b>Địa chỉ</b> trên Payments Profile = địa chỉ thật nơi bạn sống (trùng với hóa đơn/sao kê nếu có).</li>
+    <li><b>Quốc gia</b> trên Payments Profile = quốc gia nơi bạn đang sống và nơi phát hành thẻ ngân hàng.</li>
+  </ul></div>
+
+  <label class="done-toggle"><input type="checkbox" data-done="b0"> Tôi đã chuẩn bị xong</label>
+</section>
+
+<section class="step" id="b1">
+  <div class="step-head"><div class="num">1</div><div>
+    <h2>Tạo tài khoản Gmail mới và bật bảo mật 2 lớp</h2>
+    <p class="sub">Dùng một cửa sổ trình duyệt riêng để không bị lẫn với <span class="acct old">Gmail cũ</span>.</p></div></div>
+
+  <h3>1.1. Tạo Gmail mới trong hồ sơ Chrome riêng</h3>
+  <ol class="do">
+    <li>Trên máy tính, mở trình duyệt <b>Chrome</b> → bấm biểu tượng ảnh đại diện ở góc phải trên cùng → chọn <span class="menulabel">+ Thêm hồ sơ Chrome</span> (hoặc mở <b>Cửa sổ ẩn danh</b>). <small>Làm cách này giúp Google không tự lấy nhầm Gmail cũ của bạn.</small></li>
+    <li>Truy cập <code>accounts.google.com</code> → bấm <span class="btnlabel">Tạo tài khoản</span> → chọn <span class="menulabel">Cho mục đích sử dụng cá nhân</span>.</li>
+    <li>Nhập <b>Họ</b> và <b>Tên</b> (viết không dấu, đúng như giấy tờ tùy thân), ngày sinh (đủ 18 tuổi) và giới tính.</li>
+    <li>Chọn hoặc tự gõ một địa chỉ <span class="acct new">Gmail mới</span> (ví dụ <code>vanan.dev@gmail.com</code>) và tạo mật khẩu mạnh. <b>Ghi lại mật khẩu ngay.</b></li>
+    <li>Nhập số điện thoại của bạn (+84 / +855) → nhập <b>mã xác minh SMS</b> → hoàn tất tạo tài khoản.</li>
+  </ol>
+
+  <h3>1.2. Bật Xác minh 2 bước (bắt buộc)</h3>
+  <p>Google Play Console <b>không cho phép</b> tạo tài khoản nhà phát triển nếu Gmail chưa bật xác minh 2 bước.</p>
+  <ol class="do">
+    <li>Vẫn ở cửa sổ đang đăng nhập <span class="acct new">Gmail mới</span>, vào <code>myaccount.google.com</code>.</li>
+    <li>Ở cột bên trái, bấm <span class="menulabel">Bảo mật</span> (Security).</li>
+    <li>Tìm mục <span class="menulabel">Xác minh 2 bước</span> (2-Step Verification) → bấm <span class="btnlabel">Bật</span> (Turn on 2-Step Verification).</li>
+    <li>Thêm số điện thoại nhận SMS (hoặc ứng dụng Google Authenticator) làm phương thức xác minh, làm theo hướng dẫn cho tới khi trạng thái hiện <b>Đang bật (On)</b>.</li>
+  </ol>
+
+  <div class="figs">
+    <figure>
+      <div class="browser">
+        <div class="b-bar"><div class="b-dots"><i></i><i></i><i></i></div><div class="b-url">🔒 myaccount.google.com/security</div></div>
+        <div class="b-page" style="min-height:0">
+          <div class="b-top"><b>Tài khoản Google</b><span class="acct new">vanan.dev@gmail.com</span></div>
+          <div class="b-h" style="font-size:16px">Cách bạn đăng nhập vào Google</div>
+          <div class="b-box hl" data-tap="Phải là Đang bật" style="display:flex;justify-content:space-between;align-items:center">
+            <div><b>Xác minh 2 bước</b><br><small style="color:#666">SMS tới +84 •••• 678</small></div>
+            <span style="color:#1a7f37;font-weight:700">✓ Đang bật</span>
+          </div>
+          <div class="b-box" style="display:flex;justify-content:space-between;align-items:center">
+            <div><b>Số điện thoại khôi phục</b><br><small style="color:#666">+84 912 345 678</small></div>
+            <span style="color:#666">Đã xác minh</span>
+          </div>
+        </div>
+      </div>
+      <figcaption>Kiểm tra góc trên là Gmail mới và mục “Xác minh 2 bước” đã bật</figcaption>
+    </figure>
+  </div>
+
+  <label class="done-toggle"><input type="checkbox" data-done="b1"> Đã có Gmail mới và bật Xác minh 2 bước</label>
+</section>
+
+<section class="step" id="b2">
+  <div class="step-head"><div class="num">2</div><div>
+    <h2>Mở Google Play Console và chọn loại tài khoản Cá nhân</h2>
+    <p class="sub">Đảm bảo trình duyệt đang đăng nhập đúng <span class="acct new">Gmail mới</span>.</p></div></div>
+
+  <ol class="do">
+    <li>Trên cùng cửa sổ Chrome đó, truy cập <code>play.google.com/console/signup</code>.</li>
+    <li>Kiểm tra email hiện ở góc phải trên cùng (hoặc trên màn hình chào mừng): <b>phải là <span class="acct new">Gmail mới</span></b>. Nếu thấy <span class="acct old">Gmail cũ</span>, bấm vào ảnh đại diện → <b>Đăng xuất</b> hoặc chuyển tài khoản.</li>
+    <li>Màn hình hỏi chọn loại tài khoản: chọn <span class="btnlabel">Bắt đầu</span> (Get started) ở ô <b>Chính bạn / Cá nhân (Yourself / Personal)</b>.</li>
+  </ol>
+
+  <div class="figs">
+    <figure>
+      <div class="browser">
+        <div class="b-bar"><div class="b-dots"><i></i><i></i><i></i></div><div class="b-url">🔒 play.google.com/console/signup</div></div>
+        <div class="b-page" style="min-height:0">
+          <div class="b-top"><b>Google Play Console</b><span class="acct new">vanan.dev@gmail.com</span></div>
+          <div class="b-h" style="font-size:16px">Tạo tài khoản nhà phát triển Google Play</div>
+          <div class="b-grid" style="margin-top:10px">
+            <div class="b-box hl" data-tap="Chọn mục này" style="margin-top:0;border-color:#01875f;background:#f4fbf8">
+              <b>👤 Chính bạn (Cá nhân)</b>
+              <p class="b-p" style="font-size:11.5px;margin:6px 0">Tạo tài khoản cá nhân để phát hành app riêng của bạn.</p>
+              <span class="b-btn green" style="font-size:11.5px;padding:5px 10px">Bắt đầu</span>
+            </div>
+            <div class="b-box" style="margin-top:0">
+              <b>🏢 Tổ chức (Organization)</b>
+              <p class="b-p" style="font-size:11.5px;margin:6px 0">Dành cho công ty có Giấy phép kinh doanh &amp; mã D-U-N-S.</p>
+              <span class="b-btn" style="background:#ccc;color:#444;font-size:11.5px;padding:5px 10px">Bắt đầu</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption>Chọn “Chính bạn (Cá nhân)”, kiểm tra đúng Gmail mới ở góc trên</figcaption>
+    </figure>
+  </div>
+
+  <div class="note tip"><b class="t">💡 Khi nào nên chọn Tổ chức (Organization)?</b>Nếu bạn đứng tên <b>công ty đã đăng ký kinh doanh</b>, có mã số D-U-N-S và muốn miễn quy định test 12 người / 14 ngày thì mới chọn Tổ chức. Cá nhân làm tự do chọn <b>Chính bạn (Personal)</b>.</div>
+
+  <label class="done-toggle"><input type="checkbox" data-done="b2"> Đã vào Play Console bằng Gmail mới và chọn Cá nhân</label>
+</section>
+
+<section class="step" id="b3">
+  <div class="step-head"><div class="num">3</div><div>
+    <h2>Điền hồ sơ nhà phát triển và xác minh liên hệ</h2>
+    <p class="sub">Khai thật, khớp giấy tờ tùy thân và xác minh email + số điện thoại ngay trên trang.</p></div></div>
+
+  <ol class="do">
+    <li><b>Về bạn (About you)</b>: mô tả ngắn gọn mục đích dùng Play Console (viết vài dòng tiếng Việt hoặc tiếng Anh đơn giản, ví dụ: <i>“I am an independent mobile app developer building utility apps for Android users.”</i>). Ở câu hỏi tài khoản khác, chọn “Không” nếu trước đây chưa tạo tài khoản dev nào. Nếu chưa có website, tích ô <b>Tôi không có trang web</b>.</li>
+    <li><b>Tài khoản nhà phát triển (Developer account)</b>:
+      <ul>
+        <li><b>Tên nhà phát triển (Developer name)</b>: tên sẽ <b>hiện công khai trên CH Play</b> dưới tên ứng dụng của bạn (có thể đặt tên của bạn hoặc tên thương hiệu cá nhân, ví dụ <code>Van An Studio</code> hoặc <code>Nguyen Van An</code>).</li>
+      </ul>
+    </li>
+    <li><b>Liên kết hồ sơ thanh toán (Google Payments profile)</b>: bấm <b>Tạo hoặc chọn hồ sơ thanh toán</b> → chọn <b>Tạo hồ sơ thanh toán mới</b>. Điền:
+      <ul>
+        <li><b>Quốc gia/Vùng</b>: <b>Vietnam</b> hoặc <b>Cambodia</b>.</li>
+        <li><b>Họ tên pháp lý (Legal name)</b>: viết <b>không dấu, khớp 100% giấy tờ tùy thân</b> (ví dụ <code>NGUYEN VAN AN</code>).</li>
+        <li><b>Địa chỉ pháp lý (Address)</b>: ghi đầy đủ số nhà, đường, phường/xã, thành phố và mã bưu chính (không dấu).</li>
+      </ul>
+    </li>
+    <li><b>Thông tin ứng dụng (Apps)</b>: chọn số lượng app dự kiến phát hành trong 12 tháng tới (ví dụ <code>1</code>), chọn có dự định kiếm tiền không (Có / Không / Tôi chưa biết), và chọn danh mục ứng dụng (nếu có).</li>
+    <li><b>Cách Google liên hệ với bạn (How Google can contact you)</b>:
+      <ul>
+        <li><b>Tên người liên hệ</b> &amp; <b>Email liên hệ</b>: nhập <span class="acct new">Gmail mới</span> → bấm <span class="btnlabel">Xác minh địa chỉ email</span> → mở Gmail lấy mã 6 số điền vào.</li>
+        <li><b>Ngôn ngữ ưu tiên</b>: Tiếng Việt hoặc English.</li>
+        <li><b>Số điện thoại liên hệ</b>: nhập mã <b>+84</b> hoặc <b>+855</b> (bỏ số 0 đầu) → bấm <span class="btnlabel">Xác minh số điện thoại</span> → chọn nhận mã qua SMS → nhập mã xác nhận.</li>
+      </ul>
+    </li>
+    <li><b>Thông tin công khai trên Google Play</b>: xem lại Tên nhà phát triển, Email hỗ trợ người dùng (hiển thị công khai cho người tải app liên hệ). Có thể dùng Gmail mới hoặc một email hỗ trợ riêng.</li>
+  </ol>
+
+  <div class="figs">
+    <figure>
+      <div class="browser">
+        <div class="b-bar"><div class="b-dots"><i></i><i></i><i></i></div><div class="b-url">🔒 play.google.com/console/signup</div></div>
+        <div class="b-page" style="min-height:0">
+          <div class="b-h" style="font-size:15px">Hồ sơ thanh toán &amp; Liên hệ</div>
+          <div class="b-field"><small>Tên nhà phát triển (công khai trên CH Play)</small><span>Van An Nguyen</span></div>
+          <div class="b-field hl" data-tap="Phải khớp 100% giấy tờ"><small>Tên pháp lý (Google Payments Profile)</small><b>NGUYEN VAN AN</b></div>
+          <div class="b-field"><small>Địa chỉ pháp lý &amp; Quốc gia</small><span>12 Nguyen Trai, Ben Thanh, Ho Chi Minh 700000 · Vietnam</span></div>
+          <div class="b-grid">
+            <div class="b-field hl" data-tap="Bấm xác minh"><small>Email liên hệ</small><span style="color:#1a7f37">vanan.dev@gmail.com ✓</span></div>
+            <div class="b-field hl" data-tap="Bấm xác minh"><small>Số điện thoại liên hệ</small><span style="color:#1a7f37">+84 912 345 678 ✓</span></div>
+          </div>
+        </div>
+      </div>
+      <figcaption>Điền tên pháp lý khớp CCCD/Hộ chiếu và bấm xác minh cả Email lẫn SĐT</figcaption>
+    </figure>
+  </div>
+
+  <div class="note warn"><b class="t">⚠️ Kiểm tra thật kỹ Payments Profile trước khi bấm tiếp</b>Sau khi thanh toán, rất khó sửa quốc gia và tên pháp lý trên Google Payments Profile. Hãy kiểm tra lại một lượt: tên không dấu đúng giấy tờ, địa chỉ đúng thực tế, mã bưu chính chính xác.</div>
+
+  <label class="done-toggle"><input type="checkbox" data-done="b3"> Đã điền hồ sơ và xác minh xong Email + Số điện thoại</label>
+</section>
+
+<section class="step pay-step" id="b4">
+  <div class="step-head"><div class="num">4</div><div>
+    <h2>💳 Đồng ý điều khoản và thanh toán phí 25 USD</h2>
+    <p class="sub">Phí đăng ký một lần duy nhất (trọn đời), không thu lại hằng năm.</p></div></div>
+
+  <ol class="do">
+    <li>Cuộn xuống mục <b>Điều khoản (Terms)</b>, tích vào các ô đồng ý: <i>Google Play Developer Distribution Agreement</i> và <i>Google Play Console Terms of Service</i>.</li>
+    <li>Bấm nút <span class="btnlabel">Tạo tài khoản và thanh toán</span> (Create account and pay).</li>
+    <li>Cửa sổ thanh toán <b>Google Pay</b> bật lên, hiển thị số tiền <b>$25.00 USD</b> (hoặc quy đổi tương đương).</li>
+    <li>Chọn <b>Thêm thẻ tín dụng hoặc thẻ ghi nợ</b> → nhập:
+      <ul>
+        <li>Số thẻ Visa / Mastercard (16 số).</li>
+        <li>Tháng/Năm hết hạn (MM/YY) và mã bảo mật CVC/CVV (3 số mặt sau thẻ).</li>
+        <li>Tên chủ thẻ (không dấu) và địa chỉ thanh toán.</li>
+      </ul>
+    </li>
+    <li>Bấm <span class="btnlabel">Thanh toán (Pay)</span> → nhập mã OTP của ngân hàng (nếu có).</li>
+    <li>Khi màn hình báo <b>Đã tạo tài khoản nhà phát triển</b> → bấm <span class="btnlabel">Chuyển đến Play Console</span>.</li>
+  </ol>
+
+  <div class="figs">
+    <figure>
+      <div class="browser">
+        <div class="b-bar"><div class="b-dots"><i></i><i></i><i></i></div><div class="b-url">🔒 play.google.com/console/signup</div></div>
+        <div class="b-page" style="min-height:0">
+          <div class="b-h" style="font-size:15px">Điều khoản &amp; Thanh toán</div>
+          <div class="b-check"><i></i><span>Tôi đồng ý với Thỏa thuận phân phối dành cho nhà phát triển Google Play.</span></div>
+          <div class="b-check"><i></i><span>Tôi đồng ý với Điều khoản dịch vụ của Google Play Console.</span></div>
+          <div class="b-box" style="margin-top:12px;background:#fafbfc">
+            <div class="b-summary" style="border-top:none"><span>Phí đăng ký Google Play Developer</span><b>25,00 USD</b></div>
+            <div class="b-summary"><span>Phương thức thanh toán</span><span>VISA •••• 1234</span></div>
+          </div>
+          <span class="b-btn green hl" data-tap="Bấm để trả 25 USD">Tạo tài khoản và thanh toán</span>
+        </div>
+      </div>
+      <figcaption>Đồng ý điều khoản, thêm thẻ Visa/Mastercard và thanh toán 25 USD</figcaption>
+    </figure>
+  </div>
+
+  <div class="note bad"><b class="t">🚫 Nếu thanh toán bị từ chối</b><ul>
+    <li>Kiểm tra app ngân hàng: bật <b>Thanh toán trực tuyến (Online)</b> và <b>Thanh toán quốc tế</b>.</li>
+    <li>Đảm bảo số dư / hạn mức thẻ còn dư ít nhất ~750.000 đ (30 USD) để trừ cả phí chuyển đổi ngoại tệ.</li>
+    <li>Không bấm thanh toán liên tục khi lỗi; đợi vài phút hoặc đổi thẻ Visa/Mastercard của ngân hàng khác.</li>
+  </ul></div>
+
+  <label class="done-toggle"><input type="checkbox" data-done="b4"> Đã thanh toán thành công 25 USD</label>
+</section>
+
+<section class="step" id="b5">
+  <div class="step-head"><div class="num">5</div><div>
+    <h2>Xác minh giấy tờ tùy thân và thiết bị Android thật</h2>
+    <p class="sub">Đây là bước bắt buộc sau khi trả 25 USD để Google kích hoạt tài khoản hoàn toàn.</p></div></div>
+
+  <h3>5.1. Xác minh danh tính (trên trình duyệt máy tính)</h3>
+  <ol class="do">
+    <li>Sau khi vào trang chủ <code>play.google.com/console</code>, bạn sẽ thấy thông báo nổi bật ở trên cùng: <b>Cần xác minh danh tính (Verify identity)</b>. Bấm vào nút <span class="btnlabel">Hoàn tất xác minh</span> (Complete verification).</li>
+    <li>Kiểm tra lại họ tên và địa chỉ hiển thị, sau đó tải lên ảnh chụp <b>giấy tờ tùy thân</b>:
+      <ul>
+        <li><b>Hộ chiếu</b> (khuyên dùng): chụp trang thông tin có ảnh chân dung.</li>
+        <li><b>CCCD / Khmer ID</b>: chụp <b>cả mặt trước và mặt sau</b>.</li>
+        <li>Đặt giấy tờ trên nền tối, đủ sáng, không bóng lóa, <b>thấy rõ đủ 4 góc</b>, không che bất kỳ ký tự nào, không cắt ghép.</li>
+      </ul>
+    </li>
+    <li>Nếu hệ thống yêu cầu thêm <b>Giấy tờ chứng minh địa chỉ</b>: tải file PDF hoặc ảnh rõ nét sao kê ngân hàng / hóa đơn điện nước có tên và địa chỉ khớp hồ sơ.</li>
+    <li>Bấm <span class="btnlabel">Gửi (Submit)</span>. Google sẽ xét duyệt trong khoảng <b>1–3 ngày làm việc</b>.</li>
+  </ol>
+
+  <h3>5.2. Xác minh thiết bị Android thật (bằng app Play Console)</h3>
+  <p>Tài khoản cá nhân mới cần chứng minh bạn sở hữu hoặc có quyền dùng <b>một điện thoại Android thật</b>:</p>
+  <ol class="do">
+    <li>Trên điện thoại Android thật, mở ứng dụng <b>CH Play (Google Play Store)</b> → tìm và cài ứng dụng <b>Google Play Console</b> (nhà phát triển: Google LLC).</li>
+    <li>Vào <b>Cài đặt điện thoại → Tài khoản</b> (hoặc ngay trong app Play Console), đăng nhập bằng <span class="acct new">Gmail mới</span>.</li>
+    <li>Mở app <b>Google Play Console</b> bằng <span class="acct new">Gmail mới</span> → vào mục xác minh tài khoản / làm theo hướng dẫn hiện trên màn hình để xác nhận thiết bị.</li>
+    <li>Quay lại trình duyệt máy tính (F5 tải lại trang): mục xác minh thiết bị sẽ chuyển sang trạng thái <b>Đã hoàn tất</b>. <small>Sau khi xác minh xong, bạn có thể gỡ Gmail mới khỏi điện thoại Android đó nếu dùng máy mượn.</small></li>
+  </ol>
+
+  <div class="figs">
+    <figure>
+      <div class="phone"><div class="screen"><div class="cam-hole"></div><div class="status"><span>9:41</span><span>5G 🔋</span></div>
+        <div class="scr-body">
+          <div class="m-nav"><b>Google Play Console</b><span></span></div>
+          <div class="m-title" style="font-size:17px">Xác minh danh tính</div>
+          <div class="m-text">Chụp rõ nét giấy tờ tùy thân còn hạn. Tên phải khớp với <b>NGUYEN VAN AN</b>.</div>
+          <div class="idcard">🪪 Đặt Hộ chiếu / CCCD<br>thấy rõ đủ 4 góc</div>
+          <div class="m-text">✔ Đủ sáng, không lóa<br>✔ Không dùng bản scan mờ<br>✔ CCCD chụp đủ 2 mặt</div>
+          <div class="m-btn hl" data-tap="Tải ảnh rõ 4 góc">Gửi giấy tờ xác minh</div>
+        </div></div></div>
+      <figcaption>① Tải ảnh giấy tờ rõ nét trên máy tính (hoặc qua trình duyệt)</figcaption>
+    </figure>
+
+    <figure>
+      <div class="phone"><div class="screen"><div class="cam-hole"></div><div class="status"><span>9:41</span><span>5G 🔋</span></div>
+        <div class="scr-body">
+          <div class="m-nav"><b>Play Console App</b><span class="acct new" style="font-size:10px">vanan.dev</span></div>
+          <div class="m-group" style="margin-top:8px"><div class="m-row"><div class="avatar" style="background:#01875f">VA</div><div><b>Van An Nguyen</b><br><small style="color:#1a7f37">vanan.dev@gmail.com</small></div></div></div>
+          <div class="m-title" style="font-size:16px">Xác minh thiết bị Android</div>
+          <div class="m-text">Đăng nhập app Google Play Console trên điện thoại Android thật để hoàn tất xác minh thiết bị.</div>
+          <div class="m-btn blue hl" data-tap="Xác nhận trên ĐT Android">Xác minh thiết bị ngay</div>
+        </div></div></div>
+      <figcaption>② Cài app “Google Play Console” trên ĐT Android thật để xác minh thiết bị</figcaption>
+    </figure>
+  </div>
+
+  <div class="note warn"><b class="t">⚠️ Đừng bỏ qua hạn chót xác minh</b>Google thường đặt mốc thời gian (ví dụ 30–60 ngày) để hoàn tất xác minh danh tính và thiết bị. Nếu quá hạn mà chưa xong, hồ sơ nhà phát triển có thể bị tạm khóa và mất phí 25 USD.</div>
+
+  <label class="done-toggle"><input type="checkbox" data-done="b5"> Đã gửi giấy tờ xác minh và hoàn tất xác minh thiết bị Android</label>
+</section>
+
+<section class="step" id="b6">
+  <div class="step-head"><div class="num">6</div><div>
+    <h2>Kiểm tra trạng thái đã được duyệt</h2>
+    <p class="sub">Nhận email xác nhận từ Google và thấy nút Tạo ứng dụng trên Play Console.</p></div></div>
+
+  <ol class="do">
+    <li>Theo dõi hộp thư của <span class="acct new">Gmail mới</span> (kiểm tra cả mục Quảng cáo / Spam).</li>
+    <li>Khi nhận được email thông báo <b>Danh tính của bạn đã được xác minh (Your identity has been verified)</b>, truy cập lại <code>play.google.com/console</code>.</li>
+    <li>Kiểm tra trang chủ Play Console: không còn biểu ngữ đỏ yêu cầu xác minh, nút <span class="btnlabel">Tạo ứng dụng (Create app)</span> đã sáng lên. 🎉 Xong phần tạo tài khoản!</li>
+  </ol>
+
+  <div class="figs">
+    <figure>
+      <div class="browser">
+        <div class="b-bar"><div class="b-dots"><i></i><i></i><i></i></div><div class="b-url">🔒 play.google.com/console/developers</div></div>
+        <div class="b-page" style="min-height:0">
+          <div class="b-top"><b>Google Play Console</b><span class="acct new">vanan.dev@gmail.com</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div class="b-h" style="font-size:17px">Tất cả ứng dụng</div>
+              <div class="b-p" style="margin:0">Tài khoản nhà phát triển đã xác minh thành công ✓</div>
+            </div>
+            <span class="b-btn green hl" data-tap="Đã kích hoạt">Tạo ứng dụng</span>
+          </div>
+        </div>
+      </div>
+      <figcaption>Tài khoản đã được duyệt: nút “Tạo ứng dụng” sẵn sàng</figcaption>
+    </figure>
+  </div>
+
+  <label class="done-toggle"><input type="checkbox" data-done="b6"> Tài khoản Play Console đã được duyệt và mở nút Tạo ứng dụng 🎉</label>
+</section>
+
+<section class="step" id="sau-khi-duyet">
+  <div class="step-head"><div class="num">★</div><div>
+    <h2>Sau khi được duyệt: quy định 12 người test / 14 ngày</h2>
+    <p class="sub">Những việc cần biết trước khi phát hành ứng dụng đầu tiên lên CH Play.</p></div></div>
+
+  <h3>1. Quy định thử nghiệm kín (Closed Testing) cho tài khoản cá nhân</h3>
+  <p>Với mọi tài khoản Google Play <b>Cá nhân</b> tạo mới, Google <b>chưa mở ngay mục Phát hành công khai (Production)</b> cho ứng dụng đầu tiên. Bạn cần thực hiện theo thứ tự:</p>
+  <ol class="do">
+    <li>Tạo ứng dụng trên Play Console, điền đầy đủ nội dung giới thiệu, chính sách quyền riêng tư, phân loại nội dung và tải file bản build (<code>.aab</code>) lên kênh <b>Thử nghiệm kín (Closed testing)</b>.</li>
+    <li>Mời ít nhất <b>12 người dùng thật</b> (12 tài khoản Gmail khác nhau trên điện thoại Android thật) bấm vào đường link tham gia thử nghiệm (Opt-in) và tải app về máy.</li>
+    <li>Duy trì tối thiểu <b>12 người tham gia liên tục trong ít nhất 14 ngày</b> (nhắc họ không thoát nhóm thử nghiệm và giữ app trên máy trong suốt 14 ngày).</li>
+    <li>Sau khi đủ 14 ngày, mục <span class="btnlabel">Đăng ký quyền phát hành (Apply for production)</span> sẽ mở. Bạn trả lời bảng câu hỏi về quá trình kiểm thử và gửi Google duyệt (thường mất vài ngày đến 7 ngày).</li>
+    <li>Khi Google chấp thuận quyền Production, bạn mới đưa ứng dụng lên CH Play công khai.</li>
+  </ol>
+
+  <h3>2. Thiết lập nhận tiền (nếu app có thu phí hoặc mua trong app)</h3>
+  <p>Nếu bạn chỉ phát hành app miễn phí, không bán gói mua hàng trong app (In-app purchase / Subscription) thì <b>không cần</b> thiết lập tài khoản người bán (Merchant account). Nếu có thu phí, vào Play Console → <span class="menulabel">Cài đặt (Setup) → Hồ sơ thanh toán</span> để thêm tài khoản ngân hàng nhận doanh thu và khai thông tin thuế.</p>
+
+  <div class="note bad"><b class="t">🔐 Bảo mật tài khoản</b>Tuyệt đối <b>không đưa mật khẩu Gmail hay mã xác minh 2 bước</b> cho người lạ. Nếu có lập trình viên làm và đăng app giúp bạn, hãy cấp quyền theo hướng dẫn bên dưới.</div>
+</section>
+
+<section class="step" id="chia-se">
+  <div class="step-head"><div class="num">🔑</div><div>
+    <h2>Cấp quyền cho người khác (lập trình viên đăng app giúp)</h2>
+    <p class="sub">Hai cách an toàn để lập trình viên tải bản build và quản lý phát hành mà <b>không cần mật khẩu Gmail của bạn</b>.</p></div></div>
+
+  <h3>Cách 1: Mời Gmail của lập trình viên (thao tác trực tiếp trên web)</h3>
+  <p>Dùng khi lập trình viên tự vào giao diện Play Console để điền thông tin app, quản lý tester, tải file <code>.aab</code> thủ công.</p>
+  <ol class="do">
+    <li>Mở <code>play.google.com/console</code> bằng <span class="acct new">Gmail mới</span>.</li>
+    <li>Ở menu bên trái, chọn <span class="menulabel">Người dùng và quyền</span> (Users and permissions) → bấm <span class="btnlabel">Mời người dùng mới</span> (Invite new users).</li>
+    <li>Nhập địa chỉ email của lập trình viên.</li>
+    <li>Chọn quyền ở tab <b>Quyền đối với ứng dụng (App permissions)</b> hoặc <b>Quyền đối với tài khoản (Account permissions)</b>: chỉ tích các quyền phát hành như <i>Phát hành ứng dụng lên kênh thử nghiệm (Release apps to testing tracks)</i>, <i>Quản lý bản phát hành chính thức</i>, <i>Xem thông tin ứng dụng</i>. Không cần cấp quyền Quản trị tài chính nếu không cần thiết.</li>
+    <li>Bấm <span class="btnlabel">Mời người dùng</span>. Họ bấm chấp nhận trong email là làm việc được ngay.</li>
+  </ol>
+
+  <h3>Cách 2: Tạo Service Account JSON Key (cho Expo EAS / Fastlane tự động nộp app)</h3>
+  <p>Nếu lập trình viên dùng công cụ build tự động như <b>Expo EAS Submit</b> hoặc <b>Fastlane</b>, họ sẽ cần một file khóa định dạng <code>.json</code>.</p>
+  <ol class="do">
+    <li>Trên máy tính, mở <b>Google Cloud Console</b> tại <code>console.cloud.google.com</code> bằng <span class="acct new">Gmail mới</span> → bấm chọn hoặc <span class="btnlabel">Create Project</span> (Tạo dự án mới, ví dụ đặt tên <code>Play-Submit</code>).</li>
+    <li>Vào menu trái <span class="menulabel">APIs &amp; Services → Library</span> → tìm <b>Google Play Android Developer API</b> → bấm <span class="btnlabel">Enable</span> (Bật).</li>
+    <li>Vào menu trái <span class="menulabel">IAM &amp; Admin → Service Accounts</span> → bấm <span class="btnlabel">+ Create Service Account</span> → đặt tên (ví dụ <code>eas-submit</code>) → bấm <span class="btnlabel">Create and Continue</span> → bấm <span class="btnlabel">Done</span>.</li>
+    <li>Bấm vào Service Account vừa tạo → sang tab <span class="menulabel">Keys</span> → bấm <span class="menulabel">Add key → Create new key</span> → chọn loại <b>JSON</b> → bấm <span class="btnlabel">Create</span>. File <code>.json</code> sẽ tự tải về máy.</li>
+    <li>Sao chép <b>Email của Service Account</b> (dạng <code>eas-submit@....iam.gserviceaccount.com</code>).</li>
+    <li>Quay lại <b>Google Play Console</b> → <span class="menulabel">Người dùng và quyền</span> → <span class="btnlabel">Mời người dùng mới</span> → dán email Service Account đó vào → cấp quyền phát hành bản build (Releases) → bấm <span class="btnlabel">Mời người dùng</span>.</li>
+    <li>Gửi file <code>.json</code> vừa tải cho lập trình viên qua kênh <b>riêng tư 1-1</b>. Không đăng công khai lên nhóm chat hay GitHub.</li>
+  </ol>
+
+  <div class="figs">
+    <figure>
+      <div class="browser">
+        <div class="b-bar"><div class="b-dots"><i></i><i></i><i></i></div><div class="b-url">🔒 play.google.com/console/users-and-permissions</div></div>
+        <div class="b-page" style="min-height:0">
+          <div class="b-top"><b>Người dùng và quyền</b><span class="b-btn green" style="margin:0;padding:4px 10px;font-size:11.5px">+ Mời người dùng mới</span></div>
+          <div class="b-field"><small>Địa chỉ email (của lập trình viên hoặc Service Account)</small><span>eas-submit@play-submit.iam.gserviceaccount.com</span></div>
+          <div class="b-box">
+            <b>Quyền phát hành (Releases)</b>
+            <div class="b-check"><i></i><span>Phát hành ứng dụng lên kênh thử nghiệm</span></div>
+            <div class="b-check"><i></i><span>Quản lý bản phát hành chính thức &amp; App signing</span></div>
+          </div>
+          <span class="b-btn green hl" data-tap="Xong thì bấm mời">Mời người dùng</span>
+        </div>
+      </div>
+      <figcaption>Mời email người làm hoặc Service Account trong “Người dùng và quyền”</figcaption>
+    </figure>
+  </div>
+
+  <div class="note tip"><b class="t">💡 Thu hồi quyền bất cứ lúc nào</b>Khi lập trình viên làm xong hoặc không hợp tác nữa, bạn chỉ cần vào lại <b>Người dùng và quyền</b> → bấm vào tên/email của họ → <b>Xóa người dùng (Remove user)</b>. Quyền truy cập mất hiệu lực ngay lập tức, ứng dụng đã đăng trên CH Play không bị ảnh hưởng.</div>
+</section>
+
+<section class="step" id="loi">
+  <div class="step-head"><div class="num">?</div><div>
+    <h2>Lỗi thường gặp &amp; câu hỏi hay gặp</h2>
+    <p class="sub">Bấm vào từng câu để xem cách xử lý.</p></div></div>
+
+  <details><summary>Google từ chối xác minh danh tính (giấy tờ tùy thân)</summary>
+    <p>Nguyên nhân phổ biến nhất là <b>tên trên Hồ sơ thanh toán (Payments Profile) không khớp 100% với tên trên CCCD/Hộ chiếu</b>, hoặc ảnh chụp bị mờ, lóa sáng, mất góc. Hãy kiểm tra lại mục Họ tên pháp lý trong Payments Profile (viết không dấu đúng thứ tự như giấy tờ), chụp lại ảnh đặt trên mặt bàn tối màu ở nơi đủ sáng rồi gửi lại.</p></details>
+
+  <details><summary>Không có điện thoại Android riêng thì xác minh thiết bị thế nào?</summary>
+    <p>Bạn có thể mượn tạm điện thoại Android thật của người thân/bạn bè trong vài phút, đăng nhập Gmail mới vào app <b>Google Play Console</b> để bấm xác nhận thiết bị, sau khi máy tính báo hoàn tất thì đăng xuất Gmail mới khỏi máy đó. <b>Không</b> dùng trình giả lập (emulator) trên máy tính vì Google không chấp nhận.</p></details>
+
+  <details><summary>Phí 25 USD có phải đóng lại mỗi năm như Apple không?</summary>
+    <p><b>Không.</b> Phí 25 USD của Google Play Developer là phí đăng ký một lần duy nhất (trọn đời). Bạn không mất phí gia hạn hằng năm.</p></details>
+
+  <details><summary>Tài khoản cá nhân có đổi tên hiển thị trên CH Play được không?</summary>
+    <p><b>Được.</b> Khác với Apple (luôn hiện tên thật trên App Store đối với tài khoản cá nhân), Google Play cho phép bạn đặt và đổi <b>Tên nhà phát triển (Developer name)</b> trong mục <i>Chi tiết tài khoản (Account details)</i>, miễn không mạo danh thương hiệu khác.</p></details>
+
+  <details><summary>Thẻ Visa/Mastercard bị từ chối khi thanh toán 25 USD</summary>
+    <p>Mở app ngân hàng kiểm tra thẻ đã bật <b>thanh toán trực tuyến</b> và <b>thanh toán quốc tế</b> chưa, kiểm tra hạn mức giao dịch và số dư (~30 USD). Nếu vẫn lỗi, thử thẻ Visa/Mastercard của ngân hàng khác; tránh bấm thanh toán dồn dập nhiều lần liên tiếp.</p></details>
+
+  <details><summary>Làm sao để bỏ qua bước 12 người test trong 14 ngày?</summary>
+    <p>Quy định thử nghiệm kín 12 người trong 14 ngày áp dụng bắt buộc cho mọi tài khoản <b>Cá nhân</b> mới tạo. Chỉ tài khoản <b>Tổ chức (Organization)</b> đăng ký bằng giấy phép kinh doanh công ty và mã D-U-N-S mới được miễn quy định này.</p></details>
+
+  <details><summary>Có nên dùng một thẻ hoặc một máy đăng ký nhiều tài khoản Google Play không?</summary>
+    <p><b>Không nên.</b> Google kiểm soát rất chặt các tài khoản liên kết với nhau (dùng chung thẻ, số điện thoại, thiết bị hoặc mạng). Nếu một tài khoản vi phạm chính sách và bị khóa, các tài khoản liên quan có thể bị ảnh hưởng theo. Mỗi cá nhân chỉ nên tạo và giữ một tài khoản chính chủ của mình.</p></details>
+</section>
+
+<footer>
+  Hướng dẫn tổng hợp tháng 12/2026. Google có thể cập nhật giao diện và quy trình; khi có khác biệt, làm theo hướng dẫn chính thức tại
+  <a href="https://support.google.com/googleplay/android-developer/answer/6112435" target="_blank" rel="noopener">Google Play Console Help</a>.<br>
+  Hình minh họa là mô phỏng, không phải ảnh chụp màn hình chính thức của Google. Tên, email trong hình là ví dụ. Google Play, Android là thương hiệu của Google LLC.
+</footer>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var KEY = 'android-dev-guide-progress-v1';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) {}
+  var boxes = document.querySelectorAll('input[data-done]');
+  var total = boxes.length;
+  function render(){
+    var n = 0;
+    boxes.forEach(function(b){
+      var id = b.getAttribute('data-done');
+      var link = document.querySelector('#toc a[data-step="'+id+'"]');
+      if (b.checked) n++;
+      if (link) link.classList.toggle('done', b.checked);
+    });
+    document.getElementById('bar').style.width = (n/total*100)+'%';
+    document.getElementById('barLabel').textContent = 'Đã xong ' + n + '/' + total + ' bước';
+  }
+  boxes.forEach(function(b){
+    var id = b.getAttribute('data-done');
+    b.checked = !!saved[id];
+    b.addEventListener('change', function(){
+      saved[id] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e) {}
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>
