@@ -211,7 +211,6 @@
   <div class="note warn"><b class="t">⚠️ Lưu ý quan trọng trước khi làm (khác với Apple)</b><ul>
     <li><b>Chi phí rẻ hơn Apple</b>: Google chỉ thu <b>25 USD một lần duy nhất</b> (không thu hằng năm).</li>
     <li><b>Bắt buộc có 1 điện thoại Android thật</b>: Tài khoản cá nhân mới tạo phải đăng nhập app <b>Google Play Console</b> trên một điện thoại Android thật để xác minh thiết bị.</li>
-    <li><b>Quy định 12 người test / 14 ngày</b>: Sau khi có tài khoản cá nhân, trước khi đăng app công khai cho mọi người tải, bạn phải chạy bản <b>Thử nghiệm kín (Closed Testing)</b> với ít nhất <b>12 người dùng thật liên tục trong 14 ngày</b> (xem chi tiết ở mục <a href="#sau-khi-duyet">Sau khi được duyệt</a>).</li>
   </ul></div>
 </section>
 
@@ -350,7 +349,7 @@
     </figure>
   </div>
 
-  <div class="note tip"><b class="t">💡 Khi nào nên chọn Tổ chức (Organization)?</b>Nếu bạn đứng tên <b>công ty đã đăng ký kinh doanh</b>, có mã số D-U-N-S và muốn miễn quy định test 12 người / 14 ngày thì mới chọn Tổ chức. Cá nhân làm tự do chọn <b>Chính bạn (Personal)</b>.</div>
+  <div class="note tip"><b class="t">💡 Khi nào nên chọn Tổ chức (Organization)?</b>Nếu bạn đứng tên <b>công ty đã đăng ký kinh doanh</b> và có mã số D-U-N-S thì mới chọn Tổ chức. Cá nhân làm tự do chọn <b>Chính bạn (Personal)</b>.</div>
 
   <label class="done-toggle"><input type="checkbox" data-done="b2"> Đã vào Play Console bằng Gmail mới và chọn Cá nhân</label>
 </section>
@@ -552,25 +551,10 @@
 
 <section class="step" id="sau-khi-duyet">
   <div class="step-head"><div class="num">★</div><div>
-    <h2>Sau khi được duyệt: quy định 12 người test / 14 ngày</h2>
-    <p class="sub">Những việc cần biết trước khi phát hành ứng dụng đầu tiên lên CH Play.</p></div></div>
+    <h2>Sau khi được duyệt</h2>
+    <p class="sub">Tài khoản đã sẵn sàng. Những việc tiếp theo.</p></div></div>
 
-  <h3>1. Quy định thử nghiệm kín (Closed Testing) cho tài khoản cá nhân</h3>
-  <p>Với mọi tài khoản Google Play <b>Cá nhân</b> tạo mới, Google <b>chưa mở ngay mục Phát hành công khai (Production)</b> cho ứng dụng đầu tiên. Bạn cần thực hiện theo thứ tự:</p>
-  <ol class="do">
-    <li>Tạo ứng dụng trên Play Console, điền đầy đủ nội dung giới thiệu, chính sách quyền riêng tư, phân loại nội dung và tải file bản build (<code>.aab</code>) lên kênh <b>Thử nghiệm kín (Closed testing)</b>.</li>
-    <li>Mời ít nhất <b>12 người dùng thật</b> (12 tài khoản Gmail khác nhau trên điện thoại Android thật) bấm vào đường link tham gia thử nghiệm (Opt-in) và tải app về máy.</li>
-    <li>Duy trì tối thiểu <b>12 người tham gia liên tục trong ít nhất 14 ngày</b> (nhắc họ không thoát nhóm thử nghiệm và giữ app trên máy trong suốt 14 ngày).</li>
-    <li>Sau khi đủ 14 ngày, mục <span class="btnlabel">Đăng ký quyền phát hành (Apply for production)</span> sẽ mở. Bạn trả lời bảng câu hỏi về quá trình kiểm thử và gửi Google duyệt (thường mất vài ngày đến 7 ngày).</li>
-    <li>Khi Google chấp thuận quyền Production, bạn mới đưa ứng dụng lên CH Play công khai.</li>
-  </ol>
-
-  <div class="note tip"><b class="t">💡 Nếu chỉ cần phát hành Beta test (không cần công khai lên CH Play)</b>Bạn <b>không bắt buộc</b> phải chờ đủ 12 người / 14 ngày:<ul>
-    <li><b>Internal testing (Thử nghiệm nội bộ)</b>: tối đa 100 Gmail, gửi link tải được ngay sau vài phút mà không cần đủ 12 người.</li>
-    <li><b>Closed testing (Thử nghiệm kín)</b>: chạy được ngay với bất kỳ số lượng người nào theo danh sách Gmail/Google Group, và có thể giữ app ở kênh này lâu dài nếu không bấm <i>Apply for production</i>.</li>
-  </ul></div>
-
-  <h3>2. Thiết lập nhận tiền (nếu app có thu phí hoặc mua trong app)</h3>
+  <h3>Thiết lập nhận tiền (nếu app có thu phí hoặc mua trong app)</h3>
   <p>Nếu bạn chỉ phát hành app miễn phí, không bán gói mua hàng trong app (In-app purchase / Subscription) thì <b>không cần</b> thiết lập tài khoản người bán (Merchant account). Nếu có thu phí, vào Play Console → <span class="menulabel">Cài đặt (Setup) → Hồ sơ thanh toán</span> để thêm tài khoản ngân hàng nhận doanh thu và khai thông tin thuế.</p>
 
   <div class="note bad"><b class="t">🔐 Bảo mật tài khoản</b>Không gửi mật khẩu Gmail hay mã 2 lớp cho người lạ. Khi bàn giao <span class="acct new">tài khoản mới</span> cho developer đáng tin cậy, hãy làm theo hướng dẫn ở mục <a href="#chia-se">Bàn giao tài khoản cho developer</a> bên dưới.</div>
@@ -635,9 +619,6 @@
 
   <details><summary>Thẻ Visa/Mastercard bị từ chối khi thanh toán 25 USD</summary>
     <p>Mở app ngân hàng kiểm tra thẻ đã bật <b>thanh toán trực tuyến</b> và <b>thanh toán quốc tế</b> chưa, kiểm tra hạn mức giao dịch và số dư (~30 USD). Nếu vẫn lỗi, thử thẻ Visa/Mastercard của ngân hàng khác; tránh bấm thanh toán dồn dập nhiều lần liên tiếp.</p></details>
-
-  <details><summary>Làm sao để bỏ qua bước 12 người test trong 14 ngày?</summary>
-    <p>Quy định thử nghiệm kín 12 người trong 14 ngày áp dụng bắt buộc cho mọi tài khoản <b>Cá nhân</b> mới tạo. Chỉ tài khoản <b>Tổ chức (Organization)</b> đăng ký bằng giấy phép kinh doanh công ty và mã D-U-N-S mới được miễn quy định này.</p></details>
 
   <details><summary>Có nên dùng một thẻ hoặc một máy đăng ký nhiều tài khoản Google Play không?</summary>
     <p><b>Không nên.</b> Google kiểm soát rất chặt các tài khoản liên kết với nhau (dùng chung thẻ, số điện thoại, thiết bị hoặc mạng). Nếu một tài khoản vi phạm chính sách và bị khóa, các tài khoản liên quan có thể bị ảnh hưởng theo. Mỗi cá nhân chỉ nên tạo và giữ một tài khoản chính chủ của mình.</p></details>
